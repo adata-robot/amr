@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="laser_size" value="0.05"/>
+  <xacro:property name="laser_mass" value="0.3"/>
+
+  <xacro:macro name="lidar" params="name parent min_angle max_angle samples resolution ros_topic update_rate:=15 min_range:=0.05 max_range:=20.0 *origin">
+
+    <joint name="${parent}_to_${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${laser_size} ${laser_size} ${laser_size}"/>
+        </geometry>
+        <material name="blue"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${laser_size} ${laser_size} ${laser_size}"/>
+        </geometry>
+      </collision>
+      <xacro:box_inertia m="${laser_mass}" w="${laser_size}" h="${laser_size}" d="${laser_size}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+  </xacro:macro>
+
+</robot>

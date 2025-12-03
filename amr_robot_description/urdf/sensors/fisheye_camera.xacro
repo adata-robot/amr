@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="fisheye_camera" params="name parent ros_topic *origin">
+    <xacro:property name="width" value="0.025"/>
+    <xacro:property name="depth" value="0.025"/>
+    <xacro:property name="height" value="0.025"/>
+    <xacro:property name="mass" value="0.068"/>
+    <xacro:property name="frame_name" value="${name}_optical_frame"/>
+
+    <joint name="${parent}_to_${name}" type="fixed">
+        <parent link="${parent}"/>
+        <child link="${name}"/>
+        <xacro:insert_block name="origin"/>
+    </joint>
+
+    <link name="${name}">
+        <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <box size="${depth} ${width} ${height}"/>
+        </geometry>
+        <material name="grey"/>
+        </visual>
+
+        <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+            <box size="${depth} ${width} ${height}"/>
+        </geometry>
+        </collision>
+
+        <xacro:box_inertia m="${mass}" w="${width}" h="${height}" d="${depth}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        </xacro:box_inertia>
+    </link>
+
+    <link name="${frame_name}"/>
+    <joint name="${name}_to_${frame_name}" type="fixed">
+        <parent link="${name}"/>
+        <child link="${frame_name}"/>
+        <origin xyz="0 0 0" rpy="${-HALF_PI} 0 ${-HALF_PI}"/>
+    </joint>
+  </xacro:macro>
+</robot>

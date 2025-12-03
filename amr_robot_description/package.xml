@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>amr_robot_description</name>
+  <version>0.0.1</version>
+  <description>The robot_description package</description>
+  <maintainer email="welly_liou@adata.com">Welly</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+
+  <depend>urdf</depend>
+  <depend>xacro</depend>
+  <depend>realsense2_description</depend>
+
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="base_height" value="1.2"/>
+  <xacro:property name="base_length" value="1.58"/>
+  <xacro:property name="base_width" value="0.65"/>
+  <xacro:property name="base_mass" value="10"/>
+
+  <xacro:macro name="base" params="name parent *origin">
+    <joint name="${parent}_to_${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <link name="${name}">
+      <visual>
+        <origin xyz="-0.04 0 0.52" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.48 0.65 1.16" />
+        </geometry>
+        <transparency>0.1</transparency>
+      </visual>
+      <visual>
+        <origin xyz="-0.83 0 -0.0225" rpy="0 0 0"/>
+        <geometry>
+          <box size="1.1 0.3 0.06" />
+        </geometry>
+        <transparency>0.1</transparency>
+      </visual>
+
+      <xacro:box_inertia m="${base_mass}" w="${base_width}" h="${base_height}" d="${base_length}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+
+    <link name="charge">
+      <!-- 左側板 -->
+      <visual>
+        <origin xyz="0.268 0.15 0.185" rpy="0 0 0"/>
+        <geometry><box size="0.12 0.045 0.02"/></geometry>
+        <transparency>0.1</transparency>
+      </visual>
+      <collision name="charge_left_collision">
+        <origin xyz="0.268 0.15 0.185" rpy="0 0 0"/>
+        <geometry><box size="0.12 0.045 0.02"/></geometry>
+      </collision>
+
+      <!-- 右側板 -->
+      <visual>
+        <origin xyz="0.268 -0.15 0.185" rpy="0 0 0"/>
+        <geometry><box size="0.12 0.045 0.02"/></geometry>
+        <transparency>0.1</transparency>
+      </visual>
+      <collision name="charge_right_collision">
+        <origin xyz="0.268 -0.15 0.185" rpy="0 0 0"/>
+        <geometry><box size="0.12 0.045 0.02"/></geometry>
+      </collision>
+
+      <xacro:box_inertia m="1.0" w="0.1" h="0.045" d="0.02">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+
+    <!-- Gazebo：在 charge 這個 link 上掛兩個 contact sensor -->
+    <!-- <gazebo reference="charge">
+      <sensor type="contact" name="charge_left_contact">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <visualize>true</visualize>
+        <contact>
+          <collision>charge_left_collision</collision>
+        </contact>
+        <plugin name="charge_left_bumper" filename="libgazebo_ros_bumper.so">
+          <ros>
+            <namespace>/charge</namespace>
+            <remapping>bumper_states:=contacts_left</remapping>
+          </ros>
+          <frame_name>charge</frame_name>
+      </plugin>
+      </sensor>
+
+
+      <sensor type="contact" name="charge_right_contact">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <visualize>true</visualize>
+        <contact>
+          <collision>charge_right_collision</collision>
+        </contact>
+        <plugin name="charge_right_bumper" filename="libgazebo_ros_bumper.so">
+          <ros>
+            <namespace>charge</namespace>
+            <remapping>bumper_states:=contacts_right</remapping>
+          </ros>
+          <frame_name>charge</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo> -->
+
+
+    <joint name="${name}_to_front_center" type="fixed">
+      <parent link="${name}"/>
+      <child link="${name}_front_center"/>
+      <!-- 依本車體幾何，車頭位於 +0.20 m -->
+      <origin xyz="0.20 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="${name}_front_center"/>
+
+    <!-- 車尾中心 frame -->
+    <joint name="${name}_to_rear_center" type="fixed">
+      <parent link="${name}"/>
+      <child link="${name}_rear_center"/>
+      <!-- 依本車體幾何，車尾位於 -1.38 m -->
+      <origin xyz="-1.38 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="${name}_rear_center"/>
+
+    <joint name="lift_joint" type="prismatic">
+      <parent link="${name}"/>
+      <child link="lift_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0.0" upper="0.3" effort="1000" velocity="0.2"/>
+    </joint>
+
+    <joint name="base_charge" type="fixed">
+      <parent link="${name}"/>
+      <child link="charge"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="lift_link">
+      <visual>
+        <origin xyz="-0.85 0 0.04" rpy="0 0 0"/>
+        <geometry>
+          <box size="1.05 0.3 0.036" />
+        </geometry>
+        <material name="blue"/>
+        <transparency>0.1</transparency>
+      </visual>
+
+      <collision>
+        <origin xyz="-0.85 0 0.04" rpy="0 0 0"/>
+        <geometry>
+          <box size="1.05 0.3 0.036" />
+        </geometry>
+      </collision>
+
+      <xacro:box_inertia m="1.0" w="0.9" h="0.036" d="0.3">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+    <!-- <gazebo reference="lift_link">
+      <material>Gazebo/Yellow</material>
+    </gazebo>
+    <gazebo reference="charge">
+      <material>Gazebo/Black</material>
+    </gazebo> -->
+  </xacro:macro>
+
+  <!-- <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+    <joint name="lift_joint">
+      <command_interface name="position">
+        <param name="min">0.0</param>
+        <param name="max">0.3</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="effort"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>$(find amr_robot_description)/config/lift_control.yaml</parameters>
+    </plugin>
+  </gazebo> -->
+</robot>

@@ -1,0 +1,399 @@
+<?xml version="1.0"?>
+<robot name="detailed_six_axis_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/rgbd_camera.xacro" />
+
+  <xacro:property name="joint_damping" value="0.01"/>  
+  <xacro:property name="joint_friction" value="0.1"/> 
+  <xacro:macro name="cylinder_inertial" params="mass radius length origin_xyz origin_rpy">
+    <inertial>
+      <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (3 * radius*radius + length*length) / 12}" ixy="0" ixz="0"
+               iyy="${mass * (3 * radius*radius + length*length) / 12}" iyz="0"
+               izz="${mass * radius*radius / 2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="box_inertial" params="mass x y z origin_xyz origin_rpy">
+    <inertial>
+      <origin xyz="${origin_xyz}" rpy="${origin_rpy}"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (y*y + z*z) / 12}" ixy="0" ixz="0"
+               iyy="${mass * (x*x + z*z) / 12}" iyz="0"
+               izz="${mass * (x*x + y*y) / 12}"/>
+    </inertial>
+  </xacro:macro>
+
+
+  <link name="arm_base_link">
+    <visual>
+      <origin xyz="0 0 0.01" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.9 0.65 0.48"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.9 0.65 0.48"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="1" x="0.9" y="0.65" z="0.48" origin_xyz="0 0 0.24" origin_rpy="0 0 0"/>
+  </link>
+
+  <link name="link1">
+    <!-- link1_lower_arm -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/> 
+      <geometry>
+        <cylinder length="0.115" radius="0.065"/> 
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/> 
+      <geometry>
+        <cylinder length="0.115" radius="0.065"/>
+      </geometry>
+    </collision>
+
+    <!-- link1_left_arm -->
+    <visual>
+      <origin xyz="0 -0.075 0.112" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.088 0.02 0.16"/>
+      </geometry>
+    </visual>
+     <xacro:box_inertial mass="0.5" x="0.1" y="0.1" z="0.2" origin_xyz="0 -0.03 0.08" origin_rpy="0 0 0"/>
+  </link>
+  <!-- <gazebo reference="link1">
+    <material>Gazebo/Orange</material>
+  </gazebo> -->
+
+  <joint name="joint1" type="revolute">
+    <parent link="arm_base_link"/>
+    <child link="link1"/>
+    <origin xyz="-0.335 -0.16 0.317" rpy="0 0 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit lower="-${PI}" upper="${PI}" effort="100" velocity="1"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+
+  <link name="link2">
+    <!-- link2_lower_arm -->
+    <visual>
+      <origin xyz="0 0 0" rpy="${PI/2} 0 0"/> 
+      <geometry>
+        <cylinder length="0.1425" radius="0.044"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="${PI/2} 0 0"/>
+      <geometry>
+        <cylinder length="0.1425" radius="0.044"/>
+      </geometry>
+    </collision>
+
+    <!-- link2_center_arm -->
+    <visual>
+      <origin xyz="0 0.0405 0.1115" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.088 0.0615 0.311"/>
+      </geometry>
+    </visual>
+
+    <!-- link2_upper_arm -->
+    <visual>
+      <origin xyz="0 0 0.223" rpy="${PI/2} 0 0"/> 
+      <geometry>
+        <cylinder length="0.1425" radius="0.044"/>
+      </geometry>
+    </visual>
+    <xacro:box_inertial mass="0.5" x="0.088" y="0.07" z="0.35" origin_xyz="0 0 0.1879" origin_rpy="0 0 0"/>
+  </link>
+  <!-- <gazebo reference="link2">
+    <material>Gazebo/White</material>
+  </gazebo> -->
+
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0.01 0.15" rpy="0 0 0"/> 
+    <axis xyz="0 -1 0"/>
+    <limit lower="-${PI/2}" upper="${PI/2}" effort="100" velocity="0.7"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+  <link name="link3">
+    <!-- 虛擬轉軸 -->
+    <visual>
+      <origin xyz="0 0 0" rpy="${PI/2} 0 0"/> 
+      <geometry>
+        <cylinder length="0.0019" radius="0.005"/>
+      </geometry>
+    </visual>
+
+    <!-- link3_lower_arm -->
+    <visual>
+      <origin xyz="0 0 0.031" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.088 0.0195 0.150"/>
+      </geometry>
+      
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.088 0.0195 0.150"/>
+      </geometry>
+    </collision>
+
+    <!-- link3_center_arm -->
+    <visual>
+      <origin xyz="0 0.0505 0.1025" rpy="0 0 0"/> 
+      <geometry>
+        <cylinder length="0.09" radius="0.039"/>
+      </geometry>
+    </visual>
+
+    <inertial>
+      <origin xyz="0.0165 0.0352 0.1009" rpy="0 0 0"/> 
+      <mass value="0.2"/> 
+      <inertia ixx="0.005" ixy="0" ixz="0"
+               iyy="0.005" iyz="0"
+               izz="0.005"/>
+    </inertial>
+  </link>
+  <!-- <gazebo reference="link3">
+    <material>Gazebo/Orange</material>
+  </gazebo> -->
+
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 -0.085 0.223" rpy="0 0 0"/> 
+    <axis xyz="0 1 0"/>
+    <limit lower="-${PI/2}" upper="${PI/2}" effort="100" velocity="0.7"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+  <link name="link4">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.078 0.085 0.085"/>
+      </geometry>  
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.078 0.0119 0.085"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertial mass="0.1" x="0.078" y="0.085" z="0.085" origin_xyz="0 0 0" origin_rpy="0 0 0"/>
+  </link>
+  <!-- <gazebo reference="link4">
+    <material>Gazebo/white</material>
+  </gazebo> -->
+
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0 0.0515 0.168" rpy="0 0 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit lower="-${PI}" upper="${PI}" effort="100" velocity="1"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+  <link name="link5">
+    <!-- 虛擬轉軸 -->
+    <visual>
+      <origin xyz="0 0 0" rpy="${PI/2} 0 0"/> 
+      <geometry>
+        <cylinder length="0.02" radius="0.005"/>
+      </geometry>
+    </visual>
+
+    <visual>
+      <origin xyz="0 0 0.027" rpy="0 0 0"/> 
+      <geometry>
+        <box size="0.078 0.02 0.14"/>
+      </geometry>
+      
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.078 0.02 0.14"/>
+      </geometry>
+    </collision>
+
+    <visual>
+      <origin xyz="0 -0.05 0.097" rpy="0 0 0"/> 
+      <geometry>
+        <cylinder length="0.082" radius="0.039"/>
+      </geometry>
+    </visual>
+
+    <inertial>
+      <origin xyz="0 0 0.0963" rpy="0 0 0"/> 
+      <mass value="0.2"/> 
+      <inertia ixx="0.005" ixy="0" ixz="0"
+               iyy="0.005" iyz="0"
+               izz="0.005"/>
+    </inertial>
+  </link>
+  <!-- <gazebo reference="link5">
+    <material>Gazebo/Orange</material>
+  </gazebo> -->
+
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0 0.055 0" rpy="0 0 0"/> 
+    <axis xyz="0 -1 0"/>
+    <limit lower="-${PI/2}" upper="${PI/2}" effort="100" velocity="1"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+  <link name="link6">
+    <visual>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.06" radius="0.04"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.06" radius="0.04"/>
+      </geometry>
+    </collision>
+    <xacro:cylinder_inertial mass="0.1" radius="0.04" length="0.06" origin_xyz="0 0 0" origin_rpy="0 0 0"/>
+  </link>
+  <!-- <gazebo reference="link6">
+    <material>Gazebo/White</material>
+  </gazebo> -->
+
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0 -0.05 0.155" rpy="0 0 0"/> 
+    <axis xyz="0 0 1"/>
+    <limit lower="-${PI}" upper="${PI}" effort="100" velocity="1"/>
+    <dynamics damping="${joint_damping}" friction="${joint_friction}"/>
+  </joint>
+
+  <!-- arm_camera -->
+  <xacro:rgbd_camera name="arm_stereo_camera" parent="link6" ros_topic="/arm_stereo_camera">
+    <origin xyz="0 0 0.06" rpy="0 ${-0.5 * PI} 0" />
+  </xacro:rgbd_camera>
+
+  <!-- arm_sprayer -->
+  <!-- <link name="sprayer_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.01" length="0.05"/>
+      </geometry>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <material name="silver">
+        <color rgba="0.75 0.75 0.75 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="arm_sprayer_joint" type="fixed">
+    <parent link="link6"/>
+    <child link="sprayer_link"/>
+    <origin xyz="-0.03 0 0.045" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="sprayer_link">
+    <visual name="spray_cone">
+      <geometry>
+        <cone radius="0.1" length="0.3"/>
+      </geometry>
+      <material>
+        <script>
+          <uri>file://media/materials/scripts/gazebo.material</uri>
+          <name>Gazebo/BlueTransparent</name>
+        </script>
+      </material>
+      <transparency>0.7</transparency>
+      <cast_shadows>false</cast_shadows>
+    </visual>
+    <particleEmitter name="sprayer_emitter">
+      <type>point</type>
+      <size>0.1 0.1 0.1</size>
+      <rate>100</rate>
+      <velocity>1.0</velocity>
+      <duration>0</duration>
+      <lifetime>1.5</lifetime>
+      <emitting>true</emitting>
+      <particle_size>0.02 0.02</particle_size>
+      <color_start>0.7 0.7 1.0 0.3</color_start>
+      <color_end>0.7 0.7 1.0 0.0</color_end>
+    </particleEmitter>
+  </gazebo> -->
+
+  <transmission name="trans_joint1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint1">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint1">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+  <transmission name="trans_joint2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint2">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint2">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+  <transmission name="trans_joint3">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint3">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint3">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+  <transmission name="trans_joint4">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint4">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint4">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+  <transmission name="trans_joint5">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint5">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint5">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+  <transmission name="trans_joint6">
+    <type>transmission_interface/SimpleTransmission</type>
+    <actuator name="motor_joint6">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </actuator>
+    <joint name="joint6">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+  </transmission>
+
+</robot>

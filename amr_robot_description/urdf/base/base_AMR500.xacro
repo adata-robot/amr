@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="base_height" value="0.2"/>
+  <xacro:property name="base_length" value="0.9"/>
+  <xacro:property name="base_width" value="0.65"/>
+  <xacro:property name="base_mass" value="10"/>
+
+  <xacro:macro name="base" params="name parent *origin">
+    <joint name="${parent}_to_${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <xacro:insert_block name="origin"/>
+    </joint>
+
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 ${0.5 * base_height - wheel_radius + caster_radius}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${base_length} ${base_width} ${base_height}" />
+        </geometry>
+        <transparency>0.1</transparency>
+      </visual>
+<!-- 
+      <collision>
+        <origin xyz="0 0 ${robot_height - 0.5 * base_height - wheel_radius}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${base_length} ${base_width} ${base_height}" />
+        </geometry>
+      </collision> -->
+
+      <xacro:box_inertia m="${base_mass}" w="${base_width}" h="${base_height}" d="${base_length}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+
+    <!-- <gazebo reference="${name}">
+      <visual>
+        <material>
+          <ambient>1.0 1.0 0.0 1</ambient>
+          <diffuse>1.0 1.0 0.0 1</diffuse>
+          <specular>1.0 1.0 0.0 1</specular>
+        </material>
+      </visual>
+    </gazebo> -->
+  </xacro:macro>
+</robot>

@@ -1,0 +1,177 @@
+<?xml version="1.0"?>
+<robot name="AMR80" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:property name="robot" value="AMR80" />
+
+  <xacro:property name="robot_length" value="0.64" />
+  <xacro:property name="robot_width" value="0.52" />
+  <xacro:property name="robot_height" value="0.411" /> 
+  
+  <xacro:property name="wheel_radius" value="0.075" />
+  <xacro:property name="wheel_width" value="0.05" />
+  <xacro:property name="wheel_mass" value="1" />
+
+  <xacro:property name="caster_radius" value="0.04" />
+  <xacro:property name="caster_mass" value="0" />  
+
+  <xacro:property name="base_to_wheel_offset_x" value="0" />
+  <xacro:property name="base_to_wheel_offset_y" value="0.177" />
+  <xacro:property name="base_to_wheel_offset_z" value="0" />
+
+  <xacro:property name="base_to_caster_offset_x" value="0.243" />
+  <xacro:property name="base_to_caster_offset_y" value="0.16" />  
+  <xacro:property name="base_to_caster_offset_z" value="${wheel_radius - caster_radius}" />
+
+  <xacro:property name="base_to_laser_offset_x" value="0.277" />
+  <xacro:property name="base_to_laser_offset_y" value="0.218" />
+  <xacro:property name="base_to_laser_offset_z" value="0.016" />
+
+  <xacro:property name="base_to_camera_offset_x" value="0.32" />
+  <xacro:property name="base_to_camera_offset_y" value="0" />
+  <xacro:property name="base_to_camera_offset_z" value="0.255" />
+
+  <xacro:property name="base_to_upper_front_camera_offset_x" value="0.3" />
+  <xacro:property name="base_to_upper_front_camera_offset_y" value="0.163" />
+  <xacro:property name="base_to_upper_front_camera_offset_z" value="0.697" />
+
+  <xacro:property name="base_to_upper_side_camera_offset_x" value="0.238" />
+  <xacro:property name="base_to_upper_side_camera_offset_y" value="0.225" />
+  <xacro:property name="base_to_upper_side_camera_offset_z" value="0.697" />
+
+  <xacro:property name="base_to_front_sonar_offset_x" value="0.3" />
+  <xacro:property name="base_to_front_sonar_offset_y" value="0.16" />
+  <xacro:property name="base_to_front_sonar_offset_z" value="0.021" />
+  
+  <xacro:property name="base_to_side_sonar_offset_x" value="0.238" />
+  <xacro:property name="base_to_side_sonar_offset_y" value="0.225" />
+  <xacro:property name="base_to_side_sonar_offset_z" value="0.021" />
+
+  <xacro:property name="base_to_rear_sonar_offset_x" value="0.3" />
+  <xacro:property name="base_to_rear_sonar_offset_y" value="0.16" />
+  <xacro:property name="base_to_rear_sonar_offset_z" value="0.021" />
+  
+  <xacro:property name="base_to_sprayer_1_offset_x" value="0.141" />
+  <xacro:property name="base_to_sprayer_1_offset_y" value="0.147" />
+  <xacro:property name="base_to_sprayer_1_offset_z" value="1.277" />
+
+  <xacro:property name="base_to_sprayer_2_offset_x" value="0.22" />
+  <xacro:property name="base_to_sprayer_2_offset_y" value="0.233" />
+  <xacro:property name="base_to_sprayer_2_offset_z" value="0.449" />
+
+  <xacro:include filename="$(find amr_robot_description)/urdf/common.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/base/base_AMR80.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/wheels/wheel.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/wheels/caster.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/lidar.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/rgbd_camera.xacro" />
+  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/sonar.xacro" />
+
+  <link name="base_footprint"></link>
+  <link name="base_link"></link>
+  <link name="laser"></link>
+  <link name="camera"></link>
+  <link name="sonar"></link>
+  <link name="sprayer_1"></link>
+  <link name="sprayer_2"></link>
+
+  <joint name="base_link_joint" type="fixed">
+    <origin xyz="0 0 ${-1 * wheel_radius}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_footprint" />
+  </joint>
+
+  <!-- base -->
+  <xacro:base name="base" parent="base_link">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </xacro:base>
+
+  <!-- wheel -->
+  <xacro:wheel name="left_wheel" parent="base_link" width="${wheel_width}" radius="${wheel_radius}" mass="${wheel_mass}">
+    <origin xyz="0 ${base_to_wheel_offset_y} 0" rpy="0 0 0" />
+  </xacro:wheel>
+  <xacro:wheel name="right_wheel" parent="base_link" width="${wheel_width}" radius="${wheel_radius}" mass="${wheel_mass}">
+    <origin xyz="0 ${-1 * base_to_wheel_offset_y} 0" rpy="0 0 0" />
+  </xacro:wheel>
+
+  <!-- caster -->
+  <xacro:caster name="front_left_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
+    <origin xyz="${base_to_caster_offset_x} ${base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
+  </xacro:caster>
+  <xacro:caster name="front_right_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
+    <origin xyz="${base_to_caster_offset_x} ${-1 * base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
+  </xacro:caster>
+  <xacro:caster name="rear_left_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
+    <origin xyz="${-1 * base_to_caster_offset_x} ${base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
+  </xacro:caster>
+  <xacro:caster name="rear_right_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
+    <origin xyz="${-1 * base_to_caster_offset_x} ${-1 * base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
+  </xacro:caster>
+
+  <!-- laser -->
+  <joint name="laser_joint" type="fixed">
+    <origin xyz="0 0 ${base_to_laser_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="laser" />
+  </joint>
+  <xacro:lidar name="front_laser_link" parent="base_link" min_angle="-2.356" max_angle="2.356" samples="270" resolution="1" ros_topic="/front_scan">
+    <origin xyz="${base_to_laser_offset_x} ${-1 * base_to_laser_offset_y} ${base_to_laser_offset_z}" rpy="0 0 ${-0.25 * PI}" />
+  </xacro:lidar>
+  <xacro:lidar name="rear_laser_link" parent="base_link" min_angle="-2.356" max_angle="2.356" samples="270" resolution="1" ros_topic="/rear_scan">
+    <origin xyz="${-1 * base_to_laser_offset_x} ${base_to_laser_offset_y} ${base_to_laser_offset_z}" rpy="0 0 ${0.75 * PI}" />
+  </xacro:lidar>
+
+  <!-- camera -->
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0 0 ${base_to_camera_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="camera" />
+  </joint>
+  <xacro:rgbd_camera name="front_camera" parent="base_link" ros_topic="/front_camera">
+    <origin xyz="${base_to_camera_offset_x} ${base_to_camera_offset_y} ${base_to_camera_offset_z}" rpy="0 0 0" />
+  </xacro:rgbd_camera>
+  <xacro:rgbd_camera name="rear_camera" parent="base_link" ros_topic="/rear_camera">
+    <origin xyz="${-1 * base_to_camera_offset_x} ${base_to_camera_offset_y} ${base_to_camera_offset_z}" rpy="0 0 ${PI}" />
+  </xacro:rgbd_camera>
+  <xacro:rgbd_camera name="upper_front_camera" parent="base_link" ros_topic="/upper_front_camera">
+    <origin xyz="${base_to_upper_front_camera_offset_x} ${-1 * base_to_upper_front_camera_offset_y} ${base_to_upper_front_camera_offset_z}" rpy="0 0 0" />
+  </xacro:rgbd_camera>
+  <xacro:rgbd_camera name="upper_side_camera" parent="base_link" ros_topic="/upper_side_camera">
+    <origin xyz="${base_to_upper_side_camera_offset_x} ${-1 * base_to_upper_side_camera_offset_y} ${base_to_upper_side_camera_offset_z}" rpy="0 0 ${-0.5 * PI}" />
+  </xacro:rgbd_camera>
+
+  <!-- sonar -->
+  <joint name="sonar_joint" type="fixed">
+    <origin xyz="0 0 ${base_to_front_sonar_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="sonar" />
+  </joint>
+  <xacro:sonar name="sonar_1" parent="base_link" ros_topic="/sonar_1">
+    <origin xyz="${base_to_front_sonar_offset_x} ${base_to_front_sonar_offset_y} ${-1 * base_to_front_sonar_offset_z}" rpy="0 0 0" />
+  </xacro:sonar>
+  <xacro:sonar name="sonar_2" parent="base_link" ros_topic="/sonar_2">
+    <origin xyz="${base_to_side_sonar_offset_x} ${base_to_side_sonar_offset_y} ${-1 * base_to_side_sonar_offset_z}" rpy="0 0 ${0.5 * PI}" />
+  </xacro:sonar>
+  <xacro:sonar name="sonar_3" parent="base_link" ros_topic="/sonar_3">
+    <origin xyz="${-1 * base_to_rear_sonar_offset_x} ${base_to_rear_sonar_offset_y} ${-1 * base_to_rear_sonar_offset_z}" rpy="0 0 ${PI}" />
+  </xacro:sonar>
+  <xacro:sonar name="sonar_4" parent="base_link" ros_topic="/sonar_4">
+    <origin xyz="${-1 * base_to_rear_sonar_offset_x} ${-1 * base_to_rear_sonar_offset_y} ${-1 * base_to_rear_sonar_offset_z}" rpy="0 0 ${PI}" />
+  </xacro:sonar>
+  <xacro:sonar name="sonar_5" parent="base_link" ros_topic="/sonar_5">
+    <origin xyz="${base_to_side_sonar_offset_x} ${-1 * base_to_side_sonar_offset_y} ${-1 * base_to_side_sonar_offset_z}" rpy="0 0 ${-0.5 * PI}" />
+  </xacro:sonar>
+  <xacro:sonar name="sonar_6" parent="base_link" ros_topic="/sonar_6">
+    <origin xyz="${base_to_front_sonar_offset_x} ${-1 * base_to_front_sonar_offset_y} ${-1 * base_to_front_sonar_offset_z}" rpy="0 0 0" />
+  </xacro:sonar>
+  
+  <!-- sprayer -->
+  <joint name="sprayer_1_joint" type="fixed">
+    <origin xyz="${-1 * base_to_sprayer_1_offset_x} ${-1 * base_to_sprayer_1_offset_y} ${base_to_sprayer_1_offset_z}" rpy="0 0 ${-0.5 * PI}" />
+    <parent link="base_link" />
+    <child link="sprayer_1" />
+  </joint>
+  <joint name="sprayer_2_joint" type="fixed">
+    <origin xyz="${-1 * base_to_sprayer_2_offset_x} ${-1 * base_to_sprayer_2_offset_y} ${base_to_sprayer_2_offset_z}" rpy="0 0 ${-0.5 * PI}" />
+    <parent link="base_link" />
+    <child link="sprayer_2" />
+  </joint>
+</robot>

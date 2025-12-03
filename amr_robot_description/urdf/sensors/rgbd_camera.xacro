@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="rgbd_camera" params="name parent ros_topic *origin">
+    <!-- realsense 435 specs -->
+    <xacro:property name="width" value="0.025"/>
+    <xacro:property name="depth" value="0.025"/>
+    <xacro:property name="height" value="0.025"/>
+    <xacro:property name="mass" value="0.068"/>
+    <xacro:property name="depth_frame" value="${name}_depth"/>
+
+    <joint name="${parent}_to_${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <xacro:insert_block name="origin"/>
+
+      <limit lower="0" upper="0" effort="0" velocity="0"/>
+    </joint>
+
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${depth} ${width} ${height}"/>
+        </geometry>
+        <material name="grey"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${depth} ${width} ${height}"/>
+        </geometry>
+      </collision>
+
+      <xacro:box_inertia m="${mass}" w="${width}" h="${height}" d="${depth}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertia>
+    </link>
+
+    <!-- rgb and depth have different orientation, see https://answers.ros.org/question/218395 -->
+    <joint name="${name}_to_${depth_frame}" type="fixed">
+      <origin xyz="0 0 0" rpy="${-HALF_PI} 0 ${-HALF_PI}"/>
+      <parent link="${name}"/>
+      <child link="${depth_frame}"/>
+    </joint>
+
+    <link name="${depth_frame}"/>
+  </xacro:macro>
+</robot>
