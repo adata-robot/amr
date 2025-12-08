@@ -12,8 +12,6 @@
   <depend>amr_robot_description</depend>
   <depend>nav2_bringup</depend>
   <depend>robot_state_publisher</depend>
-  <!-- <depend>ros_gz_sim</depend>
-  <depend>ros_gz_bridge</depend> -->
   <exec_depend>rclpy</exec_depend>
   <depend>rviz2</depend>
   <depend>xacro</depend>
