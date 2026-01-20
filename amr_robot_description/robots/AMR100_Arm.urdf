@@ -65,9 +65,9 @@
   </joint>
   <link name="gripper_tip_link"/>
   <link name="camera_link"/>
-  <joint name="camera_mount" type="fixed">
-  <origin xyz="0.00067 0.055 -0.055" rpy="0.0 0.0 1.5707963"/>
-  <parent link="body_7"/>
+<joint name="camera_mount" type="fixed">
+    <origin xyz="0.0003273 0.1159643 -0.041864 " rpy="-1.57 0. 0. "/>
+    <parent link="body_6"/>
   <child link="camera_link"/>
 </joint>
   <joint name="joint_7" type="prismatic">
