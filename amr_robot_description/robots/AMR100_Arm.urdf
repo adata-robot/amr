@@ -50,7 +50,7 @@
     <parent link="body_5"/>
     <child link="body_6"/>
     <axis xyz="0. 1. 0."/>
-    <limit lower="-0.785398" upper="5.235988" effort="50." velocity="3.9269908"/>
+    <limit lower="-6.2831853" upper="6.2831853" effort="50." velocity="3.9269908"/>
   </joint>
   <joint name="end_effector_joint" type="fixed">
     <origin xyz="-0.00022555 0.0631107 0.0002405" rpy="0. 0. 0."/>
@@ -66,7 +66,7 @@
   <link name="gripper_tip_link"/>
   <link name="camera_link"/>
 <joint name="camera_mount" type="fixed">
-    <origin xyz="0.0003273 0.1159643 -0.041864 " rpy="0. 0. 1.57 "/>
+    <origin xyz="-0.0153273 0.1259643 0.048136 " rpy="0. 0. 1.57 "/>
     <parent link="body_6"/>
   <child link="camera_link"/>
 </joint>
