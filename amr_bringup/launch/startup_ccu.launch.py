@@ -25,6 +25,7 @@ def generate_launch_description():
         executable='micro_ros_agent',
         name='micro_ros_agent',
         arguments=['serial', '--dev', '/dev/ttyACM0'],
+        respawn=True,
         output='screen'
     )
 
