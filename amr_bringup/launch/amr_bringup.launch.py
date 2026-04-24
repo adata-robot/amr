@@ -21,7 +21,8 @@ def generate_launch_description():
     amr_robot_description_pkg = FindPackageShare('amr_robot_description')
     sllidar_ros2_pkg = FindPackageShare('sllidar_ros2')
     amr_nav2_pkg = FindPackageShare('amr_nav2')
-    
+    amr_pose_pkg = FindPackageShare('amr_pose')
+
     # We need the string path for RViz path construction as per the original file
     amr_bringup_path_str = get_package_share_directory('amr_bringup')
     nav2_bringup_dir = get_package_share_directory('nav2_bringup')
@@ -32,7 +33,8 @@ def generate_launch_description():
     amr_robot_description_launch = PathJoinSubstitution([amr_robot_description_pkg, 'launch', 'display.launch.py'])
     amr_lidar_launch = PathJoinSubstitution([sllidar_ros2_pkg, 'launch', 'amr_lidar.launch.py'])
     ros2_nogo_nav_launch = PathJoinSubstitution([amr_nav2_pkg, 'launch', 'ros2_nogo_nav.launch.py'])
-    
+    amr_pose_launch = PathJoinSubstitution([amr_pose_pkg, 'launch', 'amr_pose.launch.py'])
+
     # Path to Config files
     merger_config = PathJoinSubstitution([ira_laser_tools_pkg, 'config', 'default.yaml'])
 
@@ -111,6 +113,13 @@ def generate_launch_description():
             'use_sim_time': use_sim_time,
         }.items()
     )
+    amr_pose_cmd = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(amr_pose_launch),
+        launch_arguments={
+            'use_sim_time': use_sim_time,
+        }.items()
+    )
+
 
     # ==========================================
     # 5. Return Description
@@ -122,11 +131,12 @@ def generate_launch_description():
 
         # Processing & Logic
         amr_description_cmd,
-        teleop_launch_cmd,
+        #teleop_launch_cmd,
         merger_launch_cmd,
         amr_lidar_cmd,
         amr_nav2_cmd,
+        amr_pose_cmd,
 
         # Visualization
-        rviz_node
+        #rviz_node
     ])
