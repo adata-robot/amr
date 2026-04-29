@@ -8,12 +8,12 @@ from launch.substitutions import LaunchConfiguration
 
 def generate_launch_description():
     # Find the path to the joystick configuration file
-    joy_params = os.path.join(get_package_share_directory('amr_bringup'), 'config', 'f310-teleop-params.yaml')
+    joy_params = os.path.join(get_package_share_directory('amr_bringup'), 'config', 'f710-teleop-params.yaml')
 
     # Declare the 'use_sim_time' argument so this file can accept it
     use_sim_time_arg = DeclareLaunchArgument(
         'use_sim_time',
-        default_value='true',
+        default_value='false',
         description='Use simulation (Gazebo) clock if true'
     )
 

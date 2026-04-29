@@ -22,6 +22,7 @@ def generate_launch_description():
     sllidar_ros2_pkg = FindPackageShare('sllidar_ros2')
     amr_nav2_pkg = FindPackageShare('amr_nav2')
     amr_pose_pkg = FindPackageShare('amr_pose')
+    switch_map_pkg = FindPackageShare('switch_map_ros2')
 
     # We need the string path for RViz path construction as per the original file
     amr_bringup_path_str = get_package_share_directory('amr_bringup')
@@ -34,6 +35,7 @@ def generate_launch_description():
     amr_lidar_launch = PathJoinSubstitution([sllidar_ros2_pkg, 'launch', 'amr_lidar.launch.py'])
     ros2_nogo_nav_launch = PathJoinSubstitution([amr_nav2_pkg, 'launch', 'ros2_nogo_nav.launch.py'])
     amr_pose_launch = PathJoinSubstitution([amr_pose_pkg, 'launch', 'amr_pose.launch.py'])
+    switch_map_launch = PathJoinSubstitution([switch_map_pkg, 'launch', 'switch_map.launch.py'])
 
     # Path to Config files
     merger_config = PathJoinSubstitution([ira_laser_tools_pkg, 'config', 'default.yaml'])
@@ -119,6 +121,12 @@ def generate_launch_description():
             'use_sim_time': use_sim_time,
         }.items()
     )
+    switch_map_cmd = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(switch_map_launch),
+        launch_arguments={
+            'use_sim_time': use_sim_time,
+        }.items()
+    )
 
 
     # ==========================================
@@ -136,7 +144,8 @@ def generate_launch_description():
         amr_lidar_cmd,
         amr_nav2_cmd,
         amr_pose_cmd,
+        switch_map_cmd,
 
         # Visualization
-        #rviz_node
+        rviz_node
     ])
