@@ -3,7 +3,7 @@ from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 from launch_ros.actions import Node
@@ -14,8 +14,8 @@ from nav2_common.launch import RewrittenYaml
 
 def generate_launch_description():
 
-    amr_nav2_dir = get_package_share_directory('amr_nav2')
     nav2_bringup_dir = get_package_share_directory('nav2_bringup')
+    config_root = LaunchConfiguration('config_root')
 
     # --- Launch Arguments ---
     use_sim_time_arg = DeclareLaunchArgument(
@@ -23,19 +23,25 @@ def generate_launch_description():
         default_value='true'
     )
 
+    config_root_arg = DeclareLaunchArgument(
+        'config_root',
+        default_value='/home/adata/ros2_amr50/service/config/AMR50',
+        description='External config root path'
+    )
+
     map_arg = DeclareLaunchArgument(
         'map',
-        default_value=os.path.join(amr_nav2_dir, 'maps', 'lab.yaml')
+        default_value=PathJoinSubstitution([config_root, 'maps', 'lab.yaml'])
     )
 
     params_file_arg = DeclareLaunchArgument(
         'params_file',
-        default_value=os.path.join(amr_nav2_dir, 'config', 'nav2_params_amr500.yaml')
+        default_value=PathJoinSubstitution([config_root, 'nav2', 'nav2_params.yaml'])
     )
 
     keepout_mask_arg = DeclareLaunchArgument(
         'keepout_mask',
-        default_value=os.path.join(amr_nav2_dir, 'maps', 'nogo_lab.yaml')
+        default_value=PathJoinSubstitution([config_root, 'maps', 'nogo_lab.yaml'])
     )
 
     use_rviz_arg = DeclareLaunchArgument(
@@ -117,6 +123,7 @@ def generate_launch_description():
     ld = LaunchDescription()
 
     ld.add_action(use_sim_time_arg)
+    ld.add_action(config_root_arg)
     ld.add_action(map_arg)
     ld.add_action(params_file_arg)
     ld.add_action(keepout_mask_arg)

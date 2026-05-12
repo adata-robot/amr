@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <robot name="AMR50_simplify" xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:property name="PI" value="3.1415926535897931"/>
   <xacro:property name="robot" value="AMR50_simplify" />
   <!-- robot fundamental parameter (no use) -->
   <xacro:property name="robot_length" value="0.500" />
@@ -22,158 +23,149 @@
   <xacro:property name="base_to_caster_offset_y" value="0.160" />  
   <xacro:property name="base_to_caster_offset_z" value="${wheel_radius - caster_radius}" />
 
-  <xacro:property name="base_to_laser_offset_x" value="0.205" />
-  <xacro:property name="base_to_laser_offset_y" value="0.165" />
-  <xacro:property name="base_to_laser_offset_z" value="0.356" />
+  <xacro:property name="base_to_front_laser_offset_x" value="0.205" />
+  <xacro:property name="base_to_front_laser_offset_y" value="-0.165" />
+  <xacro:property name="base_to_front_laser_offset_z" value="0.356" />
 
-  <xacro:property name="base_to_front_rear_camera_offset_x" value="0.250" />
-  <xacro:property name="base_to_front_rear_camera_offset_y" value="0" />
-  <xacro:property name="base_to_front_rear_camera_offset_z" value="0.2153" />
+  <xacro:property name="base_to_rear_laser_offset_x" value="-0.205" />
+  <xacro:property name="base_to_rear_laser_offset_y" value="0.165" />
+  <xacro:property name="base_to_rear_laser_offset_z" value="0.356" />
 
-  <xacro:property name="base_to_front_rear_fisheye_camera_offset_x" value="0.250" />
-  <xacro:property name="base_to_front_rear_fisheye_camera_offset_y" value="0" />
-  <xacro:property name="base_to_front_rear_fisheye_camera_offset_z" value="0.2703" />
+  <xacro:property name="base_to_front_stereo_camera_offset_x" value="0.250" />
+  <xacro:property name="base_to_front_stereo_camera_offset_y" value="0" />
+  <xacro:property name="base_to_front_stereo_camera_offset_z" value="0.2153" />
 
-  <xacro:property name="base_to_side_camera_offset_x" value="0" />
-  <xacro:property name="base_to_side_camera_offset_y" value="0.210" />
-  <xacro:property name="base_to_side_camera_offset_z" value="0.2153" />
+  <xacro:property name="base_to_rear_stereo_camera_offset_x" value="-0.250" />
+  <xacro:property name="base_to_rear_stereo_camera_offset_y" value="0" />
+  <xacro:property name="base_to_rear_stereo_camera_offset_z" value="0.2153" />
 
-  <xacro:property name="base_to_side_fisheye_camera_offset_x" value="0" />
-  <xacro:property name="base_to_side_fisheye_camera_offset_y" value="0.2228" />
-  <xacro:property name="base_to_side_fisheye_camera_offset_z" value="0.2703" />
+  <xacro:property name="base_to_front_fisheye_camera_offset_x" value="0.250" />
+  <xacro:property name="base_to_front_fisheye_camera_offset_y" value="0" />
+  <xacro:property name="base_to_front_fisheye_camera_offset_z" value="0.2703" />
 
+  <xacro:property name="base_to_rear_fisheye_camera_offset_x" value="-0.250" />
+  <xacro:property name="base_to_rear_fisheye_camera_offset_y" value="0" />
+  <xacro:property name="base_to_rear_fisheye_camera_offset_z" value="0.2703" />
 
-  <xacro:property name="base_to_front_sonar_offset_x" value="0.25" />
-  <xacro:property name="base_to_front_sonar_offset_y" value="0.0" />
-  <xacro:property name="base_to_front_sonar_offset_z" value="-0.01" />
-  
-  <xacro:property name="base_to_side_sonar_offset_x" value="-0.13" />
-  <xacro:property name="base_to_side_sonar_offset_y" value="0.21" />
-  <xacro:property name="base_to_side_sonar_offset_z" value="-0.01" />
+  <xacro:property name="base_to_front_ultrasound_offset_x" value="0.25" />
+  <xacro:property name="base_to_front_ultrasound_offset_y" value="0" />
+  <xacro:property name="base_to_front_ultrasound_offset_z" value="-0.01" />
 
-  <xacro:property name="base_to_rear_sonar_offset_x" value="-0.25" />
-  <xacro:property name="base_to_rear_sonar_offset_y" value="0.0" />
-  <xacro:property name="base_to_rear_sonar_offset_z" value="-0.01" />
+  <xacro:property name="base_to_rear_ultrasound_offset_x" value="-0.25" />
+  <xacro:property name="base_to_rear_ultrasound_offset_y" value="0" />
+  <xacro:property name="base_to_rear_ultrasound_offset_z" value="-0.01" />
 
-  <xacro:include filename="$(find amr_robot_description)/urdf/common.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/base/base_AMR50.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/wheels/wheel.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/wheels/caster.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/lidar.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/rgbd_camera.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/fisheye_camera.xacro" />
-  <xacro:include filename="$(find amr_robot_description)/urdf/sensors/sonar.xacro" />
+  <xacro:property name="base_to_left_ultrasound_offset_x" value="-0.13" />
+  <xacro:property name="base_to_left_ultrasound_offset_y" value="0.21" />
+  <xacro:property name="base_to_left_ultrasound_offset_z" value="-0.01" />
 
-  <!-- <link name="base_footprint"></link> -->
+  <xacro:property name="base_to_right_ultrasound_offset_x" value="-0.13" />
+  <xacro:property name="base_to_right_ultrasound_offset_y" value="-0.21" />
+  <xacro:property name="base_to_right_ultrasound_offset_z" value="-0.01" />
+
+<link name="base_footprint"></link>
   <link name="base_link"></link>
   <link name="laser"></link>
+  <link name="front_laser"></link>
+  <link name="rear_laser"></link>
+  <link name="fake_front_laser"></link>
+  <link name="fake_rear_laser"></link>
   <link name="camera"></link>
-  <link name="sonar"></link>
-  
-  <!-- <joint name="base_footprint_joint" type="fixed">
-      <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0" />
-      <parent link="base_footprint" />
-      <child link="base_link" />
-    </joint> -->
+  <link name="front_stereo_camera"></link>
+  <link name="rear_stereo_camera"></link>
+  <link name="front_fisheye_camera"></link>
+  <link name="rear_fisheye_camera"></link>
+  <link name="ultrasound"></link>
+  <link name="front_ultrasound"></link>
+  <link name="left_ultrasound"></link>
+  <link name="rear_ultrasound"></link>
+  <link name="right_ultrasound"></link>
 
   <!-- base -->
-  <xacro:base name="base" parent="base_link" wheel_radius="${wheel_radius}" caster_radius="${caster_radius}">
-    <origin xyz="0 0 0" rpy="0 0 0" />
-  </xacro:base>
+  <joint name="base_link_joint" type="fixed">
+    <origin xyz="0 0 ${-1 * wheel_radius}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="base_footprint" />
+  </joint>
 
-  
-  <!-- wheel -->
-  <xacro:wheel name="left_wheel" parent="base_link" width="${wheel_width}" radius="${wheel_radius}" mass="${wheel_mass}">
-    <origin xyz="0 ${base_to_wheel_offset_y} 0" rpy="0 0 0" />
-  </xacro:wheel>
-  <xacro:wheel name="right_wheel" parent="base_link" width="${wheel_width}" radius="${wheel_radius}" mass="${wheel_mass}">
-    <origin xyz="0 ${-1 * base_to_wheel_offset_y} 0" rpy="0 0 0" />
-  </xacro:wheel>
-
-  <!-- caster -->
-  <xacro:caster name="front_left_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
-    <origin xyz="${base_to_caster_offset_x} ${base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
-  </xacro:caster>
-  <xacro:caster name="front_right_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
-    <origin xyz="${base_to_caster_offset_x} ${-1 * base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 0" />
-  </xacro:caster>
-  <xacro:caster name="rear_left_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
-    <origin xyz="${-1 * base_to_caster_offset_x} ${base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 ${0.5 * PI}" />
-  </xacro:caster>
-  <xacro:caster name="rear_right_caster" parent="base_link" radius="${caster_radius}" mass="${caster_mass}">
-    <origin xyz="${-1 * base_to_caster_offset_x} ${-1 * base_to_caster_offset_y} ${-1 * base_to_caster_offset_z}" rpy="0 0 ${-0.5 * PI}" />
-  </xacro:caster>
-
-  <!-- lidar -->
+  <!-- laser -->
   <joint name="laser_joint" type="fixed">
-    <origin xyz="0 0 ${base_to_laser_offset_z}" rpy="0 0 0" />
+    <origin xyz="0 0 ${base_to_front_laser_offset_z}" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="laser" />
   </joint>
-  <xacro:lidar name="front_laser_link" parent="base_link" min_angle="-2.356" max_angle="2.356" samples="270" resolution="1" ros_topic="/front_scan">
-    <origin xyz="${base_to_laser_offset_x} ${-1 * base_to_laser_offset_y} ${base_to_laser_offset_z}" rpy="0 0 ${-0.25 * PI}" />
-  </xacro:lidar>
-  <xacro:lidar name="rear_laser_link" parent="base_link" min_angle="-2.356" max_angle="2.356" samples="270" resolution="1" ros_topic="/rear_scan">
-    <origin xyz="${-1 * base_to_laser_offset_x} ${base_to_laser_offset_y} ${base_to_laser_offset_z}" rpy="0 0 ${0.75 * PI}" />
-  </xacro:lidar>
+  <joint name="front_laser_joint" type="fixed">
+    <origin xyz="${base_to_front_laser_offset_x} ${base_to_front_laser_offset_y} ${base_to_front_laser_offset_z}" rpy="0 0 ${0.75 * PI}" />
+    <parent link="base_link" />
+    <child link="front_laser" />
+  </joint>
+  <joint name="rear_laser_joint" type="fixed">
+    <origin xyz="${base_to_rear_laser_offset_x} ${base_to_rear_laser_offset_y} ${base_to_rear_laser_offset_z}" rpy="0 0 ${-0.25 * PI}" />
+    <parent link="base_link" />
+    <child link="rear_laser" />
+  </joint>
+  <joint name="fake_front_laser_joint" type="fixed">
+    <origin xyz="${base_to_front_laser_offset_x} ${base_to_front_laser_offset_y} ${base_to_front_laser_offset_z}" rpy="0 0 ${-0.25 * PI}" />
+    <parent link="base_link" />
+    <child link="fake_front_laser" />
+  </joint>
+  <joint name="fake_rear_laser_joint" type="fixed">
+    <origin xyz="${base_to_rear_laser_offset_x} ${base_to_rear_laser_offset_y} ${base_to_rear_laser_offset_z}" rpy="0 0 ${0.75 * PI}" />
+    <parent link="base_link" />
+    <child link="fake_rear_laser" />
+  </joint>
 
-  <!-- stereo camera -->
+  <!-- camera -->
   <joint name="camera_joint" type="fixed">
-    <origin xyz="0 0 ${base_to_front_rear_camera_offset_z}" rpy="0 0 0" />
+    <origin xyz="0 0 ${base_to_front_stereo_camera_offset_z}" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="camera" />
   </joint>
-  <xacro:rgbd_camera name="front_camera" parent="base_link" ros_topic="/front_camera">
-    <origin xyz="${base_to_front_rear_camera_offset_x} ${base_to_front_rear_camera_offset_y} ${base_to_front_rear_camera_offset_z}" rpy="0 0 0" />
-  </xacro:rgbd_camera>
-  <xacro:rgbd_camera name="rear_camera" parent="base_link" ros_topic="/rear_camera">
-    <origin xyz="${-1 * base_to_front_rear_camera_offset_x} ${base_to_front_rear_camera_offset_y} ${base_to_front_rear_camera_offset_z}" rpy="0 0 ${PI}" />
-  </xacro:rgbd_camera>
-  <!-- <xacro:rgbd_camera name="left_camera" parent="base_link" ros_topic="/left_camera">
-    <origin xyz="${base_to_side_camera_offset_x} ${base_to_side_camera_offset_y} ${base_to_side_camera_offset_z}" rpy="0 0 0" />
-  </xacro:rgbd_camera>
-  <xacro:rgbd_camera name="right_camera" parent="base_link" ros_topic="/right_camera">
-    <origin xyz="${-1 * base_to_side_camera_offset_x} ${base_to_side_camera_offset_y} ${base_to_side_camera_offset_z}" rpy="0 0 ${PI}" />
-  </xacro:rgbd_camera> -->
-  
-
-  <!-- fisheye camera -->
-
-  <!-- <joint name="fisheye_camera_joint" type="fixed">
-    <origin xyz="0 0 ${base_to_front_rear_camera_offset_z}" rpy="0 0 0" />
+  <joint name="front_stereo_camera_joint" type="fixed">
+    <origin xyz="${base_to_front_stereo_camera_offset_x} ${base_to_front_stereo_camera_offset_y} ${base_to_front_stereo_camera_offset_z}" rpy="0 0 0" />
     <parent link="base_link" />
-    <child link="fisheye_camera_joint" />
-  </joint> -->
-  <xacro:fisheye_camera name="front_fisheye_camera" parent="base_link" ros_topic="/front_fisheye_camera">
-    <origin xyz="${base_to_front_rear_fisheye_camera_offset_x} ${base_to_front_rear_fisheye_camera_offset_y} ${base_to_front_rear_fisheye_camera_offset_z}" rpy="0 0 0" />
-  </xacro:fisheye_camera>
-  <xacro:fisheye_camera name="rear_fisheye_camera" parent="base_link" ros_topic="/rear_fisheye_camera">
-    <origin xyz="${-1 * base_to_front_rear_fisheye_camera_offset_x} ${base_to_front_rear_fisheye_camera_offset_y} ${base_to_front_rear_fisheye_camera_offset_z}" rpy="0 0 0" />
-  </xacro:fisheye_camera>
-    <!-- <xacro:fisheye_camera name="left_fisheye_camera" parent="base_link" ros_topic="/left_fisheye_camera">
-    <origin xyz="${base_to_side_fisheye_camera_offset_x} ${base_to_side_fisheye_camera_offset_y} ${base_to_side_fisheye_camera_offset_z}" rpy="0 0 0" />
-  </xacro:fisheye_camera>
-  <xacro:fisheye_camera name="right_fisheye_camera" parent="base_link" ros_topic="/right_fisheye_camera">
-    <origin xyz="${-1 * base_to_side_fisheye_camera_offset_x} ${base_to_side_fisheye_camera_offset_y} ${base_to_side_fisheye_camera_offset_z}" rpy="0 0 ${PI}" />
-  </xacro:fisheye_camera> -->
-
-
-  <!-- sonar -->
-  <joint name="sonar_joint" type="fixed">
-    <origin xyz="0 0 ${base_to_front_sonar_offset_z}" rpy="0 0 0" />
-    <parent link="base_link" />
-    <child link="sonar" />
+    <child link="front_stereo_camera" />
   </joint>
-  <xacro:sonar name="sonar_front" parent="base_link" ros_topic="/sonar_front">
-    <origin xyz="${base_to_front_sonar_offset_x} ${base_to_front_sonar_offset_y} ${base_to_front_sonar_offset_z}" rpy="0 0 0" />
-  </xacro:sonar>
-  <xacro:sonar name="sonar_left" parent="base_link" ros_topic="/sonar_left">
-    <origin xyz="${base_to_side_sonar_offset_x} ${base_to_side_sonar_offset_y} ${base_to_side_sonar_offset_z}" rpy="0 0 ${-0.5 * PI}" />
-  </xacro:sonar>
-  <xacro:sonar name="sonar_rear" parent="base_link" ros_topic="/sonar_rear">
-    <origin xyz="${base_to_rear_sonar_offset_x} ${base_to_rear_sonar_offset_y} ${base_to_rear_sonar_offset_z}" rpy="0 0 ${PI}" />
-  </xacro:sonar>
-  <xacro:sonar name="sonar_right" parent="base_link" ros_topic="/sonar_right">
-    <origin xyz="${base_to_side_sonar_offset_x} ${-1 * base_to_side_sonar_offset_y} ${base_to_rear_sonar_offset_z}" rpy="0 0 ${0.5 * PI}" />
-  </xacro:sonar>
+  <joint name="rear_stereo_camera_joint" type="fixed">
+    <origin xyz="${base_to_rear_stereo_camera_offset_x} ${base_to_rear_stereo_camera_offset_y} ${base_to_rear_stereo_camera_offset_z}" rpy="0 0 ${PI}" />
+    <parent link="base_link" />
+    <child link="rear_stereo_camera" />
+  </joint>
+  <joint name="front_fisheye_camera_joint" type="fixed">
+    <origin xyz="${base_to_front_fisheye_camera_offset_x} ${base_to_front_fisheye_camera_offset_y} ${base_to_front_fisheye_camera_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_fisheye_camera" />
+  </joint>
+  <joint name="rear_fisheye_camera_joint" type="fixed">
+    <origin xyz="${base_to_rear_fisheye_camera_offset_x} ${base_to_rear_fisheye_camera_offset_y} ${base_to_rear_fisheye_camera_offset_z}" rpy="0 0 ${PI}" />
+    <parent link="base_link" />
+    <child link="rear_fisheye_camera" />
+  </joint>
+
+  <!-- ultrasound -->
+  <joint name="ultrasound_joint" type="fixed">
+    <origin xyz="0 0 ${base_to_front_ultrasound_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="ultrasound" />
+  </joint>
+  <joint name="front_ultrasound_joint" type="fixed">
+    <origin xyz="${base_to_front_ultrasound_offset_x} ${base_to_front_ultrasound_offset_y} ${base_to_front_ultrasound_offset_z}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_ultrasound" />
+  </joint>
+  <joint name="left_ultrasound_joint" type="fixed">
+    <origin xyz="${base_to_left_ultrasound_offset_x} ${base_to_left_ultrasound_offset_y} ${base_to_left_ultrasound_offset_z}" rpy="0 0 ${PI}" />
+    <parent link="base_link" />
+    <child link="left_ultrasound" />
+  </joint>
+  <joint name="rear_ultrasound_joint" type="fixed">
+    <origin xyz="${base_to_rear_ultrasound_offset_x} ${base_to_rear_ultrasound_offset_y} ${base_to_rear_ultrasound_offset_z}" rpy="0 0 ${PI}" />
+    <parent link="base_link" />
+    <child link="rear_ultrasound" />
+  </joint>
+  <joint name="right_ultrasound_joint" type="fixed">
+    <origin xyz="${base_to_right_ultrasound_offset_x} ${base_to_right_ultrasound_offset_y} ${base_to_right_ultrasound_offset_z}" rpy="0 0 ${-0.5 * PI}" />
+    <parent link="base_link" />
+    <child link="right_ultrasound" />
+  </joint>
 </robot>

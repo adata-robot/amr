@@ -1,4 +1,3 @@
-import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
@@ -8,14 +7,20 @@ from launch_ros.actions import Node
 def generate_launch_description():
     # Get package paths
     description_pkg_path = get_package_share_directory('amr_robot_description')
-    bringup_pkg_path = get_package_share_directory('amr_bringup')
 
     # Launch Configuration Variables
+    config_root = LaunchConfiguration('config_root')
     robot_model = LaunchConfiguration('robot_model')
     rviz_config_file = LaunchConfiguration('rviz_config')
     use_sim_time = LaunchConfiguration('use_sim_time')
 
     # Declare Launch Arguments
+    declare_config_root = DeclareLaunchArgument(
+        'config_root',
+        default_value='/home/adata/ros2_amr50/service/config/AMR50',
+        description='External config root path'
+    )
+
     declare_robot_model = DeclareLaunchArgument(
         'robot_model',
         default_value='AMR100_simplify',
@@ -24,8 +29,8 @@ def generate_launch_description():
 
     declare_rviz_config = DeclareLaunchArgument(
         'rviz_config',
-        default_value='AMR100_check.rviz',
-        description='RViz configuration file name (in amr_bringup/rviz/)'
+        default_value=[robot_model, '.rviz'],
+        description='RViz configuration file name (in config_root/rviz/)'
     )
     
     declare_use_sim_time = DeclareLaunchArgument(
@@ -64,11 +69,12 @@ def generate_launch_description():
         executable='rviz2',
         name='rviz2',
         output='screen',
-        arguments=['-d', PathJoinSubstitution([bringup_pkg_path, 'rviz', rviz_config_file])],
+        arguments=['-d', PathJoinSubstitution([config_root, 'rviz', rviz_config_file])],
         parameters=[{'use_sim_time': use_sim_time}]
     )
 
     return LaunchDescription([
+        declare_config_root,
         declare_robot_model,
         declare_rviz_config,
         declare_use_sim_time,
