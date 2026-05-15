@@ -18,9 +18,9 @@ setup(
     zip_safe=True,
     maintainer='root',
     maintainer_email='root@todo.todo',
-    description='TODO: Package description',
+    description='Helper package for AMR pose and TF broadcasting',
     license='TODO: License declaration',
-    tests_require=['pytest'],
+    tests_require=['pytest', 'launch_testing', 'launch_testing_ros'],
     entry_points={
         'console_scripts': [
             'initial_pose_publisher = amr_pose.initial_pose_publisher:main',

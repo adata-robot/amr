@@ -1,0 +1,230 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-7.4.3, pluggy-1.6.0
+cachedir: /home/adata/ROS_CI_Test/ros2_ws/build/amr_pose/.pytest_cache
+rootdir: /home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose
+configfile: setup.cfg
+plugins: launch-testing-ros-0.19.12, ament-lint-0.12.14, launch-testing-1.0.11, ament-copyright-0.12.14, ament-xmllint-0.12.14, ament-pep257-0.12.14, ament-flake8-0.12.14, launch-pytest-1.0.14, rerunfailures-10.2, timeout-1.4.2, cov-7.1.0, colcon-core-0.20.1
+collected 5 items
+
+test/component/test_initial_pose_custom_yaw.py .                         [ 20%]
+test/component/test_initial_pose_default.py .                            [ 40%]
+test/component/test_initial_pose_single_shot.py .                        [ 60%]
+test/component/test_odom2baselink_logic.py .                             [ 80%]
+test/component/test_odom2baselink_robustness.py F                        [100%]
+
+=================================== FAILURES ===================================
+____________ launch tests: component.test_odom2baselink_robustness _____________
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_covariance_explosion_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 122, in test_covariance_explosion_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node broadcasted highly uncertain data as a rigid transform.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_empty_child_frame_id_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 155, in test_empty_child_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted an empty child frame_id.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_empty_frame_id_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 133, in test_empty_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted empty frame_ids and broadcasted a TF anyway.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_empty_parent_frame_id_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 144, in test_empty_parent_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted an empty parent frame_id.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_inf_position_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 112, in test_inf_position_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node failed to intercept INF position, risking TF Tree collapse.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_invalid_quaternion_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 92, in test_invalid_quaternion_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node dangerously broadcasted an invalid all-zero quaternion.
+
+
+=============================================================================================================================================================
+FAIL: component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness.test_nan_position_protection
+-------------------------------------------------------------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 102, in test_nan_position_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node failed to intercept NaN position, risking TF Tree collapse.
+----------------------------- Captured stdout call -----------------------------
+[INFO] [launch]: All log files can be found below /home/adata/.ros/log/2026-05-18-08-06-24-458785-43462382a94f-126
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [odom2baselink-7]: process started with pid [261]
+[odom2baselink-7] [INFO] [1779091596.828700022] [robustness_odom2baselink]: Odom TF publisher started (ROS2)
+[INFO] [odom2baselink-7]: sending signal 'SIGINT' to process[odom2baselink-7]
+[odom2baselink-7] Traceback (most recent call last):
+[odom2baselink-7]   File "/home/adata/ROS_CI_Test/ros2_ws/install/amr_pose/lib/amr_pose/odom2baselink", line 33, in <module>
+[odom2baselink-7]     sys.exit(load_entry_point('amr-pose==0.0.0', 'console_scripts', 'odom2baselink')())
+[odom2baselink-7]   File "/home/adata/ROS_CI_Test/ros2_ws/install/amr_pose/lib/python3.10/site-packages/amr_pose/odom2baselink.py", line 73, in main
+[odom2baselink-7]     rclpy.shutdown()
+[odom2baselink-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+[odom2baselink-7]     _shutdown(context=context)
+[odom2baselink-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+[odom2baselink-7]     return context.shutdown()
+[odom2baselink-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+[odom2baselink-7]     self.__context.shutdown()
+[odom2baselink-7] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[ERROR] [odom2baselink-7]: process has died [pid 261, exit code 1, cmd '/home/adata/ROS_CI_Test/ros2_ws/install/amr_pose/lib/amr_pose/odom2baselink --ros-args -r __node:=robustness_odom2baselink -r /odom:=/robust_odom'].
+----------------------------- Captured stderr call -----------------------------
+test_covariance_explosion_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.4 協方差爆炸攔截驗證 (Covariance Explosion) ... FAIL
+test_empty_child_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.7 空子 Frame ID 攔截驗證 (Empty Child Frame ID) ... FAIL
+test_empty_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.5 空 Frame ID 攔截驗證 (Both Parent and Child Empty) ... FAIL
+test_empty_parent_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.6 空父 Frame ID 攔截驗證 (Empty Parent Frame ID) ... FAIL
+test_inf_position_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.3 無效座標值注入驗證 (INF Position) ... FAIL
+test_invalid_quaternion_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.1 非法四元數防禦驗證 (All Zero Quaternion) ... FAIL
+test_nan_position_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.2 無效座標值注入驗證 (NaN Position) ... FAIL
+
+======================================================================
+FAIL: test_covariance_explosion_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.4 協方差爆炸攔截驗證 (Covariance Explosion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 122, in test_covariance_explosion_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node broadcasted highly uncertain data as a rigid transform.
+
+======================================================================
+FAIL: test_empty_child_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.7 空子 Frame ID 攔截驗證 (Empty Child Frame ID)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 155, in test_empty_child_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted an empty child frame_id.
+
+======================================================================
+FAIL: test_empty_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.5 空 Frame ID 攔截驗證 (Both Parent and Child Empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 133, in test_empty_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted empty frame_ids and broadcasted a TF anyway.
+
+======================================================================
+FAIL: test_empty_parent_frame_id_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.6 空父 Frame ID 攔截驗證 (Empty Parent Frame ID)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 144, in test_empty_parent_frame_id_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node accepted an empty parent frame_id.
+
+======================================================================
+FAIL: test_inf_position_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.3 無效座標值注入驗證 (INF Position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 112, in test_inf_position_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node failed to intercept INF position, risking TF Tree collapse.
+
+======================================================================
+FAIL: test_invalid_quaternion_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.1 非法四元數防禦驗證 (All Zero Quaternion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 92, in test_invalid_quaternion_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node dangerously broadcasted an invalid all-zero quaternion.
+
+======================================================================
+FAIL: test_nan_position_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
+測項: 1.3.1.2 無效座標值注入驗證 (NaN Position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 102, in test_nan_position_protection
+    self.send_and_check_interception(
+  File "/home/adata/ROS_CI_Test/ros2_ws/src/amr/amr_pose/test/component/test_odom2baselink_robustness.py", line 86, in send_and_check_interception
+    self.assertEqual(len(target), 0, error_msg)
+AssertionError: 1 != 0 : Error: Node failed to intercept NaN position, risking TF Tree collapse.
+
+----------------------------------------------------------------------
+Ran 7 tests in 14.523s
+
+FAILED (failures=7)
+test_exit_codes (component.test_odom2baselink_robustness.TestProcessOutput) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+- generated xml file: /home/adata/ROS_CI_Test/ros2_ws/build/amr_pose/pytest.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                                 Stmts   Miss  Cover   Missing
+------------------------------------------------------------------
+amr_pose/__init__.py                     0      0   100%
+amr_pose/initial_pose_publisher.py      42     42     0%   3-66
+amr_pose/odom2baselink.py               40     40     0%   4-77
+------------------------------------------------------------------
+TOTAL                                   82     82     0%
+Coverage HTML written to dir ../../../build/amr_pose/pytest_coverage_html
+Coverage XML written to file ../../../build/amr_pose/pytest_coverage.xml
+=========================== short test summary info ============================
+FAILED test/component/test_odom2baselink_robustness.py::component.test_odom2baselink_robustness
+========================= 1 failed, 4 passed in 27.03s =========================
