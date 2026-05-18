@@ -2,7 +2,7 @@ from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -102,13 +102,18 @@ def _launch_setup(context, *args, **kwargs):
             }.items(),
         ),
 
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                str(Path(amr_pose_share) / 'launch' / 'amr_pose.launch.py')
-            ),
-            launch_arguments={
-                'use_sim_time': use_sim_time,
-            }.items(),
+        TimerAction(
+            period=10.0,
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        str(Path(amr_pose_share) / 'launch' / 'amr_pose.launch.py')
+                    ),
+                    launch_arguments={
+                        'use_sim_time': use_sim_time,
+                    }.items(),
+                ),
+            ]
         ),
 
         IncludeLaunchDescription(
