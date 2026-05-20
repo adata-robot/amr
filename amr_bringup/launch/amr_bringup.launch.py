@@ -23,6 +23,7 @@ def _launch_setup(context, *args, **kwargs):
         'nav2_params': config_root / 'nav2' / 'nav2_params.yaml',
         'map_file': config_root / 'maps' / 'lab.yaml',
         'keepout_mask': config_root / 'maps' / 'nogo_lab.yaml',
+        'realsense_config': config_root / 'camera' / 'rs_camera.yaml',
     }
 
     missing = [str(path) for path in config_paths.values() if not path.exists()]
@@ -36,6 +37,7 @@ def _launch_setup(context, *args, **kwargs):
     amr_nav2_share = get_package_share_directory('amr_nav2')
     amr_pose_share = get_package_share_directory('amr_pose')
     switch_map_share = get_package_share_directory('switch_map_ros2')
+    realsense2_camera_share = get_package_share_directory('realsense2_camera')
 
     return [
         LogInfo(msg=f'[AMR Config] robot_model={robot_model}'),
@@ -125,6 +127,16 @@ def _launch_setup(context, *args, **kwargs):
             }.items(),
         ),
 
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(realsense2_camera_share) / 'launch' / 'rs_camera.launch.py')
+            ),
+            launch_arguments={
+                'config_root': str(config_root),
+                'config_file': str(config_paths['realsense_config']),
+            }.items(),
+        ),
+
         Node(
             package='rviz2',
             executable='rviz2',
@@ -150,7 +162,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'config_root',
-            default_value='/home/adata/ros2_amr50/service/config/AMR50',
+            default_value=str(Path(__file__).resolve().parents[5] / 'service' / 'config' / 'AMR100'),
             description='External config root path',
         ),
         OpaqueFunction(function=_launch_setup),
