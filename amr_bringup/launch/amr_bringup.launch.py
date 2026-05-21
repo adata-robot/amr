@@ -24,6 +24,7 @@ def _launch_setup(context, *args, **kwargs):
         'map_file': config_root / 'maps' / 'lab.yaml',
         'keepout_mask': config_root / 'maps' / 'nogo_lab.yaml',
         'realsense_config': config_root / 'camera' / 'rs_camera.yaml',
+        'dock_bundle_config': config_root / 'camera' / 'dock_bundle.yaml',
     }
 
     missing = [str(path) for path in config_paths.values() if not path.exists()]
@@ -38,6 +39,7 @@ def _launch_setup(context, *args, **kwargs):
     amr_pose_share = get_package_share_directory('amr_pose')
     switch_map_share = get_package_share_directory('switch_map_ros2')
     realsense2_camera_share = get_package_share_directory('realsense2_camera')
+    apriltag_ros_share = get_package_share_directory('apriltag_ros')
 
     return [
         LogInfo(msg=f'[AMR Config] robot_model={robot_model}'),
@@ -137,6 +139,16 @@ def _launch_setup(context, *args, **kwargs):
             }.items(),
         ),
 
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(apriltag_ros_share) / 'launch' / 'camera_36h11_bundle.launch.py')
+            ),
+            launch_arguments={
+                'config_root': str(config_root),
+                'tag_config_file': str(config_paths['dock_bundle_config']),
+            }.items(),
+        ),
+
         Node(
             package='rviz2',
             executable='rviz2',
@@ -162,7 +174,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'config_root',
-            default_value=str(Path(__file__).resolve().parents[5] / 'service' / 'config' / 'AMR100'),
+            default_value=str(Path(__file__).resolve().parents[5] / 'service' / 'config' / 'AMR50'),
             description='External config root path',
         ),
         OpaqueFunction(function=_launch_setup),

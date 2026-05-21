@@ -71,8 +71,8 @@
   <link name="fake_front_laser"></link>
   <link name="fake_rear_laser"></link>
   <link name="camera"></link>
-  <link name="front_stereo_camera"></link>
-  <link name="rear_stereo_camera"></link>
+  <link name="front_stereo_camera_link"></link>
+  <link name="rear_stereo_camera_link"></link>
   <link name="front_fisheye_camera"></link>
   <link name="rear_fisheye_camera"></link>
   <link name="ultrasound"></link>
@@ -124,12 +124,12 @@
   <joint name="front_stereo_camera_joint" type="fixed">
     <origin xyz="${base_to_front_stereo_camera_offset_x} ${base_to_front_stereo_camera_offset_y} ${base_to_front_stereo_camera_offset_z}" rpy="0 0 0" />
     <parent link="base_link" />
-    <child link="front_stereo_camera" />
+    <child link="front_stereo_camera_link" />
   </joint>
   <joint name="rear_stereo_camera_joint" type="fixed">
     <origin xyz="${base_to_rear_stereo_camera_offset_x} ${base_to_rear_stereo_camera_offset_y} ${base_to_rear_stereo_camera_offset_z}" rpy="0 0 ${PI}" />
     <parent link="base_link" />
-    <child link="rear_stereo_camera" />
+    <child link="rear_stereo_camera_link" />
   </joint>
   <joint name="front_fisheye_camera_joint" type="fixed">
     <origin xyz="${base_to_front_fisheye_camera_offset_x} ${base_to_front_fisheye_camera_offset_y} ${base_to_front_fisheye_camera_offset_z}" rpy="0 0 0" />
