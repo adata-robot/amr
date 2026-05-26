@@ -14,7 +14,12 @@
     3.  **邏輯架構圖 (Architecture Mapping)**：透過追蹤 Callback 函數與主要資料流，繪製節點內部的資料流向與核心狀態機 (State Machine)。
 *   **整合測試觸發條件**：一般開發情境下，優先建立「單元測試」與「組件測試」。**唯有當該套件具備明確的手動測試指南時**，才可依據該指南之邏輯開發對應之整合測試案例。
 *   **需求追蹤 (Traceability)**：若開發文件具備章節編號，測試案例或 `Test_Details.md` 之表格，應盡可能標註對應之開發文件章節索引，確保「規格更新、測試必更新」之連動性。
-*   **禁止行為**：嚴禁自行想像或假設開發文件中未定義的邏輯。測試程式碼應被視為開發文件規格的具體實踐。
+*   **禁止行為**：嚴禁自行想像或發生開發文件中未定義的邏輯。測試程式碼應被視為開發文件規格的具體實踐。
+
+### 1.1.1 規格衝突處理原則 (Conflict Resolution Protocol)
+當「開發文件」與「原碼實際運作邏輯」發生衝突時（例如文件指明依賴 `/cmd_vel` 但程式碼實際訂閱 `/plan`）：
+1.  **測試基準**：必須暫時以「**原碼當前實際運作行為**」作為建立測試與驗證的基準，因為程式碼決定了系統當下的現實。
+2.  **強制通報**：發現此類衝突時，嚴禁 AI 代理擅自修改原碼去迎合文件，或默默修改測試去迎合原碼。必須在測試報告 (`Test_Report_Analysis.md`) 或專屬規範 (`Specific_Testing_Rules.md`) 中，明確立項為 **[規格衝突風險 (Spec-Code Conflict Risk)]**，並具體列出矛盾的行號與文件段落，交由人類開發者決策。
 
 ### 1.2 目標環境與框架相容性 (Environment & Framework Compatibility)
 *   **ROS 2 Humble 強制性**：本專案之所有測試框架（包含 `launch_testing`, `pytest`, `ament_cmake_gtest` 等）**必須嚴格相容於 ROS 2 Humble 版本**。嚴禁使用僅在後續版本（如 Iron, Jazzy）才支援的語法或模組屬性（例如：避免使用 `launch_testing.Markers`，改用繼承 `unittest.TestCase` 之標準作法）。
@@ -49,6 +54,17 @@
 ### 1.8 執行與驗證
 *   **手動執行**：AI 代理不負責執行測試。測試者會手動以 `colcon test` 獨立且重複執行。
 *   **重現性**：測試結果必須 100% 可重現，且測項之間應具備獨立執行能力，不應受執行順序影響。
+*   **通訊就緒握手 (Communication Readiness Handshake)**：
+    *   **背景**：由於 ROS 2 (DDS) 之發現機制存在延遲，僅檢查「訂閱者數量」無法保證首筆訊息能被正確接收。
+    *   **規範**：在進入正式測試邏輯前，測試腳本應持續發布「中性/安全指令」，直到真正接收到受測單元 (DUT) 的第一筆 Topic 或 Service 回饋。此機制可確保 DDS 通路完全暢通，顯著降低 CI 環境下的隨機失敗率 (Flakiness)。
+
+### 1.9 AI 協作與工具執行防呆指引 (AI Agent Execution Guidelines)
+為防止 AI 在高強度對話中產生幻覺或工具操作失誤，任何參與本專案測試開發的 AI Agent，必須嚴格遵守以下執行生命週期：
+1.  **行動前核准制 (Pre-action Approval)**：在執行任何檔案寫入 (`write_file`) 或替換 (`replace`) 之前，AI 必須先詳細說明其「解讀、思路與預計執行的精確步驟」，待人類使用者明確核准後，方可執行。
+2.  **防幻覺舉證 (Evidence-based Reasoning)**：AI 提出的任何架構分析、測項設計或 Bug 指控，必須附帶具體的「檔案路徑」與「程式碼行號」。無法給出行號的推論視為幻覺，必須捨棄。
+3.  **小範圍替換與驗證 (Surgical Edit & Verification)**：
+    *   使用工具修改檔案時，避免大範圍的取代。應鎖定特定函式或段落進行小範圍的精確修改。
+    *   **強制覆核**：由於系統環境可能阻擋工具執行，或因正則匹配失敗導致未實際寫入，AI 在呼叫修改工具後，**必須立即使用 `read_file` 或 `grep_search` 重新讀取該檔案片段**，確認修改已確實生效。若發現未生效，應重新檢視 `old_string` 的精確度再試一次。
 
 ---
 
@@ -84,6 +100,18 @@
     *   **強制要求**：若預期某段邏輯會導致崩潰（如 Robust 測試），**必須**使用 GTest 的 `ASSERT_DEATH` 語法進行隔離保護。
     *   **適用對象**：導航演算法、複雜決策邏輯、或具有高度隔離難度的內部組件。
 
+#### 2.1.3 異常漏洞測試之診斷本質與例外攔截 (Diagnostic Nature & Exception Interception)
+異常測試（Robustness Tests）的重點在於驗證程式是否具備正確的「攔截邏輯」，而非單純測試程式會不會崩潰。
+1.  **預期例外攔截 (Expected Exception Handling)**：針對非法的邊界輸入（如型別錯誤、非法 JSON），測試檔必須使用框架提供的例外斷言（如 Python 的 `pytest.raises` 或 GTest 的 `EXPECT_THROW`）來確認原碼是否**主動拋出並攔截了特定異常**。成功攔截即代表測試通過（綠燈）。
+2.  **存活狀態之功能性複驗 (Functional Liveness Re-verification)**：
+    *   **背景**：部分節點雖然攔截了例外 (try-except)，但可能因為內部狀態未清理而陷入死鎖或殭屍狀態。
+    *   **規範**：針對攔截異常的測項，在注入毒性資料後，**必須**緊接著執行一項「基準功能測項」。若節點雖未崩潰但無法處理後續正常訊息，該魯棒性測試應判定為「失敗」。
+3.  **未攔截的失效診斷 (Failed Interception Diagnostics)**：若原碼未能拋出預期異常（即測試紅燈，代表程式可能默默吃掉錯誤或直接崩潰），測試必須進一步採集證據：
+    *   **崩潰特徵紀錄**：測試必須捕捉並紀錄節點崩潰時的 `stderr` 報錯訊息 (如 `JSONDecodeError`, `KeyError`)。
+    *   **錯誤日誌驗證**：檢查節點是否有透過 `RCLCPP_ERROR` 或 `get_logger().error` 送出對應的錯誤訊息字串。
+    *   **行為洩漏驗證**：檢查是否誤發了不合法的 Topic 訊息或 Service 響應。例如，若注入非法資料導致節點發出格式錯誤的硬體指令，這屬於「安全性洩漏」。
+*   **開發建議轉化 (Actionable Feedback)**：所有的失敗測項，最終必須在 `Test_Report_Analysis.md` 中轉換為具體的開發修復建議（如：建議補上特定欄位之長度檢查、加入關鍵解析區塊之異常捕獲）。
+
 ### 2.2 程式碼品質與最低門檻 (Quality Gate)
 
 測試品質門檻必須根據「專案特性」與「測試開發成本 (ROI)」動態調整，而非僵化的單一指標。
@@ -92,13 +120,16 @@
     1.  **業務邏輯/協議轉換類**（如 `lower_computer_ccu`）：行覆蓋率原則上不得低於 **90%**。
     2.  **演算法/空間轉換類**（如 `ira_laser_tools`）：行覆蓋率目標設定為 **80% ~ 85%**。
     3.  **硬體驅動封裝類**（如 `sllidar_ros2`）：行覆蓋率目標設定為 **60% ~ 80%**，應專注於核心數據流而非難以重現的驅動報錯。
-    4.  **Python 子行程豁免條款 (Technical Limitation Exemption)**：
+    4.  **Python 子行程豁換條款 (Technical Limitation Exemption)**：
         *   **情境**：在 ROS 2 Python 套件中（使用 `ament_python` 建置），若使用 `launch_testing` 於獨立行程啟動節點，受限於 `coverage.py` 難以跨行程自動合併數據，源碼覆蓋率常顯示為 0%。
         *   **準則**：若該節點屬「薄層封裝 (Thin Wrapper)」或「純資料轉發」性質，且黑箱測試已達成 100% 通過，**允許該套件豁免行覆蓋率限制**。
         *   **義務**：開發者必須在 `Specific_Testing_Rules.md` 中明確標註此豁免，並在測試報告中說明原因，不可無故缺交覆蓋率數據。
 *   **分支覆蓋率 (Branch Coverage)**：雖然不強制要求達標百分比，但所有的測試分析報告**必須揭露**分支覆蓋率數據。針對安全性關鍵分支（Safety-Critical Branches），必須在 `Specific_Testing_Rules.md` 中獨立列出驗證計畫。
 *   **註解強制性**：禁止刪除現有註解。新編寫的測試必須加上明確註解，說明測試意圖、邊界考量與測試原因。
-*   **斷言訊息**：所有的 `ASSERT_*` 或 `EXPECT_*` 之後，**必須添加完整的英文錯誤訊息字串**（如 `<< "Error: IP address mismatch for interface lo"`）。
+*   **斷言訊息具體性 (Assertion Specificity)**：所有的 `ASSERT_*`、`EXPECT_*` 或 Python 的 `assert`，**嚴禁僅驗證 True/False 而不給理由**。斷言失敗時的輸出訊息必須高度具體，採用 **「預期 (Expected) vs 實際 (Actual)」** 的格式，並以英文撰寫。
+    *   ❌ **錯誤寫法**：`assert speed == 0, "Speed is wrong"`
+    *   ✅ **正確寫法**：`assert speed == 0.0, f"Error: Vehicle speed should be stopped on obstacle. Expected: 0.0, Actual: {speed}"`<br>
+    此規範確保當 CI 測試失敗時，人類開發者能直接從日誌中看出邏輯偏差的幅度。
 
 ### 2.3 白箱測試之私有成員存取規範 (White-Box Access Standard)
 
@@ -154,6 +185,47 @@ static rclcpp::NodeOptions g_test_options;
 針對主要行為不是發布 ROS Topic，而是執行系統指令、寫入檔案或印出 Log 的節點（例如 Logger 或硬體配置管理工具），必須採用間接驗證策略：
 1.  **日誌攔截與驗證 (Log Interception)**：整合測試必須具備攔截節點標準輸出 (stdout/stderr) 或 ROS 日誌流的能力，並驗證特定情境下是否產生了預期的 `RCLCPP_INFO`, `WARN`, `ERROR` 等級之關鍵字。
 2.  **狀態與系統層驗證 (System State Verification)**：若節點行為涉及 OS 層級操作（如更改網路配置），應盡可能在測試環境中透過模擬 (Mocking) 系統 API 或是檢查 OS 狀態來確保指令被正確呼叫，避免測試寫死特定環境參數。
+
+### 2.8 非同步通訊與生命週期管理進階規範 (Advanced Lifecycle & Comm.)
+
+#### 2.8.1 [共通] 通訊可靠性與環境隔離
+*   **心跳發送模式 (Heartbeat Mode)**：針對 Topic 類型 (Best-Effort) 的輸出驗證，必須實作 `while` 迴圈持續發布相同之模擬訊號，直到監聽器捕獲到預期回應。此作法可消除 DDS 發現延遲導致的訊息遺失。
+*   **命名空間沙盒 (Namespace Sandbox)**：凡涉及破壞性注入（如 Illegal JSON）或誘發崩潰的測試，必須配置獨立的 **ROS Namespace**，避免毒性訊息污染全域 Topic 導致並行測試失效。
+
+#### 2.8.2 [Python/rclpy] 執行緒穩定性與退出優化
+*   **SIGKILL 預防 SOP**：
+    *   **現象**：高負載或頻繁非同步任務之節點，在測試結束時常噴出 `SIGKILL` 報測。
+    *   **誘因**：`finally` 區塊中的 `rclpy.shutdown()` 在 Python GIL 與 RMW 資源回收競爭下易發生死鎖。
+    *   **優化**：建議優先移除類別內或 `main` 函式中的 `rclpy.shutdown()`，僅保留 `node.destroy_node()`。將資源回收交由 OS 緩衝處理，可顯著提升退出穩定性。
+*   **測試實例資源隔離 (Resource Isolation per Suite) [Python 專屬]**：
+    *   為避免異步任務重入 (Re-entrancy) 或 Context 污染導致的 `ValueError`，測試腳本應於每個 `setUp` 中建立專屬的 `SingleThreadedExecutor` 實例，並於 `tearDown` 中明確呼叫 `executor.remove_node()` 與 `node.destroy_node()`，嚴禁跨 Test Case 複用具備內部狀態的執行器。
+*   **Context 健壯性**：測試腳本應統一使用 `if not rclpy.ok(): rclpy.init()`，確保在 Context 異常中斷後仍能正確重啟。
+
+#### 2.8.3 [C++/rclcpp] 資源生命週期與並發指引
+*   **RAII 優雅退出**：C++ 應維持 `rclcpp::shutdown()` 的標準呼交，並利用 RAII 機制（如 `shared_ptr`）確保節點銷毀時通訊資源能正確回收。
+*   **白箱保護**：預期會導致崩潰的 Robust 測試，必須使用 GTest `ASSERT_DEATH` 語法進行保護，避免個別測項的 Segfault 導致整個組件測試套件中斷。
+
+### 2.9 Python 專屬測試與 Mock 規範 (Python-Specific Mocking Standards)
+由於 Python (`rclpy`) 缺乏 C++ 的強型別與 `private` 存取限制，進行組件測試時極易發生過度 Mock 的問題，導致測試失去真實性。
+1.  **嚴格限制 Mock 範圍 (Strict Mock Boundaries)**：
+    *   **禁止**使用 `unittest.mock.patch` 覆蓋 `rclpy.node.Node` 的核心通訊機制（如 `create_publisher`, `create_subscription`, `publish` 等）。組件測試必須透過實際發送/接收 ROS 訊息來驗證 I/O 契約。
+    *   **允許** Mock 的對象僅限於：無法在測試環境重現的 OS 系統呼叫（如 `os.system('nmcli...')`）、硬體驅動介面、或是延遲函數（如 `time.sleep` 以加速測試）。
+2.  **非同步狀態更新的等待機制**：在 Python 黑箱測試中，發送訊息後，必須實作輪詢迴圈（Polling Loop）搭配超時機制（Timeout）來等待 `rclpy.spin_once` 處理 Callback，嚴禁使用無條件的固定延遲（如 `time.sleep(1)`）來等待狀態同步。
+
+
+### 2.10 AI 協作手動退路機制 (AI Manual Fallback Strategy)
+在 AI Agent 協助建立或修改測試檔與文件時，若因檔案過大或正則匹配限制導致 `replace` 等檔案修改工具頻繁失敗或超時：
+*   AI Agent 必須具備 **「主動放棄工具操作」** 的意識。
+*   AI 應直接將需要修改的精確內容（包含行號上下文與修改後字串）輸出在對話中，並請求人類開發者進行手動更新，嚴禁在沒有進展的情況下盲目重試消耗資源。
+
+### 2.11 退出碼驗證規範
+所有測試腳本末尾必須包含 `TestProcessOutput` 類別，使用 `launch_testing.asserts.assertExitCodes` 驗證受測節點的退出狀態。除非特殊診斷需求，原則上預期退出碼皆為 `[0]`。
+
+### 2.12 Python 負向測試之完全隔離實作 (Isolated Crash Testing)
+當測項目的是注入毒性資料並驗證「防護網」是否存在時（如 JSON 魯棒性測試），為避免受測節點死亡導致測試框架噴出混亂的連鎖錯誤，必須採用以下隔離機制：
+*   **攻擊即撤 (Fire-and-Forget)**：發布毒性訊息後，僅進行極少次數的 `spin_once` 探測。不應使用長時 `while` 循環，以免與系統關閉機制競爭。
+*   **異常捕捉保護**：在測試腳本的 `spin_once` 調用周圍，必須使用 `try-except` 區塊捕捉並忽略 `ExternalShutdownException`。
+*   **獨立文件原則 (One Crash, One File)**：每個預期會導致崩潰的攻擊案例，必須獨立於一個測試檔案中，嚴禁與一般邏輯測項混用，以確保失敗日誌的精確性。
 
 ---
 

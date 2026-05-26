@@ -69,7 +69,7 @@ class TestOdom2BaselinkRobustness(unittest.TestCase):
             lambda msg: tf_msgs_received.extend(msg.transforms), 
             10
         )
-        pub = self.node.create_publisher(Odometry, '/robust_odom', 10)
+        pub = self.node.create_publisher(Odometry, '/robust_odom', 50)
         
         self.assertTrue(self.wait_for_subscriber(pub), "Timeout waiting for subscriber on /robust_odom")
         pub.publish(bad_odom)
@@ -83,7 +83,10 @@ class TestOdom2BaselinkRobustness(unittest.TestCase):
         target = [t for t in tf_msgs_received if t.header.frame_id == 'odom']
         
         # 斷言：應該要是 0，代表成功攔截
-        self.assertEqual(len(target), 0, error_msg)
+        self.assertEqual(
+            len(target), 0, 
+            f"{error_msg} Found {len(target)} TF transform(s) leaked."
+        )
 
     def test_invalid_quaternion_protection(self):
         """測項: 1.3.1.1 非法四元數防禦驗證 (All Zero Quaternion)"""
@@ -97,7 +100,7 @@ class TestOdom2BaselinkRobustness(unittest.TestCase):
     def test_nan_position_protection(self):
         """測項: 1.3.1.2 無效座標值注入驗證 (NaN Position)"""
         bad_odom = Odometry()
-        bad_odom.pose.pose.position.x = float('nan') # 注入 NaN
+        bad_odom.pose.pose.position.x = float('nan') 
         bad_odom.pose.pose.orientation.w = 1.0 
         self.send_and_check_interception(
             bad_odom, 
@@ -107,7 +110,7 @@ class TestOdom2BaselinkRobustness(unittest.TestCase):
     def test_inf_position_protection(self):
         """測項: 1.3.1.3 無效座標值注入驗證 (INF Position)"""
         bad_odom = Odometry()
-        bad_odom.pose.pose.position.y = float('inf') # 注入 INF
+        bad_odom.pose.pose.position.y = float('inf') 
         bad_odom.pose.pose.orientation.w = 1.0 
         self.send_and_check_interception(
             bad_odom, 
@@ -161,5 +164,5 @@ class TestOdom2BaselinkRobustness(unittest.TestCase):
 class TestProcessOutput(unittest.TestCase):
     def test_exit_codes(self, proc_info, robustness_node):
         launch_testing.asserts.assertExitCodes(
-            proc_info, allowable_exit_codes=[0, 1, -2], process=robustness_node
+            proc_info, allowable_exit_codes=[0], process=robustness_node
         )

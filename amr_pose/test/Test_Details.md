@@ -13,8 +13,9 @@
       - [1.1.1 參數讀取與數學轉換驗證](#111-參數讀取與數學轉換驗證)
         - [1.1.1.1 預設參數發布驗證](#1111-預設參數發布驗證)
         - [1.1.1.2 邊界 Yaw 角轉換驗證 (Pi)](#1112-邊界-yaw-角轉換驗證-pi)
-      - [1.1.2 單次發布防呆機制驗證](#112-單次發布防呆機制驗證)
-        - [1.1.2.1 定時器超時狀態維持驗證](#1121-定時器超時狀態維持驗證)
+      - [1.1.2 節點發現與重試機制驗證 (Discovery & Multi-shot)](#112-節點發現與重試機制驗證-discovery--multi-shot)
+        - [1.1.2.1 節點未就緒之攔截驗證 (Negative Discovery)](#1121-節點未就緒之攔截驗證-negative-discovery)
+        - [1.1.2.2 節點就緒觸發與 3 次重試驗證 (Positive Discovery & Multi-shot)](#1122-節點就緒觸發與-3-次重試驗證-positive-discovery--multi-shot)
     - [1.2 里程計轉 TF 邏輯驗證 (`odom2baselink`)](#12-里程計轉-tf-邏輯驗證-odom2baselink)
       - [1.2.1 基礎對應與座標轉換驗證](#121-基礎對應與座標轉換驗證)
         - [1.2.1.1 預設參數與 TF 結構驗證](#1211-預設參數與-tf-結構驗證)
@@ -51,23 +52,24 @@
 
 **架構 A：初始姿態發布測試 (`initial_pose_publisher`)**
 ```text
-+-----------------------------------------------------------------+
-|                   Python pytest Client                          |
-|            (啟動節點，並監聽 /initialpose 進行驗證)                 |
-+-----------------------------------^-----------------------------+
-                                    |
-                                    | 2. Subscribe & Verify
-                                    |
-+-----------------------------------+-----------------------------+
-|                     initial_pose_publisher                      |
-|                         （待測單元, DUT）                         |
-|                                                                 |
-|  [Logic]: Parameter Load -> 2s Timer -> Quat Calc -> Publish    |
-+-----------------------------------+-----------------------------+
-                                    ^
-                                    | 1. Launch with Params
-                                    |    (x, y, yaw)
-                       (Launch Argument Injection)
++-------------------------------------------------------------+
+|                   Python pytest Client                      |
+|            (啟動節點，並監聽 /initialpose 進行驗證)             |
++-------------------------------^-----------------------------+
+                                |
+                                | 2. Subscribe & Verify Exactly 3 messages
+                                |
++-------------------------------+-----------------------------+
+|                     initial_pose_publisher                  |
+|                         （待測單元, DUT）                     |
+|                                                             |
+|                            [Logic]                          |
+| Param Load -> 1s Polling Timer ->  Wait /amcl -> Publish 3x |
++-------------------------------+-----------------------------+
+                                ^
+                                | 1. Launch with Params
+                                |    (x, y, yaw)
+                   (Launch Argument Injection)
 ```
 
 **架構 B：里程計轉 TF 測試 (`odom2baselink`)**
@@ -78,7 +80,7 @@
 +-----------+-----------------------^-----------------------------+
             |                       |
             | 1. Publish Mock       | 2. Listen & Verify
-            |    Odometry           |    (TF Transformations)
+            |    Odometry (QoS: 50) |    (TF Transformations)
             v                       |
     /odom (nav_msgs/msg/Odometry)   | /tf (tf2_msgs/msg/TFMessage)
             |                       |
@@ -109,8 +111,8 @@
 
 | 測試階段 | 具體動作 / 輸入資料 (I/O) | 預期結果 / 斷言 (Assertions) | 驗證重點 / 失敗訊息 |
 | :--- | :--- | :--- | :--- |
-| **環境啟動** | 啟動節點，不帶任何參數。 | 節點成功啟動並讀取預設值。 | - |
-| **資料監聽** | 監聽 `/initialpose` 訊息。<br>QoS: 10, Timeout: 5.0s | 收到 1 筆訊息。<br>`pos.x`=0.0, `pos.y`=0.0<br>`quat.x`=0.0, `quat.y`=0.0<br>`quat.z`=0.0, `quat.w`=1.0 | 驗證全欄位預設值與 Quaternion(Yaw=0) 轉換。 <br>Error: `Default pose field mismatch`. |
+| **環境啟動** | 啟動節點，不帶任何參數。同時啟動 `amcl` 模擬節點。 | 節點成功啟動並讀取預設值。 | - |
+| **資料監聽** | 監聽 `/initialpose` 訊息。<br>QoS: 10, Timeout: 10.0s | 收到訊息且內容如下：<br>`pos`:{x:0.0, y:0.0, z:0.0}<br>`quat`:{x:0.0, y:0.0, z:0.0, w:1.0}<br>**Cov`:[0]:0.25, [7]:0.25, [35]:0.0685** | **【全成員遍歷】**：驗證 Position, Orientation 與 Covariance 的每一項成員是否完全精確。 <br>Error: `Specific field mismatch. Expected {exp}, Actual {act}`. |
 
 ### 1.1.1.2 邊界 Yaw 角轉換驗證 (Pi)
 *   **測試檔名稱**：`test_initial_pose_custom_yaw.py`
@@ -119,19 +121,29 @@
 
 | 測試階段 | 具體動作 / 輸入資料 (I/O) | 預期結果 / 斷言 (Assertions) | 驗證重點 / 失敗訊息 |
 | :--- | :--- | :--- | :--- |
-| **參數注入** | `x`:=1.5, `y`:=2.0, `yaw`:=3.1415926535 | 參數成功覆寫 | - |
-| **資料驗證** | 攔截 `/initialpose` 訊息 | `pos.x`=1.5, `pos.y`=-2.0<br>`quat.x`=0.0, `quat.y`=0.0<br>`quat.z` $approx$ 1.0, `quat.w` $approx$ 0.0 | 驗證全欄位參數覆寫與三角函數轉換 $sin(\pi/2)$。 <br>Error: `Quaternion components mismatch at Pi`. |
+| **參數注入** | `x`:=1.5, `y`:=2.0, `yaw`:=3.1415926535<br>啟動 `amcl` 模擬節點。 | 參數成功覆寫 | - |
+| **資料驗證** | 攔截 `/initialpose` 訊息 | 收到訊息且內容如下：<br>`pos`:{x:1.5, y:2.0, z:0.0}<br>`quat`:{x:0.0, y:0.0, z:1.0, w:0.0}<br>**Cov`:[0]:0.25, [7]:0.25, [35]:0.0685** | **【數學精確度】**：驗證三角函數轉換 $\sin(\pi/2)$ 與 $\cos(\pi/2)$ 的邊界精度，並執行全欄位斷言。 <br>Error: `Quaternion components mismatch at Pi`. |
 
-### 1.1.2 單次發布防呆機制驗證
+### 1.1.2 節點發現與重試機制驗證 (Discovery & Multi-shot)
 
-### 1.1.2.1 定時器超時狀態維持驗證
-*   **測試檔名稱**：`test_initial_pose_single_shot.py`
-*   **測項名稱**：`test_single_shot_publishing_mechanism`
-*   **測項說明**：驗證 `self.published` 狀態持久性，確保定時器多次觸發後不會重複發布。
+### 1.1.2.1 節點未就緒之攔截驗證 (Negative Discovery)
+*   **測試檔名稱**：`test_initial_pose_negative_discovery.py`
+*   **測項名稱**：`test_no_publish_before_amcl`
+*   **測項說明**：驗證在 `/amcl` 節點出現前，`initial_pose_publisher` 應持續等待且不發布任何訊息。模擬 /amcl 消失 的情境。
 
 | 測試階段 | 具體動作 / 輸入資料 (I/O) | 預期結果 / 斷言 (Assertions) | 驗證重點 / 失敗訊息 |
 | :--- | :--- | :--- | :--- |
-| **長時間監控** | 持續監聽 `/initialpose` 主題長達 6.0 秒。 | 總計接收到的訊息數量 **剛好等於 1**。 | 驗證 Single-shot 防護。 <br>Error: `Multiple initial pose messages detected`. |
+| **負向監控** | 啟動節點後，在不啟動 `/amcl` 的情況下，監聽 `/initialpose` 長達 5.0 秒。 | 接收到的訊息總數 **必須等於 0**。 | 驗證節點發現機制的攔截能力。 <br>Error: `Node published initial pose before /amcl was ready`. |
+
+### 1.1.2.2 節點就緒觸發與 3 次重試驗證 (Positive Discovery & Multi-shot)
+*   **測試檔名稱**：`test_initial_pose_multi_shot.py`
+*   **測項名稱**：`test_publish_exactly_three_times`
+*   **測項說明**：驗證當 `/amcl` 出現後，節點開始發布並在發布 3 次後停止。
+
+| 測試階段 | 具體動作 / 輸入資料 (I/O) | 預期結果 / 斷言 (Assertions) | 驗證重點 / 失敗訊息 |
+| :--- | :--- | :--- | :--- |
+| **節點觸發** | 啟動一個名為 `amcl` 的虛擬節點。 | `initial_pose_publisher` 偵測到節點。 | - |
+| **次數斷言** | 持續監聽 `/initialpose` 直到訊息停止（或超時）。 | 接收到的訊息總數 **剛好等於 3**。 | **【狀態一致性】**：驗證 Multi-shot 計數器，且**循環比對這 3 筆訊息內容是否高度一致**。 <br>Error: `Multi-shot count mismatch or content jitter detected`. |
 
 ---
 
@@ -157,8 +169,8 @@
 
 | 測試階段 | 具體動作 / 輸入資料 (I/O) | 預期結果 / 斷言 (Assertions) | 驗證重點 / 失敗訊息 |
 | :--- | :--- | :--- | :--- |
-| **輸入模擬** | 發布 `/odom`：<br>`pos`: {x: 5.5, y: 1.2, z: 0.0}<br>`quat`: {x: 0.0, y: 0.0, z: 0.707, w: 0.707} | 節點 Callback 被觸發 | - |
-| **TF 監聽** | 訂閱 `/tf` 主題並過濾對應之 `frame_id` | `trans`: {x: 5.5, y: 1.2, z: 0.0}<br>`rot`: {x: 0.0, y: 0.0, z: 0.707, w: 0.707} | 驗證 Translation 與 Rotation 的全成員映射。 <br>Error: `TF exhaustive field mismatch`. |
+| **輸入模擬** | 發布 `/odom` (QoS: 50)：<br>`pos`: {x: 5.5, y: 1.2, z: 0.0}<br>`quat`: {x: 0.0, y: 0.0, z: 0.707, w: 0.707} | 節點 Callback 被觸發 | - |
+| **TF 監聽** | 訂閱 `/tf` 主題並過濾對應之 `frame_id` | `trans`: {x: 5.5, y: 1.2, z: 0.0}<br>`rot`: {x: 0.0, y: 0.0, z: 0.707, w: 0.707} | **【全空間遍歷】**：攔截 TF 變換後，針對 $x, y, z$ 位移與 $x, y, z, w$ 旋轉執行窮舉斷言。 <br>Error: `TF exhaustive field mismatch. Expected: {exp}, Actual: {act}`. |
 
 ### 1.2.1.3 自定義 Frame ID 參數驗證
 *   **測項名稱**：`test_custom_frame_id_parameters`
@@ -277,7 +289,7 @@
 ## 測試報告
 
 ## 1. 測試結果
-- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=211&_a=runSummary)
+- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=213&_a=runSummary)
 
 ## 2. 測試日誌
 - [stdout_stderr.log](report/Test_Result/Failed_Test_Logs/amr_pose/stdout_stderr.log)
