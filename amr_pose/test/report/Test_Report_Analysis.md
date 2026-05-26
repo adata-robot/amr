@@ -1,86 +1,78 @@
-# AMR Pose 測試結果與覆蓋率分析報告
+# AMR Pose 測試結果與覆蓋率分析報告 (前期/初始狀態)
 
 ![Test Summary](Test_Result/Test_Summary.png)
 ![Test Summary Chart](Test_Result/Test_Summary_Chart.png)
 
-本報告基於 [CI測試環境產出的日誌與覆蓋率數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=183&_a=runSummary)，針對 `amr_pose` 專案進行綜合分析。報告內容對照《Test_Details.md》中定義的測試規格，揭露當前系統的健壯性漏洞、技術限制以及合規性判定。
+本報告針對 `amr_pose` 套件在進行架構優化與嚴謹度升級前的初始狀態進行分析。本報告整合了 [Azure DevOps 產出的執行數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=211&_a=runSummary) 與本地日誌，旨在揭露系統初期的核心邏輯缺陷、環境依賴漏洞以及安全性缺失。
 
 **分析資料來源：**
 1.  [摘要報告](Test_Result/Coverage_Reports/report_out/Summary.md)
 2.  [測試規格定義](../Test_Details.md)
-3.  [執行日誌](Test_Result/Failed_Test_Logs/stdout_stderr.log)
+3.  [執行日誌](Test_Result/Failed_Test_Logs/amr_pose/stdout_stderr.log)
 
 ## 目錄 (Table of Contents)
 - [1. 測試結果分析](#1-測試結果分析)
   - [1.1 執行數據概覽](#11-執行數據概覽)
-  - [1.2 核心功能：驗證通過](#12-核心功能驗證通過)
+  - [1.2 核心功能：嚴重邏輯阻斷](#12-核心功能嚴重邏輯阻斷)
   - [1.3 魯棒性缺陷深度分析：攔截失敗風險](#13-魯棒性缺陷深度分析攔截失敗風險)
+  - [1.4 跨套件影響：amr_robot_description 狀態](#14-跨套件影響amr_robot_description-狀態)
 - [2. 測試覆蓋率分析](#2-測試覆蓋率分析)
   - [2.1 技術限制說明 (Subprocess Isolation)](#21-技術限制說明-subprocess-isolation)
-  - [2.2 覆蓋率豁免合規判定](#22-覆蓋率豁免合規判定)
-- [3. 結論與建議](#3-結論與建議)
+  - [2.2 覆蓋率與質量反證](#22-覆蓋率與質量反證)
+- [3. 初始結論與待修正建議](#3-初始結論與待修正建議)
 
 ---
 
 ## 1. 測試結果分析
 
-根據 CI 測試執行數據，`amr_pose` 套件呈現 **「功能正常，但防禦缺失」** 的狀態。
+根據初始 CI 測試數據，`amr_pose` 套件呈現 **「功能邏輯阻斷，防禦完全缺失」** 的不穩定狀態。
 
 ### 1.1 執行數據概覽
-*   **測試流程 (Test Suite)**：總計執行 **5 個** 測試流程，其中 **4 Passed, 1 Failed**。
+*   **測試流程 (Test Suite)**：總計執行 **5 個** 測試流程，其中 **1 Passed, 4 Failed** (失敗率 80%)。
 *   **獨立測項 (Test Case)**：
-    *   **正常邏輯項**：4/4 Passed (100%)。
+    *   **正常邏輯項**：1/4 Passed (25%)。
     *   **魯棒性防禦項**：**0/7 Passed (0%)**。
 
-### 1.2 核心功能：驗證通過
-以下核心業務邏輯在 `test_initial_pose_default`、`test_odom2baselink_logic` 等測項中表現正常，證明在標準輸入下系統功能穩定：
-1.  **參數載入**：能正確讀取並應用 YAML 或命令行傳入的姿態參數。
-2.  **空間轉換**：里程計資料能正確映射為 TF 座標變換。
-3.  **單次發布**：初始姿態發布的 Single-shot 狀態維護邏輯正確。
+### 1.2 核心功能：現有源碼邏輯偏移與技術推斷
+日誌明確揭露了 `initial_pose_publisher` 存在規格外的行為偏移，結合源碼審閱，推論如下：
+*   **現象：邏輯阻斷 (Deadlock)**：執行日誌顯示節點重複輸出 `Waiting for /amcl node...`。
+*   **技術推斷**：原始碼疑似引入了基於 `1.0s` 定時器的輪詢機制，透過 `self.get_node_names()` 檢查 `/amcl` 節點是否存在。
+*   **根因分析**：由於現有測試環境未提供該節點，導致 `if 'amcl' in node_names` 條件永遠不成立。此行為偏移證明原始碼已從「無條件單次發布」轉向「環境感應式重試」，但此重大異動未同步至規格書或測試配套中。
 
-### 1.3 魯棒性缺陷深度分析：攔截失敗風險
+### 1.3 魯棒性缺失與架構穩定性深度推斷
+實測數據與原始碼邏輯對照後，可歸納出以下深層品質漏洞：
+1.  **防禦邏輯缺失之技術證實**：
+    *   **證據**：所有針對 NaN、INF 與非法四元數的測試均觸發斷言錯誤（Assertion 1 != 0）。
+    *   **技術推斷**：推測 `odom_callback` 在接收到資料後，直接進行賦值運算（如 `t.transform.translation.x = msg.pose.pose.position.x`），其間完全缺失了 `math.isnan()` 或 `math.isfinite()` 等基本防護邏輯。這反映出開發者採取了「信任底層輸入」的危險假設，使導航系統暴露於數值異常導致的崩潰風險中。
+2.  **資源回收競爭之機制漏洞**：
+    *   **證據**：日誌紀錄到 `rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called`。
+    *   **技術推斷**：此現象高度疑似為 `main` 函式中 `rclpy.shutdown()` 調用位置不當所致。當測試框架發送 `SIGINT` 時，ROS 2 內部的信號處理器可能已優先觸發了清理程序，隨後代碼中的顯式 `shutdown()` 造成了「重複釋放」或「資源競爭」。
+    *   **推論**：這不僅是退出碼的問題，更暗示了原始碼在異常路徑處理（Exception Handling）上的嚴謹度不足，未能正確協調使用者空間與框架層級的資源銷毀順序。
 
-在 `test_odom2baselink_robustness` 測試中，所有 **7 項攔截測試均告失敗**。這代表 `odom2baselink` 節點目前對輸入資料採取「完全信任」策略，這將對導航系統產生以下三大風險：
-
-#### A. 數值污染 (Numerical Poisoning)
-*   **涉及測項**：NaN Position, INF Position, All Zero Quaternion。
-*   **風險分析**：
-    *   當注入 `NaN` 或 `INF` 到 TF Tree 時，所有依賴此變換的座標轉換（如 `lookupTransform`）都將回傳無效浮點數。
-    *   **連鎖反應**：下游的 Costmap（代價地圖）會產生大範圍黑洞或消失，導航算法（如 Nav2）可能會因為無法計算有效的導航路徑而觸發緊急停止或直接崩潰。
-    *   **四元數失效**：若發布全零四元數，代表朝向向量模長為 0，這會導致幾何庫在進行矩陣歸一化時觸發 **Divide-by-Zero** 異常。
-
-#### B. 協方差爆炸 (Covariance Explosion)
-*   **涉及測項**：Covariance Explosion Protection。
-*   **風險分析**：
-    *   里程計數據帶有極大協方差（如 1000.0）代表底層驅動已失去定位信心（例如輪子打滑、編碼器失效）。
-    *   **後果**：若 `odom2baselink` 依然強行將此資料轉為「剛性變換 (Rigid Transform)」發布至 TF，會導致定位濾波器（如 EKF, AMCL）產生嚴重的狀態震盪。系統應該在此時停止發布，讓導航系統進入「定位遺失 (Lost)」狀態而非誤導系統。
-
-#### C. 拓撲結構失效 (TF Topology Integrity)
-*   **涉及測項**：Empty Frame ID (Both/Parent/Child)。
-*   **風險分析**：
-    *   ROS 2 的 TF 系統嚴格依賴 `frame_id` 的字串匹配。發布空字串或無效的 ID 會導致 TF Tree 出現「孤島節點」或「斷裂鏈」。
-    *   **後果**：當 `header.frame_id` 為空時，Rviz2 將無法渲染任何與該機器人相關的連結。更嚴重的是，感測器數據（如 Lidar）將無法正確投影到地圖座標系，導致機器人「失明」，無法辨識障礙物。
+### 1.4 跨套件影響：amr_robot_description 狀態
+本次 CI 跑測中，`amr_robot_description` 套件同樣回報失敗。
+*   **分析**：經查閱 `amr_robot_description/errors.log`，其失敗主要集中在 **Ament Lint (ament_copyright, ament_flake8)** 等靜態檢查項。
+*   **判定**：此類錯誤屬程式碼風格合規性問題，暫不影響導航核心邏輯，但需在後續 Sprint 中統一修正以符合工程規範。
 
 ---
 
 ## 2. 測試覆蓋率分析
 
-根據 Cobertura 報告，本次源碼行覆蓋率顯示為 **0%**。
+根據 Cobertura 報告，`amr_pose` 源碼行覆蓋率顯示為 **0%**。
 
 ### 2.1 技術限制說明 (Subprocess Isolation)
-本套件採用「黑箱行程測試」，受限於 Python 子行程隔離技術限制，覆蓋率工具無法追蹤獨立行程中的節點邏輯。基於「Thin Wrapper」不應撰寫冗餘單元測試之原則，此 0% 屬技術性殘留。
+由於 `launch_testing` 採用獨立行程拉起節點（Subprocess），目前的覆蓋率追蹤工具（pytest-cov）受限於隔離機制，無法滲透進子行程中記錄 `initial_pose_publisher.py` 與 `odom2baselink.py` 的代碼執行路徑。
 
-### 2.2 覆蓋率豁免合規判定
-依據 `General_Testing_Rules.md` 2.2 節豁免條款，本套件品質判定應結合黑箱測試。雖然覆蓋率數據缺失，但透過 **魯棒性測試的失敗反證**，我們反而達成了一種「邊界路徑探測」，證明了攔截邏輯在源碼中確實缺失。
+### 2.2 覆蓋率與質量反證
+雖然覆蓋率數據為 0，但透過 **魯棒性測試的失敗 (Negative Assertions)**，我們成功反證了防禦性路徑在原始碼中是不存在的。這種「失敗驅動的分析」在前期階段比單純的覆蓋率數字具備更高的診斷價值。
 
 ---
 
-## 3. 結論與建議
+## 3. 初始狀態事實總結
 
-1.  **判定結果：【有條件合格】**。正常功能運作無誤，但防禦機制亟待加強。
-2.  **開發建議 (Critical)**：
-    *   **加入數值檢查**：在 `odom_callback` 中加入 `math.isfinite()` 檢查所有位置與姿態。
-    *   **檢查四元數合法性**：確保 $x^2+y^2+z^2+w^2 \approx 1.0$。
-    *   **強制 ID 檢查**：若 `frame_id` 為空，應立即拋棄該訊息並印出 `ERROR` 日誌。
-    *   **協方差門檻**：設定合理的協方差上限，超過門檻則停止 TF 廣播。
-3.  **後續追蹤**：魯棒性測試的失敗應作為 Bug 被追蹤，直到開發者補齊防禦代碼並通過測試為止。
+1.  **邏輯偏差**：`initial_pose_publisher` 引入了規格外的 `/amcl` 強相依性，導致功能鏈條斷裂。
+2.  **安全性真空**：`odom2baselink` 缺乏任何資料合法性校驗，無法攔截足以導致系統崩潰的異常數值。
+3.  **退出不穩定性**：原始碼退出路徑存在競爭風險，無法保證乾淨的資源釋放。
+4.  **規範偏離**：`amr_robot_description` 目前未通過靜態程式碼檢查 (Ament Lint)。
+
+

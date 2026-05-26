@@ -273,15 +273,14 @@
 | **防禦驗證** | 攔截 `/tf` 訊息 | **未收到**對應的 TF 廣播。 | 驗證子框架安全性。 <br>Error: `Node accepted an empty child frame_id`. |
 
 ---
----
 
 ## 測試報告
 
 ## 1. 測試結果
-- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=183&_a=runSummary)
+- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=211&_a=runSummary)
 
 ## 2. 測試日誌
-- [stdout_stderr.log](report/Test_Result/Failed_Test_Logs/stdout_stderr.log)
+- [stdout_stderr.log](report/Test_Result/Failed_Test_Logs/amr_pose/stdout_stderr.log)
 
 ## 3. 測試覆蓋率報告
 - **摘要報告**: [Summary.md](report/Test_Result/Coverage_Reports/report_out/Summary.md)
