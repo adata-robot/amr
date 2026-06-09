@@ -49,6 +49,11 @@ def generate_launch_description():
         default_value='true'
     )
 
+    autostart_arg = DeclareLaunchArgument(
+        'autostart',
+        default_value='true'
+    )
+
     # --- Nav2 bringup ---
     nav2_bringup_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -58,7 +63,7 @@ def generate_launch_description():
             'use_sim_time': LaunchConfiguration('use_sim_time'),
             'map': LaunchConfiguration('map'),
             'params_file': LaunchConfiguration('params_file'),
-            'autostart': 'true',
+            'autostart': LaunchConfiguration('autostart'),
         }.items(),
     )
 
@@ -70,7 +75,7 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'use_sim_time': LaunchConfiguration('use_sim_time'),
-            'autostart': True,
+            'autostart': LaunchConfiguration('autostart'),
             'node_names': [
                 'keepout_filter_mask_server',
                 'costmap_filter_info_server'
@@ -128,6 +133,7 @@ def generate_launch_description():
     ld.add_action(params_file_arg)
     ld.add_action(keepout_mask_arg)
     ld.add_action(use_rviz_arg)
+    ld.add_action(autostart_arg)
 
     ld.add_action(lifecycle_keepout)
     ld.add_action(nav2_bringup_launch)
