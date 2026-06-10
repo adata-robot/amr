@@ -167,6 +167,12 @@ static rclcpp::NodeOptions g_test_options;
 *   **全成員遍歷 (Exhaustive Member Verification)**：針對開發文件所定義的所有訊息成員 (Message Members)、服務參數 (Service Parameters) 或 API 欄位，測試案例必須確保**每一項**都至少在一個測試流程中被實際指派、轉發並精確驗證其數值正確性。
 *   **狀態完整性驗證**：對於具備狀態保持功能的組件，必須透過全欄位的循序累加驗證，確保在更新某一成員時，其他所有已設定的成員依然保持正確，藉此達成 100% 的通訊協議完整性驗證。
 
+#### 2.5.1 視覺與感測特徵標註之魯棒驗證規範 (Robust Visual & Sensor Attribute Verification)
+*   **痛點說明**：在驗證節點產出的視覺化影像（如 `detections_image`）、點雲、或 3D 邊框中繪製的特徵與顏色時，**絕對禁止寫死特定的 $X, Y$ 像素座標或 3D 空間絕對坐標**。因為一旦測試輸入影像/數據存在旋轉、平移、尺度縮放（Affine Transform）或雜訊干擾，固定座標檢索即會失效。
+*   **推薦寫法（色彩通道偏離檢索與幾何對比度分析模型）**：
+    1.  **色彩通道偏離檢索**：若背景大致為單色/灰階拷貝（如 B=G=R），繪製上的特徵（如 BGR 紅、綠、黃、藍線）會具備極高的色彩特異性（非對稱通道）。測試端應遍歷 `cv::Mat` 像素並使用特異性通道偏置預檢（如紅色 $R > 200, G < 50, B < 50$）來動態檢索整張影像中是否「存在符合該色彩特徵的線條」，而非寫死固定座標。
+    2.  **幾何特徵包絡檢索**：針對 3D 空間特徵，應計算特徵點與擬合幾何體的相對距離、包絡線或殘差（Residual），斷言其最大殘差小於特定物理容差（如 `EXPECT_NEAR` 容差 1e-4），使色彩與幾何驗證對任何空間變換均具備 100% 的數學魯棒性。
+
 ### 2.6 測試檔案隔離與命名規範 (File Isolation & Naming)
 請將測試的節點名稱確實反映在測試檔名 (test_<node_name>_*.cpp/.py)
 
@@ -204,6 +210,11 @@ static rclcpp::NodeOptions g_test_options;
 #### 2.8.3 [C++/rclcpp] 資源生命週期與並發指引
 *   **RAII 優雅退出**：C++ 應維持 `rclcpp::shutdown()` 的標準呼交，並利用 RAII 機制（如 `shared_ptr`）確保節點銷毀時通訊資源能正確回收。
 *   **白箱保護**：預期會導致崩潰的 Robust 測試，必須使用 GTest `ASSERT_DEATH` 語法進行保護，避免個別測項的 Segfault 導致整個組件測試套件中斷。
+
+#### 2.8.4 全域通訊資料污染與上下文鍵值隔離規範 (Global Communication Resource & Context Isolation)
+*   **現象與痛點**：GTest/Pytest 常在同一個進程 (Process) 或共用的 RMW 下循序/並行運行所有測試案例。在 ROS 2 中，若多個測試案例訂閱相同的全域話題（如 `/tf`、`/detections`、`/diagnostics` 或 `/joint_states`），後半段案例極易收到前半段案例遺留或遲到的歷史 DDS 訊息（Transient-local 或 Late-joining 污染），造成測試隨機失效 (Flaky Tests)。
+*   **隔離指引**：強烈建議為每個獨立的 `TEST` 或 `TEST_F` 案例注入**獨一無二且不重疊的「上下文鍵值 (Unique Context Key)」**（例如：在影像 Header、TF Parent ID、或資料名稱中，使用 `homography_camera_frame`、`zero_intrinsics_camera_frame` 等特異性識別碼 `frame ID`）。
+*   **Callback 防禦性過濾**：在訂閱者的 Callback 中，**必須嚴格預檢並過濾此 Context Key**，只對符合當前案例 ID 的消息進行數值斷言與狀態更新，徹底隔絕跨測項的 DDS 全域通訊資料污染。
 
 ### 2.9 Python 專屬測試與 Mock 規範 (Python-Specific Mocking Standards)
 由於 Python (`rclpy`) 缺乏 C++ 的強型別與 `private` 存取限制，進行組件測試時極易發生過度 Mock 的問題，導致測試失去真實性。
@@ -269,12 +280,16 @@ test/
 *   **檔案存放位置**：必須存放於測試根目錄 **`test/Test_Details.md`**，因其屬長期維護之規格文件。
 *   **目錄索引 (TOC)**：文件開頭必須包含具備可點擊錨點連結的「目錄索引」，以利快速跳轉至 1.1.1.1 等細部測項。
 *   **標題層級規範**：為防止渲染字體過小，**最高層級僅使用至 Level 3 (`###`)**。
-*   **四層編號結構**：必須依賴數字前綴實作層級：
-    *   `## 1. 測試類別`
-    *   `### 1.x 測試檔名稱`
-    *   `### 1.x.x 功能群組`
-    *   `### 1.x.x.x 獨立測項名稱`
-*   **獨立 I/O 表格**：**嚴禁將多個測項整併至同一表格**。每個 `### 1.x.x.x` 下方必須配備專屬表格，欄位須包含：`測試動作 / 輸入資料`、`預期結果`、`驗證重點`。
+*   **測試分層之彈性縮減規範 (Flexible Hierarchical Structuring)**：
+    *   雖然規格書推薦採用標準四層編號（`## 1.` -> `### 1.x` -> `### 1.x.x` -> `### 1.x.x.x`），但必須保持高度寫法彈性，拒絕教條式套用。
+    *   **扁平化準則**：若特定測試檔僅聚焦於測試「單一功能類別」或「小型運算單元」，**無需強行分拆至 4 層目錄**。可視情況將目錄扁平化為 2 層（如直接在 `### 1.x` 級別下展開）或 3 層，避免過度工程化（Over-engineering）導致維護成本高昂。
+*   **測試與測項名稱之位置與格式聲明**：
+    在每個具體測試子標題的下方必須配備專屬表格，欄位須包含：`測試動作 / 輸入資料`、`預期結果`、`驗證重點`，**嚴禁將多個測項整併至同一表格**。而在 I/O 驗證表格的上方，**必須顯式且完整地使用 Bullet Points** 指明該測項所對應的真實測試源碼檔與 GTest/Pytest 的 Case 名稱，格式必須完全對齊以下規範：
+    *   `*   **測試檔名稱**：[測試檔案檔名，例如：test_apriltag_node_whitebox.cpp]`
+    *   `*   **測項名稱**：[精確測試函數名稱，例如：AprilTagWhiteBoxCustomTest.ExplicitFrameOverride]`
+*   **精密斷言與預期輸出細緻化 (Precise Assertions & Detailed Expectations)**：
+    *   I/O 表格中的 **「預期結果」** 與 **「斷言 / 驗證重點」** 欄位**絕對禁止使用模糊空泛的描述**（如：「驗證正確」、「EXPECT_OK」、「程式無崩潰」）。
+    *   **實質物理與數值指標化**：必須詳細寫出實質物理數值、精確型別、幾何約束、浮點數數學容差（如：平移 Z > 0m 且容差 $\pm 1e-4$、影像編碼必為 `bgr8` 且包含特定飽和像素、回傳值非空且長度大於 0 等），以此提供可直接轉譯為 C++ `EXPECT_GT`/`EXPECT_NEAR` 或 Python `assert` 的高精準度驗證基礎。
 *   **架構輔助**：在大類別標題下必須提供 ASCII 繪製的測試架構圖。
 
 ### 3.3 測試分析報告 (`Test_Report_Analysis.md`)

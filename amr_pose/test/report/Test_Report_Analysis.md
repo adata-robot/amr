@@ -1,14 +1,14 @@
-# AMR Pose 測試結果與覆蓋率分析報告 (前期/初始狀態)
+# AMR Pose 測試結果與覆蓋率分析報告
 
 ![Test Summary](Test_Result/Test_Summary.png)
 ![Test Summary Chart](Test_Result/Test_Summary_Chart.png)
 
-本報告基於 [CI測試環境產出的日誌與覆蓋率數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=213&_a=runSummary)，針對 `amr_pose` 專案進行綜合分析。報告內容對照《Test_Details.md》中定義的測試規格，揭露當前系統的健壯性漏洞、技術限制以及合規性判定。
+本報告基於 [CI測試環境產出的日誌與覆蓋率數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=263&_a=runSummary)，針對 `amr_pose` 專案進行綜合分析。報告內容對照《Test_Details.md》中定義的測試規格，揭露當前系統的健壯性漏洞、技術限制以及合規性判定。
 
 **分析資料來源：**
 1.  [摘要報告](Test_Result/Coverage_Reports/report_out/Summary.md)
 2.  [測試規格定義](../Test_Details.md)
-3.  [執行日誌](Test_Result/Failed_Test_Logs/amr_pose/stdout_stderr.log)
+3.  [執行日誌](Test_Result/Failed_Test_Logs/stdout_stderr.log)
 
 ## 目錄 (Table of Contents)
 - [1. 測試結果分析](#1-測試結果分析)
@@ -19,7 +19,9 @@
 - [2. 測試覆蓋率分析](#2-測試覆蓋率分析)
   - [2.1 技術限制說明 (Subprocess Isolation)](#21-技術限制說明-subprocess-isolation)
   - [2.2 覆蓋率與質量反證](#22-覆蓋率與質量反證)
-- [3. 初始結論與待修正建議](#3-初始結論與待修正建議)
+- [3. 初始結論與待修復建議](#3-初始結論與待修復建議)
+  - [3.1 初始狀態事實總結](#31-初始狀態事實總結)
+  - [3.2 判定結果與合規建議](#32-判定結果與合規建議)
 
 ---
 
@@ -80,14 +82,15 @@
 
 ---
 
-## 3. 初始狀態事實總結
+## 3. 初始結論與待修復建議
 
+### 3.1 初始狀態事實總結
 1.  **邏輯偏差**：`initial_pose_publisher` 引入了規格外的 `/amcl` 強相依性，導致功能鏈條斷裂。
 2.  **安全性真空**：`odom2baselink` 缺乏任何資料合法性校驗，無法攔截足以導致系統崩潰的異常數值。
 3.  **退出不穩定性**：原始碼退出路徑存在競爭風險，無法保證乾淨的資源釋放。
 4.  **規範偏離**：`amr_robot_description` 目前未通過靜態程式碼檢查 (Ament Lint)。
 
-
+### 3.2 判定結果與合規建議
 1.  **判定結果：【有條件合格】**。正常功能符合預期，但防禦機制缺失屬技術負債。
 2.  **開發建議 (Critical)**：
     *   **加入安全性檢查**：在 `odom_callback` 中加入 `math.isfinite()` 檢查。

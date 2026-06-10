@@ -92,12 +92,12 @@ Traceback (most recent call last):
     self.assertEqual(
 AssertionError: 1 != 0 : Error: Node failed to intercept NaN position, risking TF Tree collapse. Found 1 TF transform(s) leaked.
 ----------------------------- Captured stdout call -----------------------------
-[INFO] [launch]: All log files can be found below /home/adata/.ros/log/2026-05-26-09-34-02-287381-ee912f774685-14988
+[INFO] [launch]: All log files can be found below /home/adata/.ros/log/2026-06-10-07-56-53-064709-1d4b9a112d2b-15185
 [INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [odom2baselink-11]: process started with pid [15190]
-[odom2baselink-11] [INFO] [1779788057.098994108] [robustness_odom2baselink]: Odom TF publisher started (ROS2)
+[INFO] [odom2baselink-11]: process started with pid [15380]
+[odom2baselink-11] [INFO] [1781078227.917083876] [robustness_odom2baselink]: Odom TF publisher started (ROS2)
 [INFO] [odom2baselink-11]: sending signal 'SIGINT' to process[odom2baselink-11]
-[INFO] [odom2baselink-11]: process has finished cleanly [pid 15190]
+[INFO] [odom2baselink-11]: process has finished cleanly [pid 15380]
 ----------------------------- Captured stderr call -----------------------------
 test_covariance_explosion_protection (component.test_odom2baselink_robustness.TestOdom2BaselinkRobustness)
 測項: 1.3.1.4 協方差爆炸攔截驗證 (Covariance Explosion) ... FAIL
@@ -192,7 +192,7 @@ Traceback (most recent call last):
 AssertionError: 1 != 0 : Error: Node failed to intercept NaN position, risking TF Tree collapse. Found 1 TF transform(s) leaked.
 
 ----------------------------------------------------------------------
-Ran 7 tests in 14.513s
+Ran 7 tests in 14.660s
 
 FAILED (failures=7)
 test_exit_codes (component.test_odom2baselink_robustness.TestProcessOutput) ... ok
@@ -216,4 +216,4 @@ Coverage HTML written to dir ../../../build/amr_pose/pytest_coverage_html
 Coverage XML written to file ../../../build/amr_pose/pytest_coverage.xml
 =========================== short test summary info ============================
 FAILED test/component/test_odom2baselink_robustness.py::component.test_odom2baselink_robustness
-========================= 1 failed, 5 passed in 29.48s =========================
+========================= 1 failed, 5 passed in 29.73s =========================

@@ -2,8 +2,8 @@
 
 |||
 |:---|:---|
-| Generated on: | 05/26/2026 - 09:41:29 |
-| Coverage date: | 05/26/2026 - 09:40:02 |
+| Generated on: | 06/10/2026 - 08:04:19 |
+| Coverage date: | 06/10/2026 - 08:02:45 |
 | Parser: | MultiReport (2x Cobertura) |
 | Assemblies: | 46 |
 | Classes: | 219 |
