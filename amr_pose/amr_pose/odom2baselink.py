@@ -38,7 +38,7 @@ class OdomTFPublisher(Node):
         )
 
         # Timer to broadcast zero TF before odom is received (20Hz / 0.05s)
-        self.timer = self.create_wall_timer(0.05, self.timer_callback)
+        self.timer = self.create_timer(0.05, self.timer_callback)
 
         self.get_logger().info('Odom TF publisher started with initial zero TF fallback (ROS2)')
 

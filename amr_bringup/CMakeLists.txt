@@ -12,6 +12,8 @@ find_package(nav2_bringup REQUIRED)
 find_package(rclpy REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(robot_state_publisher REQUIRED)
+find_package(rosbridge_server REQUIRED)
+find_package(system_control_ros2 REQUIRED)
 find_package(rviz2 REQUIRED)
 find_package(xacro REQUIRED)
 
