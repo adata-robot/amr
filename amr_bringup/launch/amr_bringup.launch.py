@@ -69,6 +69,7 @@ def _launch_setup(context, *args, **kwargs):
     realsense2_camera_share = get_package_share_directory('realsense2_camera')
     apriltag_ros_share = get_package_share_directory('apriltag_ros')
     rosbridge_server_share = get_package_share_directory('rosbridge_server')
+    system_control_share = get_package_share_directory('system_control_ros2')
     repo_root = _find_repo_root(Path(__file__).resolve())
     slam_launch_path = _find_slam_launch(repo_root)
 
@@ -135,7 +136,7 @@ def _launch_setup(context, *args, **kwargs):
             }.items(),
         ),
         TimerAction(
-            period=10.0,
+            period=3.0,
             actions=[
                 IncludeLaunchDescription(
                     PythonLaunchDescriptionSource(
@@ -179,6 +180,15 @@ def _launch_setup(context, *args, **kwargs):
             AnyLaunchDescriptionSource(
                 str(Path(rosbridge_server_share) / 'launch' / 'rosbridge_websocket_launch.xml')
             ),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(system_control_share) / 'launch' / 'system_controller.launch.py')
+            ),
+            launch_arguments={
+                'map_path': str(config_root / 'maps'),
+                'use_sim_time': use_sim_time,
+            }.items(),
         ),
     ])
 
