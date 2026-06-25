@@ -250,7 +250,7 @@ def _launch_setup(context, *args, **kwargs):
                 output='screen',
                 parameters=[{
                     'initial_mode': initial_mode,
-                    'apply_initial_mode': False,
+                    'apply_initial_mode': True,
                     'startup_delay_sec': mode_manager_startup_delay,
                     'service_timeout_sec': 8.0,
                     'nav_manager_services': [
