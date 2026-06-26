@@ -252,10 +252,14 @@ def _launch_setup(context, *args, **kwargs):
                     'initial_mode': initial_mode,
                     'apply_initial_mode': True,
                     'startup_delay_sec': mode_manager_startup_delay,
-                    'service_timeout_sec': 8.0,
+                    'service_timeout_sec': 15.0,
+                    'pause_confirm_timeout_sec': 15.0,
                     'nav_manager_services': [
                         '/lifecycle_manager_localization/manage_nodes',
                         '/lifecycle_manager_navigation/manage_nodes',
+                        '/lifecycle_manager_keepout_zone/manage_nodes',
+                    ],
+                    'optional_nav_manager_services': [
                         '/lifecycle_manager_keepout_zone/manage_nodes',
                     ],
                     'set_mode_service': '/amr_mode/set_mode',
