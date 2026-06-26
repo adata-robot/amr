@@ -54,6 +54,11 @@ def generate_launch_description():
         default_value='true'
     )
 
+    use_bond_arg = DeclareLaunchArgument(
+        'use_bond',
+        default_value='true'
+    )
+
     # --- Nav2 bringup ---
     nav2_bringup_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -64,6 +69,7 @@ def generate_launch_description():
             'map': LaunchConfiguration('map'),
             'params_file': LaunchConfiguration('params_file'),
             'autostart': LaunchConfiguration('autostart'),
+            'use_bond': LaunchConfiguration('use_bond'),
         }.items(),
     )
 
@@ -80,6 +86,7 @@ def generate_launch_description():
                 'keepout_filter_mask_server',
                 'costmap_filter_info_server'
             ],
+            'bond_timeout': 2.0,
         }],
     )
 
@@ -88,11 +95,14 @@ def generate_launch_description():
         executable='map_server',
         name='keepout_filter_mask_server',
         output='screen',
+        respawn=True,
+        respawn_delay=1.0,
         parameters=[{
             'use_sim_time': LaunchConfiguration('use_sim_time'),
             'frame_id': 'map',
             'topic_name': '/keepout_filter_mask',
             'yaml_filename': LaunchConfiguration('keepout_mask'),
+            'use_bond': LaunchConfiguration('use_bond'),
         }],
     )
 
@@ -101,6 +111,8 @@ def generate_launch_description():
         executable='costmap_filter_info_server',
         name='costmap_filter_info_server',
         output='screen',
+        respawn=True,
+        respawn_delay=1.0,
         parameters=[{
             'use_sim_time': LaunchConfiguration('use_sim_time'),
             'type': 0,
@@ -134,6 +146,7 @@ def generate_launch_description():
     ld.add_action(keepout_mask_arg)
     ld.add_action(use_rviz_arg)
     ld.add_action(autostart_arg)
+    ld.add_action(use_bond_arg)
 
     ld.add_action(lifecycle_keepout)
     ld.add_action(nav2_bringup_launch)
