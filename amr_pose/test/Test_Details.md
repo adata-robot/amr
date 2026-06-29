@@ -289,7 +289,7 @@
 ## 測試報告
 
 ## 1. 測試結果
-- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=263&_a=runSummary)
+- [Azure DevOps 測試結果報告](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=274&_a=runSummary)
 
 ## 2. 測試日誌
 - [stdout_stderr.log](report/Test_Result/Failed_Test_Logs/amr_pose/stdout_stderr.log)

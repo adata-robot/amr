@@ -3,7 +3,7 @@
 ![Test Summary](Test_Result/Test_Summary.png)
 ![Test Summary Chart](Test_Result/Test_Summary_Chart.png)
 
-本報告基於 [CI測試環境產出的日誌與覆蓋率數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=263&_a=runSummary)，針對 `amr_pose` 專案進行綜合分析。報告內容對照《Test_Details.md》中定義的測試規格，揭露當前系統的健壯性漏洞、技術限制以及合規性判定。
+本報告基於 [CI測試環境產出的日誌與覆蓋率數據](https://dev.azure.com/AI-BU/ROBOTICS/_testManagement/runs?runId=274&_a=runSummary)，針對 `amr_pose` 專案進行綜合分析。報告內容對照《Test_Details.md》中定義的測試規格，揭露當前系統的健壯性漏洞、技術限制以及合規性判定。
 
 **分析資料來源：**
 1.  [摘要報告](Test_Result/Coverage_Reports/report_out/Summary.md)
@@ -72,7 +72,7 @@
 
 ## 2. 測試覆蓋率分析
 
-根據 Cobertura 報告，`amr_pose` 套件的源碼行覆蓋率顯示為 **0%** (0/94 lines)。
+根據 Cobertura 報告，`amr_pose` 套件的源碼行覆蓋率顯示為 **0%** (0/116 lines)。
 
 ### 2.1 技術限制說明 (Subprocess Isolation)
 本套件採用 Python `launch_testing` 黑箱行程測試，受限於 `coverage.py` 難以跨越 OS 子行程自動合併數據的技術限制，導致獨立行程中的節點邏輯未被計入覆蓋率。

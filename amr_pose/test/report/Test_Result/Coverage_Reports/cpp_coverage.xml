@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!DOCTYPE coverage SYSTEM 'http://cobertura.sourceforge.net/xml/coverage-04.dtd'>
-<coverage line-rate="0.5666015079586708" branch-rate="0.27189309028205444" lines-covered="8116" lines-valid="14324" branches-covered="8830" branches-valid="32476" complexity="0.0" timestamp="1781078565" version="gcovr 8.6">
+<coverage line-rate="0.5666015079586708" branch-rate="0.27189309028205444" lines-covered="8116" lines-valid="14324" branches-covered="8830" branches-valid="32476" complexity="0.0" timestamp="1782700857" version="gcovr 8.6">
   <sources>
     <source>/home/adata/ROS_CI_Test/ros2_ws</source>
   </sources>
@@ -2187,14 +2187,14 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::AssistedTeleop&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::AssistedTeleop_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="6" branch="false"/>
-                <line number="158" hits="6" branch="false"/>
+                <line number="156" hits="7" branch="false"/>
+                <line number="158" hits="7" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::BackUp&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::BackUp_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="9" branch="false"/>
-                <line number="158" hits="9" branch="false"/>
+                <line number="156" hits="8" branch="false"/>
+                <line number="158" hits="8" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputeAndTrackRoute&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::ComputeAndTrackRoute_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="0.0" branch-rate="1.0" complexity="0.0">
@@ -2205,14 +2205,14 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputePathThroughPoses&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::ComputePathThroughPoses_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="14" branch="false"/>
-                <line number="158" hits="14" branch="false"/>
+                <line number="156" hits="13" branch="false"/>
+                <line number="158" hits="13" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputePathToPose&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::ComputePathToPose_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="17" branch="false"/>
-                <line number="158" hits="17" branch="false"/>
+                <line number="156" hits="13" branch="false"/>
+                <line number="158" hits="13" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputeRoute&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::ComputeRoute_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="0.0" branch-rate="1.0" complexity="0.0">
@@ -2235,14 +2235,14 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::NavigateThroughPoses&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::NavigateThroughPoses_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="5" branch="false"/>
-                <line number="158" hits="5" branch="false"/>
+                <line number="156" hits="4" branch="false"/>
+                <line number="158" hits="4" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::NavigateToPose&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::NavigateToPose_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="156" hits="9" branch="false"/>
-                <line number="158" hits="9" branch="false"/>
+                <line number="156" hits="7" branch="false"/>
+                <line number="158" hits="7" branch="false"/>
               </lines>
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::SmoothPath&gt;::on_wait_for_result" signature="(std::shared_ptr&lt;nav2_msgs::action::SmoothPath_Feedback_&lt;std::allocator&lt;void&gt; &gt; const&gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
@@ -2523,8 +2523,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::AssistedTeleop&gt;::tick" signature="()" line-rate="0.5306122448979592" branch-rate="0.16666666666666666" complexity="0.0">
               <lines>
-                <line number="192" hits="6" branch="false"/>
-                <line number="195" hits="6" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="7" branch="false"/>
+                <line number="195" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2538,7 +2538,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="2" branch="false"/>
-                <line number="214" hits="6" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2566,23 +2566,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="12" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="14" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="6" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="7" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="6" branch="false"/>
-                <line number="240" hits="6" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="7" branch="false"/>
+                <line number="240" hits="7" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="6" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="7" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -2616,12 +2616,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="6" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="7" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="6" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2668,8 +2668,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::BackUp&gt;::tick" signature="()" line-rate="0.5306122448979592" branch-rate="0.16666666666666666" complexity="0.0">
               <lines>
-                <line number="192" hits="9" branch="false"/>
-                <line number="195" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="8" branch="false"/>
+                <line number="195" hits="8" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2683,7 +2683,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="2" branch="false"/>
-                <line number="214" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="8" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2711,23 +2711,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="18" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="16" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="9" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="8" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="9" branch="false"/>
-                <line number="240" hits="9" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="8" branch="false"/>
+                <line number="240" hits="8" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="9" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="8" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -2761,12 +2761,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="9" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="8" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="8" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2958,8 +2958,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputePathThroughPoses&gt;::tick" signature="()" line-rate="0.46938775510204084" branch-rate="0.1590909090909091" complexity="0.0">
               <lines>
-                <line number="192" hits="14" branch="false"/>
-                <line number="195" hits="14" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="13" branch="false"/>
+                <line number="195" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -2973,7 +2973,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="4" branch="false"/>
-                <line number="214" hits="14" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3001,23 +3001,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="28" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="26" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="14" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="13" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="14" branch="false"/>
-                <line number="240" hits="14" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="13" branch="false"/>
+                <line number="240" hits="13" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="14" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="13" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -3051,12 +3051,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="14" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="13" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="14" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3103,8 +3103,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::ComputePathToPose&gt;::tick" signature="()" line-rate="0.46938775510204084" branch-rate="0.1590909090909091" complexity="0.0">
               <lines>
-                <line number="192" hits="17" branch="false"/>
-                <line number="195" hits="17" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="13" branch="false"/>
+                <line number="195" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3118,7 +3118,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="4" branch="false"/>
-                <line number="214" hits="17" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3146,23 +3146,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="34" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="26" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="17" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="13" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="17" branch="false"/>
-                <line number="240" hits="17" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="13" branch="false"/>
+                <line number="240" hits="13" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="17" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="13" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -3196,12 +3196,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="17" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="13" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="17" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="13" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3683,8 +3683,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::NavigateThroughPoses&gt;::tick" signature="()" line-rate="0.46938775510204084" branch-rate="0.1590909090909091" complexity="0.0">
               <lines>
-                <line number="192" hits="5" branch="false"/>
-                <line number="195" hits="5" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="4" branch="false"/>
+                <line number="195" hits="4" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3698,7 +3698,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="1" branch="false"/>
-                <line number="214" hits="5" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="4" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3726,23 +3726,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="10" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="8" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="5" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="4" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="5" branch="false"/>
-                <line number="240" hits="5" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="4" branch="false"/>
+                <line number="240" hits="4" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="5" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="4" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -3776,12 +3776,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="5" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="4" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="5" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="4" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3828,8 +3828,8 @@
             </method>
             <method name="nav2_behavior_tree::BtActionNode&lt;nav2_msgs::action::NavigateToPose&gt;::tick" signature="()" line-rate="0.46938775510204084" branch-rate="0.1590909090909091" complexity="0.0">
               <lines>
-                <line number="192" hits="9" branch="false"/>
-                <line number="195" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="192" hits="7" branch="false"/>
+                <line number="195" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3843,7 +3843,7 @@
                   </conditions>
                 </line>
                 <line number="208" hits="2" branch="false"/>
-                <line number="214" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="214" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -3871,23 +3871,23 @@
                 </line>
                 <line number="227" hits="0" branch="false"/>
                 <line number="228" hits="0" branch="false"/>
-                <line number="233" hits="18" branch="true" condition-coverage="50% (4/8)">
+                <line number="233" hits="14" branch="true" condition-coverage="50% (4/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="235" hits="9" branch="true" condition-coverage="50% (2/4)">
+                <line number="235" hits="7" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="238" hits="9" branch="false"/>
-                <line number="240" hits="9" branch="true" condition-coverage="50% (1/2)">
+                <line number="238" hits="7" branch="false"/>
+                <line number="240" hits="7" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="241" hits="9" branch="true" condition-coverage="25% (1/4)">
+                <line number="241" hits="7" branch="true" condition-coverage="25% (1/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="25%"/>
                   </conditions>
@@ -3921,12 +3921,12 @@
                 </line>
                 <line number="256" hits="0" branch="false"/>
                 <line number="257" hits="0" branch="false"/>
-                <line number="261" hits="9" branch="true" condition-coverage="50% (1/2)">
+                <line number="261" hits="7" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="264" hits="9" branch="true" condition-coverage="100% (2/2)">
+                <line number="264" hits="7" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -8987,30 +8987,30 @@
             <line number="147" hits="0" branch="false"/>
             <line number="147" hits="0" branch="false"/>
             <line number="147" hits="0" branch="false"/>
-            <line number="156" hits="6" branch="false"/>
-            <line number="156" hits="9" branch="false"/>
+            <line number="156" hits="7" branch="false"/>
+            <line number="156" hits="8" branch="false"/>
             <line number="156" hits="0" branch="false"/>
-            <line number="156" hits="14" branch="false"/>
-            <line number="156" hits="17" branch="false"/>
+            <line number="156" hits="13" branch="false"/>
+            <line number="156" hits="13" branch="false"/>
             <line number="156" hits="0" branch="false"/>
             <line number="156" hits="7" branch="false"/>
             <line number="156" hits="0" branch="false"/>
-            <line number="156" hits="5" branch="false"/>
-            <line number="156" hits="9" branch="false"/>
+            <line number="156" hits="4" branch="false"/>
+            <line number="156" hits="7" branch="false"/>
             <line number="156" hits="7" branch="false"/>
             <line number="156" hits="7" branch="false"/>
             <line number="156" hits="4" branch="false"/>
             <line number="156" hits="17" branch="false"/>
-            <line number="158" hits="6" branch="false"/>
-            <line number="158" hits="9" branch="false"/>
+            <line number="158" hits="7" branch="false"/>
+            <line number="158" hits="8" branch="false"/>
             <line number="158" hits="0" branch="false"/>
-            <line number="158" hits="14" branch="false"/>
-            <line number="158" hits="17" branch="false"/>
+            <line number="158" hits="13" branch="false"/>
+            <line number="158" hits="13" branch="false"/>
             <line number="158" hits="0" branch="false"/>
             <line number="158" hits="7" branch="false"/>
             <line number="158" hits="0" branch="false"/>
-            <line number="158" hits="5" branch="false"/>
-            <line number="158" hits="9" branch="false"/>
+            <line number="158" hits="4" branch="false"/>
+            <line number="158" hits="7" branch="false"/>
             <line number="158" hits="7" branch="false"/>
             <line number="158" hits="7" branch="false"/>
             <line number="158" hits="4" branch="false"/>
@@ -9099,26 +9099,26 @@
             <line number="185" hits="0" branch="false"/>
             <line number="185" hits="1" branch="false"/>
             <line number="185" hits="0" branch="false"/>
-            <line number="192" hits="6" branch="false"/>
-            <line number="192" hits="9" branch="false"/>
+            <line number="192" hits="7" branch="false"/>
+            <line number="192" hits="8" branch="false"/>
             <line number="192" hits="0" branch="false"/>
-            <line number="192" hits="14" branch="false"/>
-            <line number="192" hits="17" branch="false"/>
+            <line number="192" hits="13" branch="false"/>
+            <line number="192" hits="13" branch="false"/>
             <line number="192" hits="0" branch="false"/>
             <line number="192" hits="7" branch="false"/>
             <line number="192" hits="7" branch="false"/>
-            <line number="192" hits="5" branch="false"/>
-            <line number="192" hits="9" branch="false"/>
+            <line number="192" hits="4" branch="false"/>
+            <line number="192" hits="7" branch="false"/>
             <line number="192" hits="7" branch="false"/>
             <line number="192" hits="7" branch="false"/>
             <line number="192" hits="4" branch="false"/>
             <line number="192" hits="33" branch="false"/>
-            <line number="195" hits="6" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="195" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="8" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9128,12 +9128,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="195" hits="14" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="195" hits="17" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9153,12 +9153,12 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="195" hits="5" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="4" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="195" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="195" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9309,12 +9309,12 @@
             <line number="208" hits="2" branch="false"/>
             <line number="208" hits="1" branch="false"/>
             <line number="208" hits="6" branch="false"/>
-            <line number="214" hits="6" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="214" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="8" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9324,12 +9324,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="214" hits="14" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="214" hits="17" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9349,12 +9349,12 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="214" hits="5" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="4" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="214" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="214" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -9701,12 +9701,12 @@
             <line number="228" hits="0" branch="false"/>
             <line number="228" hits="0" branch="false"/>
             <line number="228" hits="2" branch="false"/>
-            <line number="233" hits="12" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="14" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="233" hits="18" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="16" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9716,12 +9716,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="233" hits="28" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="26" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="233" hits="34" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="26" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9741,12 +9741,12 @@
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="233" hits="10" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="8" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="233" hits="18" branch="true" condition-coverage="50% (4/8)">
+            <line number="233" hits="14" branch="true" condition-coverage="50% (4/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9771,12 +9771,12 @@
                 <condition number="0" type="jump" coverage="57%"/>
               </conditions>
             </line>
-            <line number="235" hits="6" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="7" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="235" hits="9" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="8" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9786,12 +9786,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="235" hits="14" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="13" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="235" hits="17" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="13" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9811,12 +9811,12 @@
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="235" hits="5" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="4" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="235" hits="9" branch="true" condition-coverage="50% (2/4)">
+            <line number="235" hits="7" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9841,26 +9841,26 @@
                 <condition number="0" type="jump" coverage="66%"/>
               </conditions>
             </line>
-            <line number="238" hits="6" branch="false"/>
-            <line number="238" hits="9" branch="false"/>
+            <line number="238" hits="7" branch="false"/>
+            <line number="238" hits="8" branch="false"/>
             <line number="238" hits="0" branch="false"/>
-            <line number="238" hits="14" branch="false"/>
-            <line number="238" hits="17" branch="false"/>
+            <line number="238" hits="13" branch="false"/>
+            <line number="238" hits="13" branch="false"/>
             <line number="238" hits="0" branch="false"/>
             <line number="238" hits="7" branch="false"/>
             <line number="238" hits="7" branch="false"/>
-            <line number="238" hits="5" branch="false"/>
-            <line number="238" hits="9" branch="false"/>
+            <line number="238" hits="4" branch="false"/>
+            <line number="238" hits="7" branch="false"/>
             <line number="238" hits="7" branch="false"/>
             <line number="238" hits="7" branch="false"/>
             <line number="238" hits="4" branch="false"/>
             <line number="238" hits="17" branch="false"/>
-            <line number="240" hits="6" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="7" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="240" hits="9" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="8" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9870,12 +9870,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="240" hits="14" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="13" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="240" hits="17" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="13" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9895,12 +9895,12 @@
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="240" hits="5" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="4" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="240" hits="9" branch="true" condition-coverage="50% (1/2)">
+            <line number="240" hits="7" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -9925,12 +9925,12 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="241" hits="6" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="7" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
             </line>
-            <line number="241" hits="9" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="8" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
@@ -9940,12 +9940,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="241" hits="14" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="13" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
             </line>
-            <line number="241" hits="17" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="13" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
@@ -9965,12 +9965,12 @@
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
             </line>
-            <line number="241" hits="5" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="4" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
             </line>
-            <line number="241" hits="9" branch="true" condition-coverage="25% (1/4)">
+            <line number="241" hits="7" branch="true" condition-coverage="25% (1/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="25%"/>
               </conditions>
@@ -10401,12 +10401,12 @@
             <line number="257" hits="0" branch="false"/>
             <line number="257" hits="0" branch="false"/>
             <line number="257" hits="0" branch="false"/>
-            <line number="261" hits="6" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="7" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="261" hits="9" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="8" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -10416,12 +10416,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="261" hits="14" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="13" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="261" hits="17" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="13" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -10441,12 +10441,12 @@
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="261" hits="5" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="4" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="261" hits="9" branch="true" condition-coverage="50% (1/2)">
+            <line number="261" hits="7" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -10471,12 +10471,12 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="264" hits="6" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="264" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="8" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -10486,12 +10486,12 @@
                 <condition number="0" type="jump" coverage="0%"/>
               </conditions>
             </line>
-            <line number="264" hits="14" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="264" hits="17" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="13" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -10511,12 +10511,12 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="264" hits="5" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="4" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="264" hits="9" branch="true" condition-coverage="100% (2/2)">
+            <line number="264" hits="7" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -32628,8 +32628,8 @@
                     <condition number="0" type="jump" coverage="33%"/>
                   </conditions>
                 </line>
-                <line number="137" hits="527" branch="false"/>
-                <line number="139" hits="527" branch="true" condition-coverage="50% (2/4)">
+                <line number="137" hits="2613" branch="false"/>
+                <line number="139" hits="2613" branch="true" condition-coverage="50% (2/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
@@ -32664,8 +32664,8 @@
                 <condition number="0" type="jump" coverage="33%"/>
               </conditions>
             </line>
-            <line number="137" hits="527" branch="false"/>
-            <line number="139" hits="527" branch="true" condition-coverage="50% (2/4)">
+            <line number="137" hits="2613" branch="false"/>
+            <line number="139" hits="2613" branch="true" condition-coverage="50% (2/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
@@ -75246,7 +75246,7 @@
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="107" hits="1" branch="false"/>
+                <line number="107" hits="2" branch="false"/>
                 <line number="111" hits="254" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
@@ -75270,7 +75270,7 @@
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="123" hits="11" branch="false"/>
+                <line number="123" hits="20" branch="false"/>
                 <line number="126" hits="231" branch="false"/>
                 <line number="128" hits="23" branch="false"/>
               </lines>
@@ -75346,7 +75346,7 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="107" hits="1" branch="false"/>
+            <line number="107" hits="2" branch="false"/>
             <line number="111" hits="254" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
@@ -75370,7 +75370,7 @@
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="123" hits="11" branch="false"/>
+            <line number="123" hits="20" branch="false"/>
             <line number="126" hits="231" branch="false"/>
             <line number="128" hits="23" branch="false"/>
           </lines>
@@ -77939,46 +77939,46 @@
           <methods>
             <method name="void nav2_util::declare_parameter_if_not_declared&lt;std::shared_ptr&lt;rclcpp::Node&gt; &gt;" signature="(std::shared_ptr&lt;rclcpp::Node&gt;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, rclcpp::ParameterValue const&amp;, rcl_interfaces::msg::ParameterDescriptor_&lt;std::allocator&lt;void&gt; &gt; const&amp;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="92" hits="4" branch="false"/>
-                <line number="99" hits="4" branch="true" condition-coverage="100% (2/2)">
+                <line number="92" hits="8" branch="false"/>
+                <line number="99" hits="8" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="100" hits="2" branch="false"/>
-                <line number="102" hits="4" branch="false"/>
+                <line number="100" hits="4" branch="false"/>
+                <line number="102" hits="8" branch="false"/>
               </lines>
             </method>
             <method name="void nav2_util::declare_parameter_if_not_declared&lt;std::shared_ptr&lt;rclcpp::Node&gt; &gt;" signature="(std::shared_ptr&lt;rclcpp::Node&gt;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, rclcpp::ParameterType const&amp;, rcl_interfaces::msg::ParameterDescriptor_&lt;std::allocator&lt;void&gt; &gt; const&amp;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="113" hits="4" branch="false"/>
-                <line number="120" hits="4" branch="true" condition-coverage="100% (2/2)">
+                <line number="113" hits="6" branch="false"/>
+                <line number="120" hits="6" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
                 <line number="121" hits="1" branch="false"/>
-                <line number="123" hits="4" branch="false"/>
+                <line number="123" hits="6" branch="false"/>
               </lines>
             </method>
             <method name="std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; nav2_util::get_plugin_type_param&lt;std::shared_ptr&lt;rclcpp::Node&gt; &gt;" signature="(std::shared_ptr&lt;rclcpp::Node&gt;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)" line-rate="0.6363636363636364" branch-rate="0.2465753424657534" complexity="0.0">
               <lines>
-                <line number="135" hits="4" branch="true" condition-coverage="50% (1/2)">
+                <line number="135" hits="6" branch="true" condition-coverage="50% (1/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="50%"/>
                   </conditions>
                 </line>
-                <line number="139" hits="8" branch="true" condition-coverage="62% (5/8)">
+                <line number="139" hits="12" branch="true" condition-coverage="62% (5/8)">
                   <conditions>
                     <condition number="0" type="jump" coverage="62%"/>
                   </conditions>
                 </line>
-                <line number="140" hits="4" branch="true" condition-coverage="100% (1/1)">
+                <line number="140" hits="6" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="142" hits="4" branch="true" condition-coverage="100% (4/4)">
+                <line number="142" hits="6" branch="true" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -78000,79 +78000,79 @@
                   </conditions>
                 </line>
                 <line number="149" hits="0" branch="false"/>
-                <line number="152" hits="3" branch="false"/>
+                <line number="152" hits="5" branch="false"/>
                 <line number="153" hits="0" branch="false"/>
               </lines>
             </method>
             <method name="void nav2_util::copy_all_parameters&lt;std::shared_ptr&lt;rclcpp::Node&gt;, std::shared_ptr&lt;rclcpp::Node&gt; &gt;" signature="(std::shared_ptr&lt;rclcpp::Node&gt; const&amp;, std::shared_ptr&lt;rclcpp::Node&gt; const&amp;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="162" hits="1" branch="true" condition-coverage="100% (1/1)">
+                <line number="162" hits="2" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="165" hits="2" branch="true" condition-coverage="100% (2/2)">
+                <line number="165" hits="4" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="166" hits="1" branch="true" condition-coverage="100% (1/1)">
+                <line number="166" hits="2" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="167" hits="10" branch="true" condition-coverage="100% (2/2)">
+                <line number="167" hits="20" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="168" hits="9" branch="true" condition-coverage="100% (4/4)">
+                <line number="168" hits="18" branch="true" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="169" hits="3" branch="true" condition-coverage="100% (4/4)">
+                <line number="169" hits="6" branch="true" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="172" hits="1" branch="false"/>
+                <line number="172" hits="2" branch="false"/>
               </lines>
             </method>
           </methods>
           <lines>
-            <line number="92" hits="4" branch="false"/>
-            <line number="99" hits="4" branch="true" condition-coverage="100% (2/2)">
+            <line number="92" hits="8" branch="false"/>
+            <line number="99" hits="8" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="100" hits="2" branch="false"/>
-            <line number="102" hits="4" branch="false"/>
-            <line number="113" hits="4" branch="false"/>
-            <line number="120" hits="4" branch="true" condition-coverage="100% (2/2)">
+            <line number="100" hits="4" branch="false"/>
+            <line number="102" hits="8" branch="false"/>
+            <line number="113" hits="6" branch="false"/>
+            <line number="120" hits="6" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
             <line number="121" hits="1" branch="false"/>
-            <line number="123" hits="4" branch="false"/>
-            <line number="135" hits="4" branch="true" condition-coverage="50% (1/2)">
+            <line number="123" hits="6" branch="false"/>
+            <line number="135" hits="6" branch="true" condition-coverage="50% (1/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="50%"/>
               </conditions>
             </line>
-            <line number="139" hits="8" branch="true" condition-coverage="62% (5/8)">
+            <line number="139" hits="12" branch="true" condition-coverage="62% (5/8)">
               <conditions>
                 <condition number="0" type="jump" coverage="62%"/>
               </conditions>
             </line>
-            <line number="140" hits="4" branch="true" condition-coverage="100% (1/1)">
+            <line number="140" hits="6" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="142" hits="4" branch="true" condition-coverage="100% (4/4)">
+            <line number="142" hits="6" branch="true" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -78094,39 +78094,39 @@
               </conditions>
             </line>
             <line number="149" hits="0" branch="false"/>
-            <line number="152" hits="3" branch="false"/>
+            <line number="152" hits="5" branch="false"/>
             <line number="153" hits="0" branch="false"/>
-            <line number="162" hits="1" branch="true" condition-coverage="100% (1/1)">
+            <line number="162" hits="2" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="165" hits="2" branch="true" condition-coverage="100% (2/2)">
+            <line number="165" hits="4" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="166" hits="1" branch="true" condition-coverage="100% (1/1)">
+            <line number="166" hits="2" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="167" hits="10" branch="true" condition-coverage="100% (2/2)">
+            <line number="167" hits="20" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="168" hits="9" branch="true" condition-coverage="100% (4/4)">
+            <line number="168" hits="18" branch="true" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="169" hits="3" branch="true" condition-coverage="100% (4/4)">
+            <line number="169" hits="6" branch="true" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="172" hits="1" branch="false"/>
+            <line number="172" hits="2" branch="false"/>
           </lines>
         </class>
         <class name="odometry_utils_hpp" filename="src/navigation2/nav2_util/include/nav2_util/odometry_utils.hpp" line-rate="1.0" branch-rate="1.0" complexity="0.0">
@@ -82039,38 +82039,38 @@
           <methods>
             <method name="nav2_util::sanitize_node_name" signature="(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="30" hits="18" branch="false"/>
-                <line number="32" hits="18" branch="false"/>
-                <line number="35" hits="18" branch="false"/>
-                <line number="37" hits="248" branch="true" condition-coverage="100% (2/2)">
+                <line number="30" hits="24" branch="false"/>
+                <line number="32" hits="24" branch="false"/>
+                <line number="35" hits="24" branch="false"/>
+                <line number="37" hits="270" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="38" hits="18" branch="false"/>
-                <line number="39" hits="18" branch="false"/>
+                <line number="38" hits="24" branch="false"/>
+                <line number="39" hits="24" branch="false"/>
               </lines>
             </method>
             <method name="nav2_util::add_namespaces" signature="(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)" line-rate="1.0" branch-rate="0.875" complexity="0.0">
               <lines>
-                <line number="42" hits="23" branch="false"/>
-                <line number="44" hits="23" branch="true" condition-coverage="75% (3/4)">
+                <line number="42" hits="27" branch="false"/>
+                <line number="44" hits="27" branch="true" condition-coverage="75% (3/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="75%"/>
                   </conditions>
                 </line>
-                <line number="45" hits="21" branch="true" condition-coverage="100% (2/2)">
+                <line number="45" hits="23" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
                 <line number="46" hits="19" branch="false"/>
-                <line number="48" hits="4" branch="true" condition-coverage="100% (1/1)">
+                <line number="48" hits="8" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="52" hits="4" branch="true" condition-coverage="100% (1/1)">
+                <line number="52" hits="8" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -82079,44 +82079,44 @@
             </method>
             <method name="nav2_util::time_to_string[abi:cxx11]" signature="(unsigned long)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="55" hits="26" branch="false"/>
-                <line number="57" hits="26" branch="false"/>
-                <line number="58" hits="26" branch="false"/>
-                <line number="59" hits="26" branch="true" condition-coverage="100% (1/1)">
+                <line number="55" hits="40" branch="false"/>
+                <line number="57" hits="40" branch="false"/>
+                <line number="58" hits="40" branch="false"/>
+                <line number="59" hits="40" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="60" hits="26" branch="true" condition-coverage="100% (1/1)">
+                <line number="60" hits="40" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="61" hits="26" branch="true" condition-coverage="100% (2/2)">
+                <line number="61" hits="40" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="63" hits="24" branch="false"/>
-                <line number="66" hits="24" branch="true" condition-coverage="100% (1/1)">
+                <line number="63" hits="36" branch="false"/>
+                <line number="66" hits="36" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="69" hits="2" branch="false"/>
-                <line number="70" hits="2" branch="true" condition-coverage="100% (1/1)">
+                <line number="69" hits="4" branch="false"/>
+                <line number="70" hits="4" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="74" hits="26" branch="false"/>
-                <line number="75" hits="26" branch="false"/>
+                <line number="74" hits="40" branch="false"/>
+                <line number="75" hits="40" branch="false"/>
               </lines>
             </method>
             <method name="nav2_util::generate_internal_node_name" signature="(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="77" hits="14" branch="false"/>
-                <line number="79" hits="28" branch="true" condition-coverage="100% (3/3)">
+                <line number="77" hits="16" branch="false"/>
+                <line number="79" hits="32" branch="true" condition-coverage="100% (3/3)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
@@ -82153,72 +82153,72 @@
             </method>
           </methods>
           <lines>
-            <line number="30" hits="18" branch="false"/>
-            <line number="32" hits="18" branch="false"/>
-            <line number="35" hits="18" branch="false"/>
-            <line number="37" hits="248" branch="true" condition-coverage="100% (2/2)">
+            <line number="30" hits="24" branch="false"/>
+            <line number="32" hits="24" branch="false"/>
+            <line number="35" hits="24" branch="false"/>
+            <line number="37" hits="270" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="38" hits="18" branch="false"/>
-            <line number="39" hits="18" branch="false"/>
-            <line number="42" hits="23" branch="false"/>
-            <line number="44" hits="23" branch="true" condition-coverage="75% (3/4)">
+            <line number="38" hits="24" branch="false"/>
+            <line number="39" hits="24" branch="false"/>
+            <line number="42" hits="27" branch="false"/>
+            <line number="44" hits="27" branch="true" condition-coverage="75% (3/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="75%"/>
               </conditions>
             </line>
-            <line number="45" hits="21" branch="true" condition-coverage="100% (2/2)">
+            <line number="45" hits="23" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
             <line number="46" hits="19" branch="false"/>
-            <line number="48" hits="4" branch="true" condition-coverage="100% (1/1)">
+            <line number="48" hits="8" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="52" hits="4" branch="true" condition-coverage="100% (1/1)">
+            <line number="52" hits="8" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="55" hits="26" branch="false"/>
-            <line number="57" hits="26" branch="false"/>
-            <line number="58" hits="26" branch="false"/>
-            <line number="59" hits="26" branch="true" condition-coverage="100% (1/1)">
+            <line number="55" hits="40" branch="false"/>
+            <line number="57" hits="40" branch="false"/>
+            <line number="58" hits="40" branch="false"/>
+            <line number="59" hits="40" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="60" hits="26" branch="true" condition-coverage="100% (1/1)">
+            <line number="60" hits="40" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="61" hits="26" branch="true" condition-coverage="100% (2/2)">
+            <line number="61" hits="40" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="63" hits="24" branch="false"/>
-            <line number="66" hits="24" branch="true" condition-coverage="100% (1/1)">
+            <line number="63" hits="36" branch="false"/>
+            <line number="66" hits="36" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="69" hits="2" branch="false"/>
-            <line number="70" hits="2" branch="true" condition-coverage="100% (1/1)">
+            <line number="69" hits="4" branch="false"/>
+            <line number="70" hits="4" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="74" hits="26" branch="false"/>
-            <line number="75" hits="26" branch="false"/>
-            <line number="77" hits="14" branch="false"/>
-            <line number="79" hits="28" branch="true" condition-coverage="100% (3/3)">
+            <line number="74" hits="40" branch="false"/>
+            <line number="75" hits="40" branch="false"/>
+            <line number="77" hits="16" branch="false"/>
+            <line number="79" hits="32" branch="true" condition-coverage="100% (3/3)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
@@ -82329,78 +82329,78 @@
             </method>
             <method name="nav2_util::OdomSmoother::odomCallback" signature="(std::shared_ptr&lt;nav_msgs::msg::Odometry_&lt;std::allocator&lt;void&gt; &gt; &gt;)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="66" hits="59980" branch="false"/>
-                <line number="68" hits="59980" branch="false"/>
-                <line number="71" hits="59980" branch="true" condition-coverage="100% (2/2)">
+                <line number="66" hits="62139" branch="false"/>
+                <line number="68" hits="62139" branch="false"/>
+                <line number="71" hits="62139" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="73" hits="59977" branch="true" condition-coverage="100% (1/1)">
+                <line number="73" hits="62136" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="76" hits="59977" branch="true" condition-coverage="100% (1/1)">
+                <line number="76" hits="62136" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="79" hits="115914" branch="true" condition-coverage="100% (4/4)">
+                <line number="79" hits="120090" branch="true" condition-coverage="100% (4/4)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="80" hits="55939" branch="false"/>
-                <line number="81" hits="55939" branch="false"/>
-                <line number="82" hits="55939" branch="false"/>
-                <line number="83" hits="55939" branch="false"/>
-                <line number="84" hits="55939" branch="false"/>
-                <line number="85" hits="55939" branch="false"/>
-                <line number="86" hits="55939" branch="false"/>
-                <line number="87" hits="55939" branch="false"/>
-                <line number="89" hits="55939" branch="true" condition-coverage="100% (2/2)">
+                <line number="80" hits="57956" branch="false"/>
+                <line number="81" hits="57956" branch="false"/>
+                <line number="82" hits="57956" branch="false"/>
+                <line number="83" hits="57956" branch="false"/>
+                <line number="84" hits="57956" branch="false"/>
+                <line number="85" hits="57956" branch="false"/>
+                <line number="86" hits="57956" branch="false"/>
+                <line number="87" hits="57956" branch="false"/>
+                <line number="89" hits="57956" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="94" hits="55937" branch="true" condition-coverage="100% (2/2)">
+                <line number="94" hits="57954" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="96" hits="59977" branch="false"/>
-                <line number="98" hits="59980" branch="true" condition-coverage="100% (1/1)">
+                <line number="96" hits="62136" branch="false"/>
+                <line number="98" hits="62139" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="99" hits="59980" branch="true" condition-coverage="100% (1/1)">
+                <line number="99" hits="62139" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="100" hits="59980" branch="false"/>
+                <line number="100" hits="62139" branch="false"/>
               </lines>
             </method>
             <method name="nav2_util::OdomSmoother::updateState" signature="()" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="102" hits="59980" branch="false"/>
-                <line number="104" hits="59980" branch="false"/>
-                <line number="105" hits="59980" branch="false"/>
-                <line number="106" hits="59980" branch="false"/>
-                <line number="107" hits="59980" branch="false"/>
-                <line number="108" hits="59980" branch="false"/>
-                <line number="109" hits="59980" branch="false"/>
-                <line number="110" hits="59980" branch="false"/>
-                <line number="112" hits="59980" branch="false"/>
-                <line number="113" hits="59980" branch="false"/>
-                <line number="114" hits="59980" branch="false"/>
-                <line number="115" hits="59980" branch="false"/>
-                <line number="116" hits="59980" branch="false"/>
-                <line number="117" hits="59980" branch="false"/>
-                <line number="118" hits="59980" branch="false"/>
-                <line number="119" hits="59980" branch="false"/>
+                <line number="102" hits="62139" branch="false"/>
+                <line number="104" hits="62139" branch="false"/>
+                <line number="105" hits="62139" branch="false"/>
+                <line number="106" hits="62139" branch="false"/>
+                <line number="107" hits="62139" branch="false"/>
+                <line number="108" hits="62139" branch="false"/>
+                <line number="109" hits="62139" branch="false"/>
+                <line number="110" hits="62139" branch="false"/>
+                <line number="112" hits="62139" branch="false"/>
+                <line number="113" hits="62139" branch="false"/>
+                <line number="114" hits="62139" branch="false"/>
+                <line number="115" hits="62139" branch="false"/>
+                <line number="116" hits="62139" branch="false"/>
+                <line number="117" hits="62139" branch="false"/>
+                <line number="118" hits="62139" branch="false"/>
+                <line number="119" hits="62139" branch="false"/>
               </lines>
             </method>
           </methods>
@@ -82473,108 +82473,108 @@
               </conditions>
             </line>
             <line number="64" hits="5" branch="false"/>
-            <line number="66" hits="59980" branch="false"/>
-            <line number="68" hits="59980" branch="false"/>
-            <line number="71" hits="59980" branch="true" condition-coverage="100% (2/2)">
+            <line number="66" hits="62139" branch="false"/>
+            <line number="68" hits="62139" branch="false"/>
+            <line number="71" hits="62139" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="73" hits="59977" branch="true" condition-coverage="100% (1/1)">
+            <line number="73" hits="62136" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="76" hits="59977" branch="true" condition-coverage="100% (1/1)">
+            <line number="76" hits="62136" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="79" hits="115914" branch="true" condition-coverage="100% (4/4)">
+            <line number="79" hits="120090" branch="true" condition-coverage="100% (4/4)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="80" hits="55939" branch="false"/>
-            <line number="81" hits="55939" branch="false"/>
-            <line number="82" hits="55939" branch="false"/>
-            <line number="83" hits="55939" branch="false"/>
-            <line number="84" hits="55939" branch="false"/>
-            <line number="85" hits="55939" branch="false"/>
-            <line number="86" hits="55939" branch="false"/>
-            <line number="87" hits="55939" branch="false"/>
-            <line number="89" hits="55939" branch="true" condition-coverage="100% (2/2)">
+            <line number="80" hits="57956" branch="false"/>
+            <line number="81" hits="57956" branch="false"/>
+            <line number="82" hits="57956" branch="false"/>
+            <line number="83" hits="57956" branch="false"/>
+            <line number="84" hits="57956" branch="false"/>
+            <line number="85" hits="57956" branch="false"/>
+            <line number="86" hits="57956" branch="false"/>
+            <line number="87" hits="57956" branch="false"/>
+            <line number="89" hits="57956" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="94" hits="55937" branch="true" condition-coverage="100% (2/2)">
+            <line number="94" hits="57954" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="96" hits="59977" branch="false"/>
-            <line number="98" hits="59980" branch="true" condition-coverage="100% (1/1)">
+            <line number="96" hits="62136" branch="false"/>
+            <line number="98" hits="62139" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="99" hits="59980" branch="true" condition-coverage="100% (1/1)">
+            <line number="99" hits="62139" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="100" hits="59980" branch="false"/>
-            <line number="102" hits="59980" branch="false"/>
-            <line number="104" hits="59980" branch="false"/>
-            <line number="105" hits="59980" branch="false"/>
-            <line number="106" hits="59980" branch="false"/>
-            <line number="107" hits="59980" branch="false"/>
-            <line number="108" hits="59980" branch="false"/>
-            <line number="109" hits="59980" branch="false"/>
-            <line number="110" hits="59980" branch="false"/>
-            <line number="112" hits="59980" branch="false"/>
-            <line number="113" hits="59980" branch="false"/>
-            <line number="114" hits="59980" branch="false"/>
-            <line number="115" hits="59980" branch="false"/>
-            <line number="116" hits="59980" branch="false"/>
-            <line number="117" hits="59980" branch="false"/>
-            <line number="118" hits="59980" branch="false"/>
-            <line number="119" hits="59980" branch="false"/>
+            <line number="100" hits="62139" branch="false"/>
+            <line number="102" hits="62139" branch="false"/>
+            <line number="104" hits="62139" branch="false"/>
+            <line number="105" hits="62139" branch="false"/>
+            <line number="106" hits="62139" branch="false"/>
+            <line number="107" hits="62139" branch="false"/>
+            <line number="108" hits="62139" branch="false"/>
+            <line number="109" hits="62139" branch="false"/>
+            <line number="110" hits="62139" branch="false"/>
+            <line number="112" hits="62139" branch="false"/>
+            <line number="113" hits="62139" branch="false"/>
+            <line number="114" hits="62139" branch="false"/>
+            <line number="115" hits="62139" branch="false"/>
+            <line number="116" hits="62139" branch="false"/>
+            <line number="117" hits="62139" branch="false"/>
+            <line number="118" hits="62139" branch="false"/>
+            <line number="119" hits="62139" branch="false"/>
           </lines>
         </class>
         <class name="robot_utils_cpp" filename="src/navigation2/nav2_util/src/robot_utils.cpp" line-rate="0.39655172413793105" branch-rate="0.12643678160919541" complexity="0.0">
           <methods>
             <method name="nav2_util::getCurrentPose" signature="(geometry_msgs::msg::PoseStamped_&lt;std::allocator&lt;void&gt; &gt;&amp;, tf2_ros::Buffer&amp;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;, double, rclcpp::Time)" line-rate="1.0" branch-rate="1.0" complexity="0.0">
               <lines>
-                <line number="27" hits="232" branch="false"/>
-                <line number="33" hits="232" branch="false"/>
-                <line number="34" hits="232" branch="false"/>
-                <line number="35" hits="232" branch="false"/>
-                <line number="37" hits="232" branch="true" condition-coverage="100% (1/1)">
+                <line number="27" hits="209" branch="false"/>
+                <line number="33" hits="209" branch="false"/>
+                <line number="34" hits="209" branch="false"/>
+                <line number="35" hits="209" branch="false"/>
+                <line number="37" hits="209" branch="true" condition-coverage="100% (1/1)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="38" hits="232" branch="false"/>
+                <line number="38" hits="209" branch="false"/>
               </lines>
             </method>
             <method name="nav2_util::transformPoseInTargetFrame" signature="(geometry_msgs::msg::PoseStamped_&lt;std::allocator&lt;void&gt; &gt; const&amp;, geometry_msgs::msg::PoseStamped_&lt;std::allocator&lt;void&gt; &gt;&amp;, tf2_ros::Buffer&amp;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;, double)" line-rate="0.5294117647058824" branch-rate="0.09210526315789473" complexity="0.0">
               <lines>
-                <line number="41" hits="233" branch="false"/>
-                <line number="47" hits="233" branch="true" condition-coverage="83% (5/6)">
+                <line number="41" hits="210" branch="false"/>
+                <line number="47" hits="210" branch="true" condition-coverage="83% (5/6)">
                   <conditions>
                     <condition number="0" type="jump" coverage="83%"/>
                   </conditions>
                 </line>
-                <line number="49" hits="233" branch="false"/>
-                <line number="50" hits="233" branch="true" condition-coverage="100% (2/2)">
+                <line number="49" hits="210" branch="false"/>
+                <line number="50" hits="210" branch="true" condition-coverage="100% (2/2)">
                   <conditions>
                     <condition number="0" type="jump" coverage="100%"/>
                   </conditions>
                 </line>
-                <line number="52" hits="230" branch="false"/>
-                <line number="53" hits="230" branch="false"/>
+                <line number="52" hits="207" branch="false"/>
+                <line number="53" hits="207" branch="false"/>
                 <line number="54" hits="3" branch="true" condition-coverage="16% (1/6)">
                   <conditions>
                     <condition number="0" type="jump" coverage="16%"/>
@@ -82721,30 +82721,30 @@
             </method>
           </methods>
           <lines>
-            <line number="27" hits="232" branch="false"/>
-            <line number="33" hits="232" branch="false"/>
-            <line number="34" hits="232" branch="false"/>
-            <line number="35" hits="232" branch="false"/>
-            <line number="37" hits="232" branch="true" condition-coverage="100% (1/1)">
+            <line number="27" hits="209" branch="false"/>
+            <line number="33" hits="209" branch="false"/>
+            <line number="34" hits="209" branch="false"/>
+            <line number="35" hits="209" branch="false"/>
+            <line number="37" hits="209" branch="true" condition-coverage="100% (1/1)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="38" hits="232" branch="false"/>
-            <line number="41" hits="233" branch="false"/>
-            <line number="47" hits="233" branch="true" condition-coverage="83% (5/6)">
+            <line number="38" hits="209" branch="false"/>
+            <line number="41" hits="210" branch="false"/>
+            <line number="47" hits="210" branch="true" condition-coverage="83% (5/6)">
               <conditions>
                 <condition number="0" type="jump" coverage="83%"/>
               </conditions>
             </line>
-            <line number="49" hits="233" branch="false"/>
-            <line number="50" hits="233" branch="true" condition-coverage="100% (2/2)">
+            <line number="49" hits="210" branch="false"/>
+            <line number="50" hits="210" branch="true" condition-coverage="100% (2/2)">
               <conditions>
                 <condition number="0" type="jump" coverage="100%"/>
               </conditions>
             </line>
-            <line number="52" hits="230" branch="false"/>
-            <line number="53" hits="230" branch="false"/>
+            <line number="52" hits="207" branch="false"/>
+            <line number="53" hits="207" branch="false"/>
             <line number="54" hits="3" branch="true" condition-coverage="16% (1/6)">
               <conditions>
                 <condition number="0" type="jump" coverage="16%"/>

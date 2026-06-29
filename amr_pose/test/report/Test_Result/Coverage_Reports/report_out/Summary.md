@@ -2,17 +2,17 @@
 
 |||
 |:---|:---|
-| Generated on: | 06/10/2026 - 08:04:19 |
-| Coverage date: | 06/10/2026 - 08:02:45 |
+| Generated on: | 06/29/2026 - 02:42:29 |
+| Coverage date: | 06/29/2026 - 02:40:57 |
 | Parser: | MultiReport (2x Cobertura) |
 | Assemblies: | 46 |
 | Classes: | 219 |
 | Files: | 219 |
-| **Line coverage:** | 56.9% (5523 of 9702) |
+| **Line coverage:** | 56.7% (5523 of 9724) |
 | Covered lines: | 5523 |
-| Uncovered lines: | 4179 |
-| Coverable lines: | 9702 |
-| Total lines: | 35658 |
+| Uncovered lines: | 4201 |
+| Coverable lines: | 9724 |
+| Total lines: | 35688 |
 | **Branch coverage:** | 30.6% (6729 of 21950) |
 | Covered branches: | 6729 |
 | Total branches: | 21950 |
@@ -26,10 +26,10 @@ No risk hotspots found.
 
 | **Name** | **Covered** | **Uncovered** | **Coverable** | **Total** | **Line coverage** | **Covered** | **Total** | **Branch coverage** |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **.** | **0** | **94** | **94** | **163** | **0%** | **0** | **0** | **** |
+| **.** | **0** | **116** | **116** | **193** | **0%** | **0** | **0** | **** |
 | __init__.py | 0 | 0 | 0 | 0 |  | 0 | 0 |  |
 | initial_pose_publisher.py | 0 | 55 | 55 | 87 | 0% | 0 | 0 |  |
-| odom2baselink.py | 0 | 39 | 39 | 76 | 0% | 0 | 0 |  |
+| odom2baselink.py | 0 | 61 | 61 | 106 | 0% | 0 | 0 |  |
 | **src.navigation2.nav2_behavior_tree.include.nav2_behavior_tree** | **247** | **66** | **313** | **1151** | **78.9%** | **296** | **848** | **34.9%** |
 | behavior_tree_engine_hpp | 0 | 1 | 1 | 101 | 0% | 0 | 0 |  |
 | bt_action_node_hpp | 110 | 44 | 154 | 484 | 71.4% | 133 | 418 | 31.8% |
