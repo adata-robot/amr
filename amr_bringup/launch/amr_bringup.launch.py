@@ -192,23 +192,14 @@ def _launch_setup(context, *args, **kwargs):
                 'use_sim_time': use_sim_time,
             }.items(),
         ),
-        # IncludeLaunchDescription(
-        #     PythonLaunchDescriptionSource(
-        #         str(Path(system_control_share) / 'launch' / 'system_controller.launch.py')
-        #     ),
-        #     launch_arguments={
-        #         'map_path': str(config_root / 'maps'),
-        #         'use_sim_time': use_sim_time,
-        #     }.items(),
-        # ),
-        # IncludeLaunchDescription(
-        #     PythonLaunchDescriptionSource(
-        #         str(Path(system_control_share) / 'launch' / 'api_controller.launch.py')
-        #     ),
-        #     launch_arguments={
-        #         'use_sim_time': use_sim_time,
-        #     }.items(),
-        # ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(system_control_share) / 'launch' / 'api_controller.launch.py')
+            ),
+            launch_arguments={
+                'use_sim_time': use_sim_time,
+            }.items(),
+        ),
     ])
 
     if not enable_mode_manager:
