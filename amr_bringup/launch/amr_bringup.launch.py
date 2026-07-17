@@ -76,7 +76,9 @@ def _launch_setup(context, *args, **kwargs):
     if enable_mode_manager:
         should_launch_nav2 = True
         should_launch_slam = False
-        nav2_autostart = 'true'
+        # The mode manager owns lifecycle transitions when enabled.  Disable
+        # Nav2 autostart to avoid concurrent RESUME/STARTUP requests.
+        nav2_autostart = 'false'
     else:
         should_launch_nav2 = operation_mode == 'navigation'
         should_launch_slam = operation_mode == 'mapping'
@@ -190,6 +192,14 @@ def _launch_setup(context, *args, **kwargs):
                 'use_sim_time': use_sim_time,
             }.items(),
         ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(system_control_share) / 'launch' / 'api_controller.launch.py')
+            ),
+            launch_arguments={
+                'use_sim_time': use_sim_time,
+            }.items(),
+        ),
     ])
 
     if not enable_mode_manager:
@@ -219,6 +229,8 @@ def _launch_setup(context, *args, **kwargs):
                     'map': str(config_paths['map_file']),
                     'keepout_mask': str(config_paths['keepout_mask']),
                     'autostart': nav2_autostart,
+                    'use_composition': LaunchConfiguration('use_composition'),
+                    'use_respawn': LaunchConfiguration('use_respawn'),
                 }.items(),
             )
         )
@@ -252,15 +264,20 @@ def _launch_setup(context, *args, **kwargs):
                     'initial_mode': initial_mode,
                     'apply_initial_mode': True,
                     'startup_delay_sec': mode_manager_startup_delay,
-                    'service_timeout_sec': 15.0,
+                    # Keepout startup can take longer than 15 seconds while
+                    # both RealSense devices are initializing. The lifecycle
+                    # service remains busy until all managed nodes are active.
+                    'service_timeout_sec': 30.0,
+                    'nav_manager_wait_timeout_sec': 45.0,
+                    'keepout_manager_active_service':
+                        '/lifecycle_manager_keepout_zone/is_active',
+                    'keepout_manager_manage_service':
+                        '/lifecycle_manager_keepout_zone/manage_nodes',
+                    'nav_ready_timeout_sec': 90.0,
                     'pause_confirm_timeout_sec': 15.0,
                     'nav_manager_services': [
                         '/lifecycle_manager_localization/manage_nodes',
                         '/lifecycle_manager_navigation/manage_nodes',
-                        '/lifecycle_manager_keepout_zone/manage_nodes',
-                    ],
-                    'optional_nav_manager_services': [
-                        '/lifecycle_manager_keepout_zone/manage_nodes',
                     ],
                     'set_mode_service': '/amr_mode/set_mode',
                     'get_mode_service': '/amr_mode/get_mode',
@@ -312,8 +329,18 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'mode_manager_startup_delay',
-            default_value='5.0',
+            default_value='2.0',
             description='Seconds to wait before mode manager applies initial mode',
+        ),
+        DeclareLaunchArgument(
+            'use_composition',
+            default_value='false',
+            description='Run Nav2 nodes in one composable container when true',
+        ),
+        DeclareLaunchArgument(
+            'use_respawn',
+            default_value='true',
+            description='Respawn individual Nav2 processes when they exit',
         ),
         DeclareLaunchArgument(
             'config_root',

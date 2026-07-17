@@ -2,7 +2,13 @@ import os
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    IncludeLaunchDescription,
+    LogInfo,
+    OpaqueFunction,
+    TimerAction,
+)
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
@@ -59,6 +65,18 @@ def generate_launch_description():
         default_value='true'
     )
 
+    use_composition_arg = DeclareLaunchArgument(
+        'use_composition',
+        default_value='false',
+        description='Run Nav2 nodes in one composable container when true'
+    )
+
+    use_respawn_arg = DeclareLaunchArgument(
+        'use_respawn',
+        default_value='true',
+        description='Respawn individual Nav2 processes when they exit'
+    )
+
     # --- Nav2 bringup ---
     nav2_bringup_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -66,12 +84,37 @@ def generate_launch_description():
         ),
         launch_arguments={
             'use_sim_time': LaunchConfiguration('use_sim_time'),
+            # nav2_bringup uses PythonExpression(['not ', slam]); use the
+            # Python spelling here so it does not evaluate `not false`.
+            'slam': 'False',
             'map': LaunchConfiguration('map'),
             'params_file': LaunchConfiguration('params_file'),
             'autostart': LaunchConfiguration('autostart'),
             'use_bond': LaunchConfiguration('use_bond'),
+            'use_composition': LaunchConfiguration('use_composition'),
+            'use_respawn': LaunchConfiguration('use_respawn'),
         }.items(),
     )
+
+    def start_nav2(context):
+        autostart = LaunchConfiguration('autostart').perform(context).strip().lower()
+        if autostart in ('0', 'false', 'no', 'off'):
+            # ModeManager owns lifecycle activation, so process startup can
+            # overlap with keepout startup without activating costmaps early.
+            return [
+                LogInfo(msg='[Boot] starting Nav2 bringup without fixed delay'),
+                nav2_bringup_launch,
+            ]
+
+        # Preserve the keepout-first ordering for standalone Nav2 bringup,
+        # where nav2_bringup autostarts its lifecycle nodes itself.
+        return [TimerAction(
+            period=5.0,
+            actions=[
+                LogInfo(msg='[Boot +5s] keepout phase complete; starting Nav2 bringup'),
+                nav2_bringup_launch,
+            ],
+        )]
 
     # --- keepout ---
     lifecycle_keepout = Node(
@@ -81,12 +124,18 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'use_sim_time': LaunchConfiguration('use_sim_time'),
-            'autostart': LaunchConfiguration('autostart'),
+            # ModeManager explicitly starts and retries this lifecycle manager
+            # before activating localization/navigation. This prevents the
+            # keepout manager's autostart race from leaving costmaps without
+            # a published filter mask.
+            'autostart': False,
             'node_names': [
                 'keepout_filter_mask_server',
                 'costmap_filter_info_server'
             ],
-            'bond_timeout': 2.0,
+            # Map loading can take several seconds before the lifecycle bond
+            # is created, especially on embedded hardware.
+            'bond_timeout': 30.0,
         }],
     )
 
@@ -147,11 +196,13 @@ def generate_launch_description():
     ld.add_action(use_rviz_arg)
     ld.add_action(autostart_arg)
     ld.add_action(use_bond_arg)
+    ld.add_action(use_composition_arg)
+    ld.add_action(use_respawn_arg)
 
     ld.add_action(lifecycle_keepout)
-    ld.add_action(nav2_bringup_launch)
     ld.add_action(keepout_mask_server)
     ld.add_action(costmap_filter_info_server)
+    ld.add_action(OpaqueFunction(function=start_nav2))
     #ld.add_action(rviz_node)
 
     return ld
