@@ -95,12 +95,12 @@
     <child link="laser" />
   </joint>
   <joint name="front_laser_joint" type="fixed">
-    <origin xyz="${base_to_front_laser_offset_x} ${base_to_front_laser_offset_y} ${base_to_front_laser_offset_z}" rpy="{PI} 0 ${0.75 * PI}" />
+    <origin xyz="${base_to_front_laser_offset_x} ${base_to_front_laser_offset_y} ${base_to_front_laser_offset_z}" rpy="${PI} 0 ${0.75 * PI}" />
     <parent link="base_link" />
     <child link="front_laser" />
   </joint>
   <joint name="rear_laser_joint" type="fixed">
-    <origin xyz="${base_to_rear_laser_offset_x} ${base_to_rear_laser_offset_y} ${base_to_rear_laser_offset_z}" rpy="{PI} 0 ${-0.25 * PI}" />
+    <origin xyz="${base_to_rear_laser_offset_x} ${base_to_rear_laser_offset_y} ${base_to_rear_laser_offset_z}" rpy="${PI} 0 ${-0.25 * PI}" />
     <parent link="base_link" />
     <child link="rear_laser" />
   </joint>

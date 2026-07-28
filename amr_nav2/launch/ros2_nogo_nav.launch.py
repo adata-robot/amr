@@ -31,7 +31,7 @@ def generate_launch_description():
 
     config_root_arg = DeclareLaunchArgument(
         'config_root',
-        default_value='/home/adata/ros2_amr50/service/config/AMR50',
+        default_value='/home/adata/ros2_amr/service/config',
         description='External config root path'
     )
 

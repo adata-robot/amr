@@ -5,7 +5,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction, TimerAction
 from launch.launch_description_sources import AnyLaunchDescriptionSource, PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import LifecycleNode, Node
 
 
 def _find_repo_root(start: Path) -> Path:
@@ -16,11 +16,11 @@ def _find_repo_root(start: Path) -> Path:
 
 
 def _find_slam_launch(repo_root: Path) -> Path:
-    src_launch = repo_root / 'ros2_ws' / 'src' / 'slam_toolbox' / 'launch' / 'slam.launch.py'
+    src_launch = repo_root / 'ros2_ws' / 'src' / 'slam_toolbox' / 'launch' / 'online_async_launch.py'
     if src_launch.exists():
         return src_launch
     slam_toolbox_share = get_package_share_directory('slam_toolbox')
-    return Path(slam_toolbox_share) / 'launch' / 'slam.launch.py'
+    return Path(slam_toolbox_share) / 'launch' / 'online_async_launch.py'
 
 
 def _launch_setup(context, *args, **kwargs):
@@ -29,11 +29,15 @@ def _launch_setup(context, *args, **kwargs):
     enable_mode_manager = LaunchConfiguration('enable_mode_manager').perform(context).strip().lower() in (
         '1', 'true', 'yes', 'on'
     )
+    launch_mode_manager = LaunchConfiguration('launch_mode_manager').perform(context).strip().lower() in (
+        '1', 'true', 'yes', 'on'
+    )
     initial_mode = LaunchConfiguration('initial_mode')
     mode_manager_startup_delay = LaunchConfiguration('mode_manager_startup_delay')
     use_sim_time = LaunchConfiguration('use_sim_time')
     use_sim_time_value = LaunchConfiguration('use_sim_time').perform(context)
     config_root = Path(LaunchConfiguration('config_root').perform(context)).resolve()
+    repo_root = _find_repo_root(Path(__file__).resolve())
 
     if operation_mode not in ('navigation', 'mapping'):
         raise RuntimeError(
@@ -49,17 +53,26 @@ def _launch_setup(context, *args, **kwargs):
         'merger_config': config_root / 'lidar' / 'merger.yaml',
         'lidar_config': config_root / 'lidar' / 'lidar.yaml',
         'nav2_params': config_root / 'nav2' / 'nav2_params.yaml',
-        'map_file': config_root / 'maps' / 'lab.yaml',
-        'keepout_mask': config_root / 'maps' / 'nogo_lab.yaml',
+        'slam_params': config_root / 'slam' / 'slam_params.yaml',
+        'map_file': config_root / 'maps' / 'default.yaml',
+        'keepout_mask': config_root / 'maps' / 'default_nogo.yaml',
         'realsense_config': config_root / 'camera' / 'rs_camera.yaml',
         'dock_bundle_config': config_root / 'camera' / 'dock_bundle.yaml',
     }
 
-    missing = [str(path) for path in config_paths.values() if not path.exists()]
+    slam_params_path = config_paths['slam_params']
+    if not slam_params_path.exists():
+        slam_params_path = repo_root / 'ros2_ws' / 'src' / 'slam_toolbox' / 'config' / 'mapper_params_online_async.yaml'
+
+    missing = [
+        str(path) for key, path in config_paths.items()
+        if key != 'slam_params' and not path.exists()
+    ]
     if missing:
         raise RuntimeError('External config missing files:\n' + '\n'.join(missing))
 
     amr_bringup_share = get_package_share_directory('amr_bringup')
+    amr_tools_share = get_package_share_directory('amr_tools')
     amr_robot_description_share = get_package_share_directory('amr_robot_description')
     ira_laser_tools_share = get_package_share_directory('ira_laser_tools')
     sllidar_share = get_package_share_directory('sllidar_ros2')
@@ -70,7 +83,6 @@ def _launch_setup(context, *args, **kwargs):
     apriltag_ros_share = get_package_share_directory('apriltag_ros')
     rosbridge_server_share = get_package_share_directory('rosbridge_server')
     system_control_share = get_package_share_directory('system_control_ros2')
-    repo_root = _find_repo_root(Path(__file__).resolve())
     slam_launch_path = _find_slam_launch(repo_root)
 
     if enable_mode_manager:
@@ -93,9 +105,45 @@ def _launch_setup(context, *args, **kwargs):
         LogInfo(msg=f"[AMR Config] teleop_config={config_paths['teleop_config']}"),
         LogInfo(msg=f'[AMR Config] slam_launch={slam_launch_path}'),
         LogInfo(msg=f'[AMR Config] enable_mode_manager={enable_mode_manager}'),
+        LogInfo(msg=f'[AMR Config] launch_mode_manager={launch_mode_manager}'),
     ]
 
     actions.extend([
+        # Keep the map saver independent from Nav2 navigation/localization
+        # lifecycle transitions. This keeps /map_saver/save_map available in
+        # mapping mode for SystemController.
+        Node(
+            package='nav2_map_server',
+            executable='map_saver_server',
+            name='map_saver',
+            output='screen',
+            parameters=[
+                str(config_paths['nav2_params']),
+                {
+                    'use_sim_time': use_sim_time,
+                    'save_map_timeout': 30.0,
+                    'free_thresh_default': 0.10,
+                    'occupied_thresh_default': 0.65,
+                    'map_subscribe_transient_local': True,
+                },
+            ],
+        ),
+        Node(
+            package='nav2_lifecycle_manager',
+            executable='lifecycle_manager',
+            name='lifecycle_manager_map_saver',
+            output='screen',
+            parameters=[{
+                'use_sim_time': use_sim_time,
+                'autostart': True,
+                'node_names': ['map_saver'],
+                # Bond formation competes with heavy DDS discovery at bringup
+                # (lidar, cameras, nav2, slam all start together). The default
+                # 4s timeout expires before map_saver's bond is discovered,
+                # aborting the bringup. Match lifecycle_manager_slam's 30s.
+                'bond_timeout': 30.0,
+            }],
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 str(Path(amr_robot_description_share) / 'launch' / 'display.launch.py')
@@ -115,6 +163,14 @@ def _launch_setup(context, *args, **kwargs):
                 'config_root': str(config_root),
                 'use_sim_time': use_sim_time,
                 'joy_params_file': str(config_paths['teleop_config']),
+            }.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(amr_tools_share) / 'launch' / 'velocity_priority.launch.py')
+            ),
+            launch_arguments={
+                'robot_model': robot_model,
             }.items(),
         ),
         IncludeLaunchDescription(
@@ -160,23 +216,31 @@ def _launch_setup(context, *args, **kwargs):
                 'use_sim_time': use_sim_time,
             }.items(),
         ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                str(Path(realsense2_camera_share) / 'launch' / 'rs_camera.launch.py')
-            ),
-            launch_arguments={
-                'config_root': str(config_root),
-                'config_file': str(config_paths['realsense_config']),
-            }.items(),
-        ),
-        IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                str(Path(apriltag_ros_share) / 'launch' / 'camera_36h11_bundle.launch.py')
-            ),
-            launch_arguments={
-                'config_root': str(config_root),
-                'tag_config_file': str(config_paths['dock_bundle_config']),
-            }.items(),
+        # These nodes initialize USB cameras and image-processing pipelines.
+        # Start them after lifecycle service discovery so they do not delay
+        # keepout/map_server/controller_server get_state services at boot.
+        TimerAction(
+            period=15.0,
+            actions=[
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        str(Path(realsense2_camera_share) / 'launch' / 'rs_camera.launch.py')
+                    ),
+                    launch_arguments={
+                        'config_root': str(config_root),
+                        'config_file': str(config_paths['realsense_config']),
+                    }.items(),
+                ),
+                IncludeLaunchDescription(
+                    PythonLaunchDescriptionSource(
+                        str(Path(apriltag_ros_share) / 'launch' / 'camera_36h11_bundle.launch.py')
+                    ),
+                    launch_arguments={
+                        'config_root': str(config_root),
+                        'tag_config_file': str(config_paths['dock_bundle_config']),
+                    }.items(),
+                ),
+            ],
         ),
         IncludeLaunchDescription(
             AnyLaunchDescriptionSource(
@@ -237,13 +301,49 @@ def _launch_setup(context, *args, **kwargs):
     else:
         actions.append(LogInfo(msg='[AMR Mode] mapping: Nav2/AMCL bringup is disabled'))
 
-    if should_launch_slam:
+    if enable_mode_manager:
+        actions.extend([
+            LifecycleNode(
+                package='slam_toolbox',
+                executable='async_slam_toolbox_node',
+                name='slam_toolbox',
+                namespace='',
+                output='screen',
+                parameters=[
+                    str(slam_params_path),
+                    {
+                        'use_lifecycle_manager': True,
+                        'use_sim_time': use_sim_time,
+                    },
+                ],
+                remappings=[
+                    ('/map', '/slam_map'),
+                    ('map', 'slam_map'),
+                ],
+            ),
+            Node(
+                package='nav2_lifecycle_manager',
+                executable='lifecycle_manager',
+                name='lifecycle_manager_slam',
+                output='screen',
+                parameters=[{
+                    'use_sim_time': use_sim_time,
+                    'autostart': False,
+                    'node_names': ['slam_toolbox'],
+                    'bond_timeout': 30.0,
+                }],
+            ),
+        ])
+        actions.append(LogInfo(msg='[AMR Mode] persistent SLAM LifecycleNode managed by lifecycle_manager_slam'))
+    elif should_launch_slam:
         actions.append(
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(str(slam_launch_path)),
                 launch_arguments={
-                    'config_root': str(config_root),
+                    'autostart': 'true',
+                    'use_lifecycle_manager': 'false',
                     'use_sim_time': use_sim_time,
+                    'slam_params_file': str(slam_params_path),
                 }.items(),
             )
         )
@@ -253,7 +353,7 @@ def _launch_setup(context, *args, **kwargs):
         else:
             actions.append(LogInfo(msg='[AMR Mode] navigation: SLAM toolbox bringup is disabled'))
 
-    if enable_mode_manager:
+    if enable_mode_manager and launch_mode_manager:
         actions.append(
             Node(
                 package='system_control_ros2',
@@ -275,6 +375,7 @@ def _launch_setup(context, *args, **kwargs):
                         '/lifecycle_manager_keepout_zone/manage_nodes',
                     'nav_ready_timeout_sec': 90.0,
                     'pause_confirm_timeout_sec': 15.0,
+                    'slam_map_wait_timeout_sec': 60.0,
                     'nav_manager_services': [
                         '/lifecycle_manager_localization/manage_nodes',
                         '/lifecycle_manager_navigation/manage_nodes',
@@ -284,15 +385,21 @@ def _launch_setup(context, *args, **kwargs):
                     'enable_rviz_mode_switch': True,
                     'rviz_navigation_config': str(config_paths['rviz_config']),
                     'rviz_mapping_config': str(config_paths['rviz_mapping_config']),
-                    'slam_launch_cmd': [
-                        'ros2',
-                        'launch',
-                        'slam_toolbox',
-                        'slam.launch.py',
-                        f'config_root:={str(config_root)}',
-                        f'use_sim_time:={use_sim_time_value}',
-                    ],
+                    'rviz_ready_timeout_sec': 30.0,
+                    'rviz_mode_display_service': '/rviz2/set_mode_display',
+                    # Start RViz after lifecycle readiness. OpenGL and RViz
+                    # subscriptions otherwise compete with DDS discovery.
+                    'rviz_start_early': False,
+                    'slam_manager_service':
+                        '/lifecycle_manager_slam/manage_nodes',
                 }],
+            )
+        )
+    elif enable_mode_manager:
+        actions.append(
+            LogInfo(
+                msg='[AMR Mode] mode_manager process launch disabled; '
+                    'start system_control_ros2 mode_manager.launch.py manually'
             )
         )
 
@@ -323,9 +430,14 @@ def generate_launch_description():
             description='Run both SLAM and Nav2 and switch with /amr_mode/set_mode service',
         ),
         DeclareLaunchArgument(
+            'launch_mode_manager',
+            default_value='true',
+            description='Launch ModeManager in this bringup; set false for standalone debugging',
+        ),
+        DeclareLaunchArgument(
             'initial_mode',
-            default_value='navigation',
-            description="Initial mode for mode manager: 'navigation' or 'mapping'",
+            default_value='nav',
+            description="Initial mode for mode manager: 'nav' or 'map'",
         ),
         DeclareLaunchArgument(
             'mode_manager_startup_delay',
@@ -344,7 +456,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'config_root',
-            default_value=str(repo_root / 'service' / 'config' / 'AMR50'),
+            default_value=str(repo_root / 'service' / 'config' ),
             description='External config root path',
         ),
         OpaqueFunction(function=_launch_setup),
