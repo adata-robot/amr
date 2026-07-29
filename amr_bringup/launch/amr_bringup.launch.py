@@ -38,16 +38,20 @@ def _launch_setup(context, *args, **kwargs):
     use_sim_time_value = LaunchConfiguration('use_sim_time').perform(context)
     config_root = Path(LaunchConfiguration('config_root').perform(context)).resolve()
     repo_root = _find_repo_root(Path(__file__).resolve())
+    lidar_normal = LaunchConfiguration('lidar_normal').perform(context).strip().lower() in (
+        '1', 'true', 'yes', 'on'
+    )
 
     if operation_mode not in ('navigation', 'mapping'):
         raise RuntimeError(
             f"Invalid operation_mode '{operation_mode}'. Use 'navigation' or 'mapping'."
         )
 
-    robot_description_model = f'{robot_model}_simplify'
+    variant_suffix = '' if lidar_normal else '_beta'
+    robot_description_model = f'{robot_model}{variant_suffix}_simplify'
 
     config_paths = {
-        'rviz_config': config_root / 'rviz' / f'{robot_description_model}.rviz',
+        'rviz_config': config_root / 'rviz' / 'default.rviz',
         'rviz_mapping_config': config_root / 'rviz' / 'mapping.rviz',
         'teleop_config': config_root / 'teleop' / 'f710-teleop-params.yaml',
         'merger_config': config_root / 'lidar' / 'merger.yaml',
@@ -98,6 +102,7 @@ def _launch_setup(context, *args, **kwargs):
 
     actions = [
         LogInfo(msg=f'[AMR Config] robot_model={robot_model}'),
+        LogInfo(msg=f'[AMR Config] lidar_normal={lidar_normal}'),
         LogInfo(msg=f'[AMR Config] operation_mode={operation_mode}'),
         LogInfo(msg=f'[AMR Config] config_root={config_root}'),
         LogInfo(msg=f"[AMR Config] nav2_params={config_paths['nav2_params']}"),
@@ -152,7 +157,7 @@ def _launch_setup(context, *args, **kwargs):
                 'config_root': str(config_root),
                 'robot_model': robot_description_model,
                 'use_sim_time': use_sim_time,
-                'rviz_config': f'{robot_description_model}.rviz',
+                'rviz_config': 'default.rviz',
             }.items(),
         ),
         IncludeLaunchDescription(
@@ -413,6 +418,14 @@ def generate_launch_description():
             'robot_model',
             default_value='AMR50',
             description='Base robot model name (e.g. AMR50, AMR100)',
+        ),
+        DeclareLaunchArgument(
+            'lidar_normal',
+            default_value='true',
+            description=(
+                'true: normal lidar mount (AMR50_simplify.urdf.xacro). '
+                'false: upside-down lidar mount (AMR50_beta_simplify.urdf.xacro).'
+            ),
         ),
         DeclareLaunchArgument(
             'use_sim_time',
