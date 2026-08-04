@@ -162,12 +162,22 @@ def _launch_setup(context, *args, **kwargs):
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                str(Path(amr_bringup_share) / 'launch' / 'teleop_joy.launch.py')
+                str(Path(amr_tools_share) / 'launch' / 'teleop_joy.launch.py')
             ),
             launch_arguments={
                 'config_root': str(config_root),
                 'use_sim_time': use_sim_time,
                 'joy_params_file': str(config_paths['teleop_config']),
+            }.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(amr_tools_share) / 'launch' / 'turn_signal.launch.py')
+            ),
+            launch_arguments={
+                'look_ahead_distance': 2.0,
+                'turn_threshold_deg': 10.0,
+                'hold_duration_sec': 2.0,
             }.items(),
         ),
         IncludeLaunchDescription(
