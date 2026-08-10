@@ -175,9 +175,9 @@ def _launch_setup(context, *args, **kwargs):
                 str(Path(amr_tools_share) / 'launch' / 'turn_signal.launch.py')
             ),
             launch_arguments={
-                'look_ahead_distance': 2.0,
-                'turn_threshold_deg': 10.0,
-                'hold_duration_sec': 2.0,
+                'look_ahead_distance': '2.0',
+                'turn_threshold_deg': '10.0',
+                'hold_duration_sec': '2.0',
             }.items(),
         ),
         IncludeLaunchDescription(
