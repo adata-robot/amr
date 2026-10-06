@@ -4,7 +4,7 @@ package_name = 'amr_bringup'
 
 setup(
     name=package_name,
-    version='0.0.1',
+    version='1.0.0',
     packages=[package_name],
     install_requires=['setuptools'],
     zip_safe=True,
