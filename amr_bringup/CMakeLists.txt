@@ -16,7 +16,7 @@ find_package(rosbridge_server REQUIRED)
 find_package(rviz2 REQUIRED)
 find_package(xacro REQUIRED)
 
-install(DIRECTORY config launch maps rviz worlds
+install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
 

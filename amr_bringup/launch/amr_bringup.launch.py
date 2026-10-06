@@ -23,24 +23,27 @@ def _find_slam_launch(repo_root: Path) -> Path:
     return Path(slam_toolbox_share) / 'launch' / 'online_async_launch.py'
 
 
+def _as_bool(value: str) -> bool:
+    return str(value).strip().lower() in ('1', 'true', 'yes', 'on')
+
+
 def _launch_setup(context, *args, **kwargs):
     robot_model = LaunchConfiguration('robot_model').perform(context)
     operation_mode = LaunchConfiguration('operation_mode').perform(context).strip().lower()
-    enable_mode_manager = LaunchConfiguration('enable_mode_manager').perform(context).strip().lower() in (
-        '1', 'true', 'yes', 'on'
-    )
-    launch_mode_manager = LaunchConfiguration('launch_mode_manager').perform(context).strip().lower() in (
-        '1', 'true', 'yes', 'on'
-    )
+    enable_mode_manager = _as_bool(LaunchConfiguration('enable_mode_manager').perform(context))
+    launch_mode_manager = _as_bool(LaunchConfiguration('launch_mode_manager').perform(context))
     initial_mode = LaunchConfiguration('initial_mode')
     mode_manager_startup_delay = LaunchConfiguration('mode_manager_startup_delay')
     use_sim_time = LaunchConfiguration('use_sim_time')
     use_sim_time_value = LaunchConfiguration('use_sim_time').perform(context)
     config_root = Path(LaunchConfiguration('config_root').perform(context)).resolve()
     repo_root = _find_repo_root(Path(__file__).resolve())
-    lidar_normal = LaunchConfiguration('lidar_normal').perform(context).strip().lower() in (
-        '1', 'true', 'yes', 'on'
-    )
+    lidar_normal = _as_bool(LaunchConfiguration('lidar_normal').perform(context))
+
+    enable_camera_avoidance = _as_bool(
+        LaunchConfiguration('enable_camera_avoidance').perform(context))
+    camera_avoidance_front = LaunchConfiguration('camera_avoidance_front')
+    camera_avoidance_rear = LaunchConfiguration('camera_avoidance_rear')
 
     if operation_mode not in ('navigation', 'mapping'):
         raise RuntimeError(
@@ -61,6 +64,7 @@ def _launch_setup(context, *args, **kwargs):
         'map_file': config_root / 'maps' / 'default.yaml',
         'keepout_mask': config_root / 'maps' / 'default_nogo.yaml',
         'realsense_config': config_root / 'camera' / 'rs_camera.yaml',
+        'camera_avoidance_config': config_root / 'camera' / 'camera_avoidance.yaml',
         'dock_bundle_config': config_root / 'camera' / 'dock_bundle.yaml',
     }
 
@@ -68,9 +72,13 @@ def _launch_setup(context, *args, **kwargs):
     if not slam_params_path.exists():
         slam_params_path = repo_root / 'ros2_ws' / 'src' / 'slam_toolbox' / 'config' / 'mapper_params_online_async.yaml'
 
+    skip_check = {'slam_params'}
+    if not enable_camera_avoidance:
+        skip_check.add('camera_avoidance_config')
+
     missing = [
         str(path) for key, path in config_paths.items()
-        if key != 'slam_params' and not path.exists()
+        if key not in skip_check and not path.exists()
     ]
     if missing:
         raise RuntimeError('External config missing files:\n' + '\n'.join(missing))
@@ -84,6 +92,7 @@ def _launch_setup(context, *args, **kwargs):
     amr_pose_share = get_package_share_directory('amr_pose')
     switch_map_share = get_package_share_directory('switch_map_ros2')
     realsense2_camera_share = get_package_share_directory('realsense2_camera')
+    camera_avoidance_share = get_package_share_directory('camera_avoidance')
     apriltag_ros_share = get_package_share_directory('apriltag_ros')
     rosbridge_server_share = get_package_share_directory('rosbridge_server')
     system_control_share = get_package_share_directory('system_control_ros2')
@@ -111,6 +120,7 @@ def _launch_setup(context, *args, **kwargs):
         LogInfo(msg=f'[AMR Config] slam_launch={slam_launch_path}'),
         LogInfo(msg=f'[AMR Config] enable_mode_manager={enable_mode_manager}'),
         LogInfo(msg=f'[AMR Config] launch_mode_manager={launch_mode_manager}'),
+        LogInfo(msg=f'[AMR Config] enable_camera_avoidance={enable_camera_avoidance}'),
     ]
 
     actions.extend([
@@ -162,12 +172,22 @@ def _launch_setup(context, *args, **kwargs):
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
-                str(Path(amr_bringup_share) / 'launch' / 'teleop_joy.launch.py')
+                str(Path(amr_tools_share) / 'launch' / 'teleop_joy.launch.py')
             ),
             launch_arguments={
                 'config_root': str(config_root),
                 'use_sim_time': use_sim_time,
                 'joy_params_file': str(config_paths['teleop_config']),
+            }.items(),
+        ),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(amr_tools_share) / 'launch' / 'turn_signal.launch.py')
+            ),
+            launch_arguments={
+                'look_ahead_distance': '2.0',
+                'turn_threshold_deg': '10.0',
+                'hold_duration_sec': '2.0',
             }.items(),
         ),
         IncludeLaunchDescription(
@@ -270,6 +290,33 @@ def _launch_setup(context, *args, **kwargs):
             }.items(),
         ),
     ])
+
+    # Camera obstacle avoidance: depth point cloud -> filtered PointCloud2 for
+    # the nav2 costmap VoxelLayer. Must start after the RealSense driver (15s)
+    # so that base_link -> camera optical frame TF is already available;
+    # otherwise project_cloud only logs TF lookup warnings.
+    # Runtime on/off is also available via /camera_avoidance_enable (Bool).
+    if enable_camera_avoidance:
+        actions.append(
+            TimerAction(
+                period=20.0,
+                actions=[
+                    IncludeLaunchDescription(
+                        PythonLaunchDescriptionSource(
+                            str(Path(camera_avoidance_share) / 'launch' / 'camera_avoidance.launch.py')
+                        ),
+                        launch_arguments={
+                            'params_file': str(config_paths['camera_avoidance_config']),
+                            'use_sim_time': use_sim_time,
+                            'enable_front': camera_avoidance_front,
+                            'enable_rear': camera_avoidance_rear,
+                        }.items(),
+                    ),
+                ],
+            )
+        )
+    else:
+        actions.append(LogInfo(msg='[AMR Config] camera_avoidance bringup is disabled'))
 
     if not enable_mode_manager:
         actions.append(
@@ -466,6 +513,24 @@ def generate_launch_description():
             'use_respawn',
             default_value='true',
             description='Respawn individual Nav2 processes when they exit',
+        ),
+        DeclareLaunchArgument(
+            'enable_camera_avoidance',
+            default_value='true',
+            description='Launch camera point cloud filtering for costmap obstacle avoidance',
+        ),
+        DeclareLaunchArgument(
+            'camera_avoidance_front',
+            default_value='true',
+            description='Enable front camera point cloud filtering',
+        ),
+        DeclareLaunchArgument(
+            'camera_avoidance_rear',
+            default_value='false',
+            description=(
+                'Enable rear camera point cloud filtering. '
+                'Requires pointcloud__neon_.enable: true on the rear camera.'
+            ),
         ),
         DeclareLaunchArgument(
             'config_root',
