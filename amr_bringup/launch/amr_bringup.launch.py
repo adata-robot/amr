@@ -289,6 +289,9 @@ def _launch_setup(context, *args, **kwargs):
             AnyLaunchDescriptionSource(
                 str(Path(rosbridge_server_share) / 'launch' / 'rosbridge_websocket_launch.xml')
             ),
+            launch_arguments={
+                'use_sim_time': use_sim_time,
+            }.items(),
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
