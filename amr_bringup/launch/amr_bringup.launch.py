@@ -36,6 +36,10 @@ def _launch_setup(context, *args, **kwargs):
     mode_manager_startup_delay = LaunchConfiguration('mode_manager_startup_delay')
     use_sim_time = LaunchConfiguration('use_sim_time')
     use_sim_time_value = LaunchConfiguration('use_sim_time').perform(context)
+    # use_sim_time 同時決定「模擬 / 實機」：true = Isaac Sim（沒有實體硬體，感測器由
+    # Isaac 發佈），false = 實機。config/startup.sh 用同一個參數決定 CCU 與 domain。
+    # 實機回放 bag 也是 use_sim_time=true，那時同樣不需要硬體驅動，兩者一致。
+    sim = _as_bool(use_sim_time_value)
     config_root = Path(LaunchConfiguration('config_root').perform(context)).resolve()
     repo_root = _find_repo_root(Path(__file__).resolve())
     lidar_normal = _as_bool(LaunchConfiguration('lidar_normal').perform(context))
@@ -71,6 +75,11 @@ def _launch_setup(context, *args, **kwargs):
     slam_params_path = config_paths['slam_params']
     if not slam_params_path.exists():
         slam_params_path = repo_root / 'ros2_ws' / 'src' / 'slam_toolbox' / 'config' / 'mapper_params_online_async.yaml'
+    # 模擬專用的 SLAM 覆蓋檔：只寫跟實機不同的參數，疊在 slam_params.yaml 之後。
+    sim_slam_overlay = config_root / 'sim' / 'slam_params.yaml'
+    slam_param_files = [str(slam_params_path)]
+    if sim and sim_slam_overlay.exists():
+        slam_param_files.append(str(sim_slam_overlay))
 
     skip_check = {'slam_params'}
     if not enable_camera_avoidance:
@@ -121,6 +130,8 @@ def _launch_setup(context, *args, **kwargs):
         LogInfo(msg=f'[AMR Config] enable_mode_manager={enable_mode_manager}'),
         LogInfo(msg=f'[AMR Config] launch_mode_manager={launch_mode_manager}'),
         LogInfo(msg=f'[AMR Config] enable_camera_avoidance={enable_camera_avoidance}'),
+        LogInfo(msg=f"[AMR Config] mode={'SIM (use_sim_time=true: no hardware drivers)' if sim else 'ROBOT'}"),
+        LogInfo(msg=f"[AMR Config] slam_params={', '.join(slam_param_files)}"),
     ]
 
     actions.extend([
@@ -196,6 +207,9 @@ def _launch_setup(context, *args, **kwargs):
             ),
             launch_arguments={
                 'robot_model': robot_model,
+                # 模擬沒有超音波陣列，/ultrasound_1..8 不會有人發，emergency_check 會把
+                # 所有方向都判成撞牆、/cmd_vel 一律歸零。只有實機開閘控。
+                'ultrasound_on': 'False' if sim else 'True',
             }.items(),
         ),
         IncludeLaunchDescription(
@@ -208,7 +222,9 @@ def _launch_setup(context, *args, **kwargs):
                 'use_sim_time': use_sim_time,
             }.items(),
         ),
-        IncludeLaunchDescription(
+        # 實體 RPLIDAR 驅動只在實機跑；模擬時 /front_scan_ori、/rear_scan_ori 由 Isaac
+        # （經 sim_tools 的 scan relay）發佈，frame 與本驅動一致。
+        *([] if sim else [IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 str(Path(sllidar_share) / 'launch' / 'amr_lidar.launch.py')
             ),
@@ -217,7 +233,7 @@ def _launch_setup(context, *args, **kwargs):
                 'lidar_config_file': str(config_paths['lidar_config']),
                 'use_sim_time': use_sim_time,
             }.items(),
-        ),
+        )]),
         TimerAction(
             period=3.0,
             actions=[
@@ -244,10 +260,12 @@ def _launch_setup(context, *args, **kwargs):
         # These nodes initialize USB cameras and image-processing pipelines.
         # Start them after lifecycle service discovery so they do not delay
         # keepout/map_server/controller_server get_state services at boot.
+        # RealSense 驅動只在實機跑（模擬的相機影像由 Isaac 發佈，topic 與 frame 相同）；
+        # AprilTag 偵測兩種模式都跑，dock_ros2 靠它的 dock_bundle TF。
         TimerAction(
             period=15.0,
             actions=[
-                IncludeLaunchDescription(
+                *([] if sim else [IncludeLaunchDescription(
                     PythonLaunchDescriptionSource(
                         str(Path(realsense2_camera_share) / 'launch' / 'rs_camera.launch.py')
                     ),
@@ -255,7 +273,7 @@ def _launch_setup(context, *args, **kwargs):
                         'config_root': str(config_root),
                         'config_file': str(config_paths['realsense_config']),
                     }.items(),
-                ),
+                )]),
                 IncludeLaunchDescription(
                     PythonLaunchDescriptionSource(
                         str(Path(apriltag_ros_share) / 'launch' / 'camera_36h11_bundle.launch.py')
@@ -362,7 +380,7 @@ def _launch_setup(context, *args, **kwargs):
                 namespace='',
                 output='screen',
                 parameters=[
-                    str(slam_params_path),
+                    *slam_param_files,
                     {
                         'use_lifecycle_manager': True,
                         'use_sim_time': use_sim_time,
