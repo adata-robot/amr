@@ -1,3 +1,73 @@
+## v1.1.0 — 2026-10-08
+
+| | |
+|---|---|
+| Upstream project | None — written in-house |
+| GitLab group | `robot_configs` |
+
+| Package | Version | Origin |
+|---|---|---|
+| `amr_bringup` | 1.1.0 | in-house |
+| `amr_nav2` | 1.1.0 | in-house |
+| `amr_robot_description` | 1.1.0 | in-house |
+
+`v1.1.0` lets one branch serve both the robot and Isaac Sim, replacing the
+separate `sim` branch that had the drivers commented out. `use_sim_time:=true`
+now also means "no physical hardware" (Isaac Sim, or bag replay, which needs no
+drivers either). The robot path (`use_sim_time:=false`, the default) is
+unchanged.
+
+Changes in this tag (all in `amr_bringup.launch.py`):
+
+- **Drivers only on the robot.** The sllidar and RealSense drivers start only
+  when `use_sim_time` is `false`. In simulation Isaac Sim publishes the same
+  scan and camera topics and frames.
+- **AprilTag in both modes.** `dock_ros2` relies on its `dock_bundle` TF, so
+  detection keeps running in simulation and docking can be tested there.
+- **No ultrasound gating in simulation.** `/ultrasound_1..8` never publish in
+  simulation and `velocity_priority` would otherwise zero every `/cmd_vel`.
+- **Simulation SLAM overlay.** In simulation, `config_root/sim/slam_params.yaml`
+  (if present) is layered on top of `slam_params.yaml` for the lifecycle SLAM
+  node.
+- **rosbridge on the simulation clock.** The rosbridge include was the only one
+  in the file with no launch arguments, so the bridge and rosapi ran on the
+  wall clock while every other node followed `/clock`. `use_sim_time` is now
+  passed through, the way the `system_control` includes beside it already do.
+- Bring every version to `1.1.0`.
+
+Notes:
+
+- Passing `use_sim_time` to rosbridge needs `rosbridge_suite_ros2` `v1.1.0`,
+  which declares that argument. The simulation overlay comes from config
+  `v1.1.0`.
+- `amr_bringup/setup.py` is still unused (see `v1.0.0`); its version is bumped
+  with the rest.
+
+`v1.1.0` 讓同一條分支同時服務實機與 Isaac Sim，取代原本把驅動註解掉的獨立 `sim`
+分支。`use_sim_time:=true` 現在同時代表「沒有實體硬體」（Isaac Sim，或同樣不需要
+驅動的 bag 重播）。實機路徑（`use_sim_time:=false`，預設值）行為不變。
+
+本 tag 包含的變更（皆在 `amr_bringup.launch.py`）：
+
+- **驅動只在實機啟動。** sllidar 與 RealSense 驅動只在 `use_sim_time` 為 `false`
+  時啟動。模擬時由 Isaac Sim 發布相同的 scan、相機 topic 與 frame。
+- **兩種模式都啟動 AprilTag。** `dock_ros2` 依賴其 `dock_bundle` TF，因此模擬時
+  照常偵測，充電對位也能在模擬中測試。
+- **模擬時關閉超音波閘控。** 模擬中 `/ultrasound_1..8` 不會發布，否則
+  `velocity_priority` 會把所有 `/cmd_vel` 歸零。
+- **模擬用 SLAM 參數覆蓋。** 模擬時若存在 `config_root/sim/slam_params.yaml`，
+  會疊加在 lifecycle SLAM 節點的 `slam_params.yaml` 之上。
+- **rosbridge 跟隨模擬時鐘。** 原本 rosbridge 的 include 是檔案中唯一沒帶 launch
+  參數的，因此 bridge 與 rosapi 使用牆鐘，其餘節點則跟隨 `/clock`。現在比照旁邊
+  `system_control` 的 include，把 `use_sim_time` 傳下去。
+- 所有版號統一為 `1.1.0`。
+
+注意事項：
+
+- 傳 `use_sim_time` 給 rosbridge 需要已宣告該參數的 `rosbridge_suite_ros2`
+  `v1.1.0`。模擬用 SLAM 參數來自 config `v1.1.0`。
+- `amr_bringup/setup.py` 仍未被使用（見 `v1.0.0`），版號一併更新。
+
 ## v1.0.0 — 2026-10-06
 
 | | |
