@@ -295,6 +295,7 @@ def _launch_setup(context, *args, **kwargs):
             ),
             launch_arguments={
                 'use_sim_time': use_sim_time,
+                'port': LaunchConfiguration('rosbridge_port'),
             }.items(),
         ),
         IncludeLaunchDescription(
@@ -588,6 +589,12 @@ def generate_launch_description():
             'enable_recorder',
             default_value='true',
             description='Launch the recorder (rosbag_recorder + camera_relay) for per-task bags',
+        ),
+        DeclareLaunchArgument(
+            'rosbridge_port',
+            default_value='9090',
+            description='rosbridge websocket port (FMS agent connects here); '
+                        'give each robot its own port when several stacks share one host (multi-robot sim)',
         ),
         DeclareLaunchArgument(
             'config_root',
