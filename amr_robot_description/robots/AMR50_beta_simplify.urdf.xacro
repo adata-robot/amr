@@ -55,11 +55,11 @@
   <xacro:property name="base_to_rear_ultrasound_offset_y" value="0" />
   <xacro:property name="base_to_rear_ultrasound_offset_z" value="-0.01" />
 
-  <xacro:property name="base_to_left_ultrasound_offset_x" value="-0.13" />
+  <xacro:property name="base_to_left_ultrasound_offset_x" value="0.13" />
   <xacro:property name="base_to_left_ultrasound_offset_y" value="0.21" />
   <xacro:property name="base_to_left_ultrasound_offset_z" value="-0.01" />
 
-  <xacro:property name="base_to_right_ultrasound_offset_x" value="-0.13" />
+  <xacro:property name="base_to_right_ultrasound_offset_x" value="0.13" />
   <xacro:property name="base_to_right_ultrasound_offset_y" value="-0.21" />
   <xacro:property name="base_to_right_ultrasound_offset_z" value="-0.01" />
 
@@ -154,7 +154,7 @@
     <child link="front_ultrasound" />
   </joint>
   <joint name="left_ultrasound_joint" type="fixed">
-    <origin xyz="${base_to_left_ultrasound_offset_x} ${base_to_left_ultrasound_offset_y} ${base_to_left_ultrasound_offset_z}" rpy="0 0 ${PI}" />
+    <origin xyz="${base_to_left_ultrasound_offset_x} ${base_to_left_ultrasound_offset_y} ${base_to_left_ultrasound_offset_z}" rpy="0 0 ${0.5 * PI}" />
     <parent link="base_link" />
     <child link="left_ultrasound" />
   </joint>
