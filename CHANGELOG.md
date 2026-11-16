@@ -1,3 +1,18 @@
+## Unreleased
+
+- `amr_nav2` now installs only `launch/ros2_nogo_nav.launch.py`. Its `config`
+  (`nav2_params_amr100`, `amr500`, `clean`), `maps` and `rviz` directories and the
+  four simulation launch files (`nav2_sim`, `isaac_nav2_sim`, `navigation_sim`,
+  `sim_amr`) are removed: robots load their nav2 parameters, maps and rviz files
+  from `~/ros2_amr/config`, and the simulation launches pointed at those removed
+  files or at `amr_bringup` directories that no longer exist.
+
+- `amr_nav2` 現在只安裝 `launch/ros2_nogo_nav.launch.py`。移除 `config`
+  （`nav2_params_amr100`、`amr500`、`clean`）、`maps`、`rviz` 三個目錄，以及四個模擬用
+  launch（`nav2_sim`、`isaac_nav2_sim`、`navigation_sim`、`sim_amr`）：實車的 nav2 參數、
+  地圖與 rviz 檔都從 `~/ros2_amr/config` 讀取，而這些模擬 launch 指向的是被移除的檔案，
+  或 `amr_bringup` 裡早已不存在的目錄。
+
 ## v1.1.0 — 2026-10-08
 
 | | |

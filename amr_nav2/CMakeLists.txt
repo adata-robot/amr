@@ -15,7 +15,7 @@ find_package(robot_state_publisher REQUIRED)
 find_package(rviz2 REQUIRED)
 find_package(xacro REQUIRED)
 
-install(DIRECTORY config launch maps rviz
+install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}
 )
 
