@@ -10,7 +10,7 @@ from launch_ros.actions import LifecycleNode, Node
 
 def _find_repo_root(start: Path) -> Path:
     for parent in [start] + list(start.parents):
-        if (parent / 'ros2_ws' / 'src').exists() and (parent / 'service' / 'config').exists():
+        if (parent / 'ros2_ws' / 'src').exists() and (parent / 'config').exists():
             return parent
     return start
 
@@ -591,7 +591,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'config_root',
-            default_value=str(repo_root / 'service' / 'config' ),
+            default_value=str(repo_root / 'config'),
             description='External config root path',
         ),
         OpaqueFunction(function=_launch_setup),
