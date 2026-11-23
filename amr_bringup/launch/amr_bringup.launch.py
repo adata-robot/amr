@@ -27,6 +27,26 @@ def _as_bool(value: str) -> bool:
     return str(value).strip().lower() in ('1', 'true', 'yes', 'on')
 
 
+def _spray_module_actions(use_sim_time):
+    # 噴霧（消毒）模組：disinfect_module_control 經 Modbus TCP 跟模組上的 PLC 溝通。
+    share = get_package_share_directory('disinfect_module_control_ros2')
+    return [
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                str(Path(share) / 'launch' / 'disinfect_module_control.launch.py')
+            ),
+        ),
+    ]
+
+
+# AMR 上層疊加的裝置（upper_module 參數）-> 要額外啟動的 launch actions。
+# 加新的上層模組：寫一個 _xxx_module_actions(use_sim_time)，在這裡登記名稱。
+UPPER_MODULES = {
+    'none': lambda use_sim_time: [],
+    'spray': _spray_module_actions,
+}
+
+
 def _launch_setup(context, *args, **kwargs):
     robot_model = LaunchConfiguration('robot_model').perform(context)
     operation_mode = LaunchConfiguration('operation_mode').perform(context).strip().lower()
@@ -51,6 +71,13 @@ def _launch_setup(context, *args, **kwargs):
     camera_avoidance_front = LaunchConfiguration('camera_avoidance_front')
     camera_avoidance_rear = LaunchConfiguration('camera_avoidance_rear')
     camera_avoidance_laserscan = LaunchConfiguration('camera_avoidance_laserscan')
+
+    upper_module = LaunchConfiguration('upper_module').perform(context).strip().lower() or 'none'
+    if upper_module not in UPPER_MODULES:
+        raise RuntimeError(
+            f"Invalid upper_module '{upper_module}'. "
+            f"Use one of: {', '.join(UPPER_MODULES)}."
+        )
 
     if operation_mode not in ('navigation', 'mapping'):
         raise RuntimeError(
@@ -134,6 +161,7 @@ def _launch_setup(context, *args, **kwargs):
         LogInfo(msg=f'[AMR Config] launch_mode_manager={launch_mode_manager}'),
         LogInfo(msg=f'[AMR Config] enable_camera_avoidance={enable_camera_avoidance}'),
         LogInfo(msg=f'[AMR Config] enable_recorder={enable_recorder}'),
+        LogInfo(msg=f'[AMR Config] upper_module={upper_module}'),
         LogInfo(msg=f"[AMR Config] mode={'SIM (use_sim_time=true: no hardware drivers)' if sim else 'ROBOT'}"),
         LogInfo(msg=f"[AMR Config] slam_params={', '.join(slam_param_files)}"),
     ]
@@ -362,6 +390,8 @@ def _launch_setup(context, *args, **kwargs):
     else:
         actions.append(LogInfo(msg='[AMR Config] recorder bringup is disabled'))
 
+    actions.extend(UPPER_MODULES[upper_module](use_sim_time))
+
     if not enable_mode_manager:
         actions.append(
             Node(
@@ -588,6 +618,15 @@ def generate_launch_description():
             'enable_recorder',
             default_value='true',
             description='Launch the recorder (rosbag_recorder + camera_relay) for per-task bags',
+        ),
+        DeclareLaunchArgument(
+            'upper_module',
+            default_value='none',
+            description=(
+                "Device stacked on top of the AMR; selects the extra nodes to launch. "
+                "'none': base only. 'spray': spray (disinfection) module, "
+                "launches disinfect_module_control."
+            ),
         ),
         DeclareLaunchArgument(
             'config_root',

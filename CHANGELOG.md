@@ -1,3 +1,16 @@
+## Unreleased
+
+- `amr_bringup` has a new launch argument `upper_module` (default `none`) that
+  selects the device stacked on the AMR and launches its nodes: `none` = base
+  only, `spray` = spray module (`disinfect_module_control.launch.py`). An
+  unknown value stops the bringup with the list of valid names. `amr_bringup`
+  now exec-depends on `disinfect_module_control_ros2`.
+
+- `amr_bringup` 新增 launch 參數 `upper_module`（預設 `none`），選擇 AMR 上層疊加的裝置並
+  啟動對應的 node：`none` = 只有底盤，`spray` = 噴霧模組（`disinfect_module_control.launch.py`）。
+  給了不認得的值，bringup 會停下並列出可用名稱。`amr_bringup` 新增 exec_depend
+  `disinfect_module_control_ros2`。
+
 ## v2.0.0 — 2026-11-23
 
 | | |
