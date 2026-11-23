@@ -10,7 +10,7 @@ from launch_ros.actions import LifecycleNode, Node
 
 def _find_repo_root(start: Path) -> Path:
     for parent in [start] + list(start.parents):
-        if (parent / 'ros2_ws' / 'src').exists() and (parent / 'service' / 'config').exists():
+        if (parent / 'ros2_ws' / 'src').exists() and (parent / 'config').exists():
             return parent
     return start
 
@@ -44,10 +44,13 @@ def _launch_setup(context, *args, **kwargs):
     repo_root = _find_repo_root(Path(__file__).resolve())
     lidar_normal = _as_bool(LaunchConfiguration('lidar_normal').perform(context))
 
+    enable_recorder = _as_bool(LaunchConfiguration('enable_recorder').perform(context))
+
     enable_camera_avoidance = _as_bool(
         LaunchConfiguration('enable_camera_avoidance').perform(context))
     camera_avoidance_front = LaunchConfiguration('camera_avoidance_front')
     camera_avoidance_rear = LaunchConfiguration('camera_avoidance_rear')
+    camera_avoidance_laserscan = LaunchConfiguration('camera_avoidance_laserscan')
 
     if operation_mode not in ('navigation', 'mapping'):
         raise RuntimeError(
@@ -130,6 +133,7 @@ def _launch_setup(context, *args, **kwargs):
         LogInfo(msg=f'[AMR Config] enable_mode_manager={enable_mode_manager}'),
         LogInfo(msg=f'[AMR Config] launch_mode_manager={launch_mode_manager}'),
         LogInfo(msg=f'[AMR Config] enable_camera_avoidance={enable_camera_avoidance}'),
+        LogInfo(msg=f'[AMR Config] enable_recorder={enable_recorder}'),
         LogInfo(msg=f"[AMR Config] mode={'SIM (use_sim_time=true: no hardware drivers)' if sim else 'ROBOT'}"),
         LogInfo(msg=f"[AMR Config] slam_params={', '.join(slam_param_files)}"),
     ]
@@ -331,6 +335,9 @@ def _launch_setup(context, *args, **kwargs):
                             'use_sim_time': use_sim_time,
                             'enable_front': camera_avoidance_front,
                             'enable_rear': camera_avoidance_rear,
+                            # filtered_pcl -> pointcloud_to_laserscan -> /front_camera_scan、/rear_camera_scan，
+                            # nav2 camera_layer 吃 LaserScan。
+                            'use_laserscan': camera_avoidance_laserscan,
                         }.items(),
                     ),
                 ],
@@ -338,6 +345,22 @@ def _launch_setup(context, *args, **kwargs):
         )
     else:
         actions.append(LogInfo(msg='[AMR Config] camera_avoidance bringup is disabled'))
+
+    # Per-task bag recording: disinfect_mgr_ros2 sends start:<tag> / stop:<reason> on
+    # /recorder, and only while someone subscribes there. The recorder stays idle until
+    # then, so it needs no startup delay; camera_relay waits for the cameras on its own.
+    # Bag location, size limits and respawn live in recorder's own launch file.
+    if enable_recorder:
+        recorder_share = get_package_share_directory('recorder')
+        actions.append(
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    str(Path(recorder_share) / 'launch' / 'rosbag_recorder.launch.py')
+                ),
+            )
+        )
+    else:
+        actions.append(LogInfo(msg='[AMR Config] recorder bringup is disabled'))
 
     if not enable_mode_manager:
         actions.append(
@@ -554,8 +577,21 @@ def generate_launch_description():
             ),
         ),
         DeclareLaunchArgument(
+            'camera_avoidance_laserscan',
+            default_value='true',
+            description=(
+                'Convert filtered camera point clouds to LaserScan '
+                '(/front_camera_scan, /rear_camera_scan) for the nav2 camera_layer'
+            ),
+        ),
+        DeclareLaunchArgument(
+            'enable_recorder',
+            default_value='true',
+            description='Launch the recorder (rosbag_recorder + camera_relay) for per-task bags',
+        ),
+        DeclareLaunchArgument(
             'config_root',
-            default_value=str(repo_root / 'service' / 'config' ),
+            default_value=str(repo_root / 'config'),
             description='External config root path',
         ),
         OpaqueFunction(function=_launch_setup),

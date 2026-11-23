@@ -78,25 +78,41 @@ def generate_launch_description():
     )
 
     # --- Nav2 bringup ---
-    nav2_bringup_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(nav2_bringup_dir, 'launch', 'bringup_launch.py')
-        ),
-        launch_arguments={
-            'use_sim_time': LaunchConfiguration('use_sim_time'),
-            # nav2_bringup uses PythonExpression(['not ', slam]); use the
-            # Python spelling here so it does not evaluate `not false`.
-            'slam': 'False',
-            'map': LaunchConfiguration('map'),
-            'params_file': LaunchConfiguration('params_file'),
-            'autostart': LaunchConfiguration('autostart'),
-            'use_bond': LaunchConfiguration('use_bond'),
-            'use_composition': LaunchConfiguration('use_composition'),
-            'use_respawn': LaunchConfiguration('use_respawn'),
-        }.items(),
-    )
+    def make_nav2_bringup(context):
+        params_file = LaunchConfiguration('params_file')
+        sim = LaunchConfiguration('use_sim_time').perform(context).strip().lower() in (
+            '1', 'true', 'yes', 'on')
+        if sim:
+            # Simulation only: disable the costmap observation watchdogs (expected_update_rate).
+            # Isaac's depth point clouds arrive at ~0.9-1.3 Hz with gaps over 2 s on a loaded host;
+            # each gap makes the obstacle layer "not current" and controller_server stops in
+            # while(!isCurrent()) -- 1-7 s stalls on every kind of goal (nav bench 2026-10-14 20-set
+            # run, set 08). On the robot the cameras run at 15-30 Hz and the watchdog stays as
+            # configured in nav2_params.yaml.
+            params_file = RewrittenYaml(
+                source_file=params_file,
+                param_rewrites={'expected_update_rate': '0.0'},
+                convert_types=True)
+        return IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(nav2_bringup_dir, 'launch', 'bringup_launch.py')
+            ),
+            launch_arguments={
+                'use_sim_time': LaunchConfiguration('use_sim_time'),
+                # nav2_bringup uses PythonExpression(['not ', slam]); use the
+                # Python spelling here so it does not evaluate `not false`.
+                'slam': 'False',
+                'map': LaunchConfiguration('map'),
+                'params_file': params_file,
+                'autostart': LaunchConfiguration('autostart'),
+                'use_bond': LaunchConfiguration('use_bond'),
+                'use_composition': LaunchConfiguration('use_composition'),
+                'use_respawn': LaunchConfiguration('use_respawn'),
+            }.items(),
+        )
 
     def start_nav2(context):
+        nav2_bringup_launch = make_nav2_bringup(context)
         autostart = LaunchConfiguration('autostart').perform(context).strip().lower()
         if autostart in ('0', 'false', 'no', 'off'):
             # ModeManager owns lifecycle activation, so process startup can
