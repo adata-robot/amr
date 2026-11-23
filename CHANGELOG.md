@@ -57,8 +57,8 @@ Notes:
 - **Breaking for a start that relies on removed files:** anything that
   included `amr_nav2`'s simulation launches or loaded its `config`, `maps` or
   `rviz` files must use `~/ros2_amr/config` instead.
-- **New runtime dependencies:** a default start needs `recorder` (`ros2_amr`
-  pins `v1.0.0`) and, through `camera_avoidance`, `pointcloud_to_laserscan`
+- **New runtime dependencies:** a default start needs `recorder` (the `ros2_amr`
+  release candidate pins `v1.0.0`) and, through `camera_avoidance`, `pointcloud_to_laserscan`
   (now `amr_ros2/pointcloud_to_laserscan` `v1.0.0`; until it is a `ros2_amr`
   submodule, a robot needs it installed some other way). Pass
   `enable_recorder:=false` or `camera_avoidance_laserscan:=false` to start
