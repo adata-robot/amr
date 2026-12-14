@@ -4,7 +4,7 @@
   <version>2.0.0</version>
   <description>The robot_description package</description>
   <maintainer email="welly_liou@adata.com">Welly</maintainer>
-  <license>TODO</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

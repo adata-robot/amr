@@ -1,5 +1,14 @@
 ## Unreleased
 
+- The repository is now licensed under Apache-2.0: a top-level `LICENSE`
+  file is added, and `amr_robot_description/package.xml` declares
+  `Apache-2.0` instead of `TODO`, matching `amr_bringup` and `amr_nav2`.
+  No code or launch behavior changes.
+
+- 本 repo 改以 Apache-2.0 授權：新增根目錄 `LICENSE`，`amr_robot_description/package.xml`
+  的授權由 `TODO` 改為 `Apache-2.0`，與 `amr_bringup`、`amr_nav2` 一致。程式與 launch
+  行為都沒有改變。
+
 - `amr_bringup` has a new launch argument `upper_module` (default `none`) that
   selects the device stacked on the AMR and launches its nodes: `none` = base
   only, `spray` = spray module (`disinfect_module_control.launch.py`). An
